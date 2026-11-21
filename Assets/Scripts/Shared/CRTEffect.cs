@@ -70,6 +70,8 @@ public class CRTEffect : MonoBehaviour
 
     private void Awake()
     {
+        PrepareBlackCover();
+
         if (noiseTexture == null)
         {
             generatedNoise = BuildNoiseTexture();
@@ -88,6 +90,21 @@ public class CRTEffect : MonoBehaviour
     private void OnDestroy()
     {
         if (generatedNoise != null) Destroy(generatedNoise);
+    }
+
+    // Makes sure the black cover fills the whole screen and sits behind everything else.
+    private void PrepareBlackCover()
+    {
+        if (blackCover == null) return;
+
+        RectTransform rect = blackCover.GetComponent<RectTransform>();
+        if (rect == null) return;
+
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.SetAsFirstSibling();
     }
 
     public void PlayTurnOn(System.Action onFinished = null)

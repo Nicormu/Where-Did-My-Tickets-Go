@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class MenuNavigator : MonoBehaviour
 {
@@ -44,9 +45,10 @@ public class MenuNavigator : MonoBehaviour
 
     private void Update()
     {
-        if (!active || buttons == null || buttons.Length == 0) return;
+        Keyboard kb = Keyboard.current;
+        if (!active || kb == null || buttons == null || buttons.Length == 0) return;
 
-        int direction = ReadDirection();
+        int direction = ReadDirection(kb);
 
         if (direction != 0)
         {
@@ -72,23 +74,23 @@ public class MenuNavigator : MonoBehaviour
 
         lastDirection = direction;
 
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
+        if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)
         {
             Confirm();
         }
     }
 
-    private int ReadDirection()
+    private int ReadDirection(Keyboard kb)
     {
         if (horizontal)
         {
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) return 1;
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) return -1;
+            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) return 1;
+            if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) return -1;
         }
         else
         {
-            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) return 1;
-            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) return -1;
+            if (kb.sKey.isPressed || kb.downArrowKey.isPressed) return 1;
+            if (kb.wKey.isPressed || kb.upArrowKey.isPressed) return -1;
         }
         return 0;
     }
