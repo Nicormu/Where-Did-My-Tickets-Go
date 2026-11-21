@@ -2,9 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
-#endif
 
 public class IntroController : MonoBehaviour
 {
@@ -62,13 +60,9 @@ public class IntroController : MonoBehaviour
 
     private static bool SkipPressed()
     {
-#if ENABLE_INPUT_SYSTEM
         bool key = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
         bool mouse = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
         bool touch = Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
         return key || mouse || touch;
-#else
-        return Input.anyKeyDown;
-#endif
     }
 }

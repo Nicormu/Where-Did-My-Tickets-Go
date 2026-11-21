@@ -20,8 +20,12 @@ public class UIHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     [Header("Offset")]
     [SerializeField] private Vector2 hoverOffset = Vector2.zero;
 
-    [Header("Audio")]
+    [Header("Audio (optional)")]
     [SerializeField] private AudioSource hoverSource;
+
+    [Header("Menu cursor (optional)")]
+    [SerializeField] private MenuNavigator navigator;
+    [SerializeField] private int menuIndex;
 
     private Vector3 baseScale;
     private Vector2 basePosition;
@@ -33,6 +37,7 @@ public class UIHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     private void OnValidate()
     {
         transitionSpeed = Mathf.Max(0.1f, transitionSpeed);
+        menuIndex = Mathf.Max(0, menuIndex);
         if (targetTransform == null) targetTransform = GetComponent<RectTransform>();
         if (targetGraphic == null) targetGraphic = GetComponent<Graphic>();
     }
@@ -93,6 +98,12 @@ public class UIHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         if (!IsActive) PlayHoverSound();
         isHovered = true;
+
+        // Moves the menu cursor to this button, so the mouse and the keyboard share one cursor.
+        if (navigator != null && navigator.CurrentIndex != menuIndex)
+        {
+            navigator.SelectIndex(menuIndex);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
