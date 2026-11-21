@@ -879,7 +879,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlinkGraphic
   targetGraphic: {fileID: 2000182676}
   parentSelectable: {fileID: 1484332946}
-  cycleTime: 0.8
+  cycleTime: 1
   hardBlink: 0
   minAlpha: 0
   maxAlpha: 1
@@ -895,6 +895,22 @@ PrefabInstance:
     - target: {fileID: 2627131818770794618, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
       propertyPath: m_Name
       value: CTRScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032975914680329688, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032975914680329688, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032975914680329688, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8032975914680329688, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8992337190417189547, guid: fc0bf2aa20764dab99d33382ae2ed42b, type: 3}
       propertyPath: m_Pivot.x
