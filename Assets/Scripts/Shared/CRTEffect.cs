@@ -25,6 +25,7 @@ public class CRTEffect : MonoBehaviour
 
     [Header("Turn off")]
     [SerializeField] private float turnOffDuration = 1.2f;
+    [SerializeField] private float turnOffFadeTime = 0.4f;
 
     [Header("Look")]
     [SerializeField] private float lineThickness = 6f;
@@ -44,6 +45,9 @@ public class CRTEffect : MonoBehaviour
     private bool isPlaying;
     private bool turningOn;
     private System.Action onComplete;
+
+    private float fade = 1f;
+    private float fadeDuration;
 
     private float noiseTimer;
     private float flicker;
@@ -65,6 +69,7 @@ public class CRTEffect : MonoBehaviour
         flashTime = Mathf.Max(0.01f, flashTime);
         titleHoldTime = Mathf.Max(0f, titleHoldTime);
         turnOffDuration = Mathf.Max(0.01f, turnOffDuration);
+        turnOffFadeTime = Mathf.Max(0f, turnOffFadeTime);
         noiseStepTime = Mathf.Max(0.01f, noiseStepTime);
     }
 
@@ -109,18 +114,19 @@ public class CRTEffect : MonoBehaviour
 
     public void PlayTurnOn(System.Action onFinished = null)
     {
-        Begin(0f, TotalTime, 1f, true, onFinished);
+        Begin(0f, TotalTime, 1f, true, 0f, onFinished);
     }
 
     public void PlayTurnOff(System.Action onFinished = null)
     {
         // Same effect backwards, starting from the static phase.
-        Begin(StaticEnd, 0f, -(StaticEnd / turnOffDuration), false, onFinished);
+        Begin(StaticEnd, 0f, -(StaticEnd / turnOffDuration), false, turnOffFadeTime, onFinished);
     }
 
-    private void Begin(float from, float to, float playSpeed, bool isTurnOn, System.Action onFinished)
+    private void Begin(float from, float to, float playSpeed, bool isTurnOn, float fadeTime, System.Action onFinished)
     {
-        if (blackCover != null) blackCover.SetActive(true);
+        // This object can stay disabled in the scene while working, so it wakes up here.
+        if (!gameObject.activeSelf) gameObject.SetActive(true);
 
         position = from;
         endPosition = to;
@@ -129,6 +135,11 @@ public class CRTEffect : MonoBehaviour
         onComplete = onFinished;
         isPlaying = true;
         noiseTimer = 0f;
+
+        // The screen fades in over what was there. The black cover waits until that's done.
+        fadeDuration = fadeTime;
+        fade = fadeTime > 0f ? 0f : 1f;
+        if (blackCover != null && fade >= 1f) blackCover.SetActive(true);
 
         ApplyAt(position);
 
@@ -142,9 +153,19 @@ public class CRTEffect : MonoBehaviour
 
         // Clamped so a browser hiccup doesn't make the animation jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-        position += speed * dt;
 
-        bool finished = speed > 0f ? position >= endPosition : position <= endPosition;
+        bool fading = fade < 1f;
+        if (fading)
+        {
+            fade = Mathf.MoveTowards(fade, 1f, dt / fadeDuration);
+            if (fade >= 1f && blackCover != null) blackCover.SetActive(true);
+        }
+        else
+        {
+            position += speed * dt;
+        }
+
+        bool finished = !fading && (speed > 0f ? position >= endPosition : position <= endPosition);
         if (finished) position = endPosition;
 
         noiseTimer += dt;
@@ -247,6 +268,12 @@ public class CRTEffect : MonoBehaviour
             gameBackgroundAlpha = 1f;
             titleAlpha = 1f;
         }
+
+        // Soft start of the turn off: the whole screen fades in.
+        windowAlpha *= fade;
+        backgroundAlpha *= fade;
+        noiseAlpha *= fade;
+        flashAlpha *= fade;
 
         bool windowVisible = windowAlpha > 0f;
         if (windowImage.gameObject.activeSelf != windowVisible)

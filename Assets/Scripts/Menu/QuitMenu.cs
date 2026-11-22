@@ -18,13 +18,18 @@ public class QuitMenu : MonoBehaviour
     [SerializeField] private Button yesButton;
     [SerializeField] private Button noButton;
 
+    [Header("Timing (seconds)")]
+    [SerializeField] private float thanksTime = 3f;
+
     [Header("Scenes")]
     [SerializeField] private string introSceneName = "Intro";
 
     private int thanksFrame;
+    private float thanksTimer;
 
     private void OnValidate()
     {
+        thanksTime = Mathf.Max(0f, thanksTime);
         if (controller == null) controller = GetComponent<MenuController>();
     }
 
@@ -47,12 +52,21 @@ public class QuitMenu : MonoBehaviour
     {
         if (controller.CurrentState != MenuController.State.Thanks) return;
 
-        // The frame check avoids leaving with the same press that opened this screen.
-        if (Time.frameCount > thanksFrame && AnyPressed())
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
-            controller.SetState(MenuController.State.Loading);
-            SceneManager.LoadScene(introSceneName);
+            // The browser can't quit, so any press goes back to Intro.
+            // The frame check avoids leaving with the same press that opened this screen.
+            if (Time.frameCount > thanksFrame && AnyPressed())
+            {
+                controller.SetState(MenuController.State.Loading);
+                SceneManager.LoadScene(introSceneName);
+            }
+            return;
         }
+
+        // Clamped so a browser hiccup doesn't make the timer jump.
+        thanksTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (thanksTimer >= thanksTime) QuitGame();
     }
 
     public void Open()
@@ -83,26 +97,24 @@ public class QuitMenu : MonoBehaviour
 
         controller.SetState(MenuController.State.TurningOff);
         quitDialog.SetActive(false);
-        crtEffect.PlayTurnOff(OnTurnOffFinished);
-    }
-
-    private void OnTurnOffFinished()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#elif UNITY_WEBGL
-        // Application.Quit does nothing in the browser, so the game ends on a black screen instead.
-        ShowThanks();
-#else
-        Application.Quit();
-#endif
+        crtEffect.PlayTurnOff(ShowThanks);
     }
 
     private void ShowThanks()
     {
         controller.SetState(MenuController.State.Thanks);
         thanksFrame = Time.frameCount;
+        thanksTimer = 0f;
         thanksPanel.SetActive(true);
+    }
+
+    private void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     private static bool AnyPressed()
