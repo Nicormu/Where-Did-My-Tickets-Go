@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayTransition : MonoBehaviour
 {
     [Header("Pieces")]
     [SerializeField] private MenuController controller;
+    [SerializeField] private MachineSelector selector;
     [SerializeField] private RectTransform menuPanel;
     [SerializeField] private CanvasGroup menuPanelGroup;
     [SerializeField] private RectTransform arcadeMachine;
@@ -13,9 +13,6 @@ public class PlayTransition : MonoBehaviour
     [SerializeField] private float slideTime = 0.6f;
     [SerializeField] private float menuSlideDistance = 1000f;
     [SerializeField] private float machineCenterX = 0f;
-
-    [Header("Scenes")]
-    [SerializeField] private string gameSceneName = "";
 
     private float slideProgress;
     private float slideTarget;
@@ -29,6 +26,7 @@ public class PlayTransition : MonoBehaviour
         slideTime = Mathf.Max(0.01f, slideTime);
         menuSlideDistance = Mathf.Max(0f, menuSlideDistance);
         if (controller == null) controller = GetComponent<MenuController>();
+        if (selector == null) selector = GetComponent<MachineSelector>();
     }
 
     private void Start()
@@ -67,6 +65,13 @@ public class PlayTransition : MonoBehaviour
         if (menuPanelGroup != null) menuPanelGroup.blocksRaycasts = false;
     }
 
+    // Called by the selector's Return button.
+    public void Back()
+    {
+        controller.SetState(MenuController.State.Sliding);
+        slideTarget = 0f;
+    }
+
     private void ApplySlide(float progress)
     {
         float eased = progress * progress * (3f - 2f * progress);
@@ -76,15 +81,14 @@ public class PlayTransition : MonoBehaviour
 
     private void FinishPlaySlide()
     {
-        if (string.IsNullOrEmpty(gameSceneName))
+        // Without machines there is nothing to pick, so it slides back to the menu.
+        if (!selector.Open())
         {
-            Debug.LogWarning("PlayTransition: Game Scene Name is empty, going back to the menu.");
             slideTarget = 0f;
             return;
         }
 
-        controller.SetState(MenuController.State.Loading);
-        SceneManager.LoadScene(gameSceneName);
+        controller.SetState(MenuController.State.Selecting);
     }
 
     private void BackToMenu()

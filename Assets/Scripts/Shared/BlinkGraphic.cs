@@ -17,19 +17,31 @@ public class BlinkGraphic : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float maxAlpha = 1f;
     [SerializeField] private bool onlyWhenSelected = false;
 
+    [Header("Audio (Optional)")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private bool playOnEnable = false;
+
     private float timer;
+    private int lastCycleIndex;
 
     private void OnValidate()
     {
         cycleTime = Mathf.Max(0.05f, cycleTime);
         if (targetGraphic == null) targetGraphic = GetComponent<Graphic>();
         if (parentSelectable == null) parentSelectable = GetComponentInParent<Selectable>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
     {
         timer = 0f;
+        lastCycleIndex = 0;
         ApplyAlpha(maxAlpha);
+
+        if (playOnEnable && (!onlyWhenSelected || IsSelected()))
+        {
+            PlayBeep();
+        }
     }
 
     private void OnDisable()
@@ -44,11 +56,20 @@ public class BlinkGraphic : MonoBehaviour
         if (onlyWhenSelected && !IsSelected())
         {
             timer = 0f;
+            lastCycleIndex = 0;
             ApplyAlpha(maxAlpha);
             return;
         }
 
         timer += Time.unscaledDeltaTime;
+
+        int currentCycle = Mathf.FloorToInt(timer / cycleTime);
+        if (currentCycle > lastCycleIndex)
+        {
+            lastCycleIndex = currentCycle;
+            PlayBeep();
+        }
+
         float u = (timer % cycleTime) / cycleTime;
 
         float t = hardBlink
@@ -56,6 +77,14 @@ public class BlinkGraphic : MonoBehaviour
             : 0.5f + 0.5f * Mathf.Cos(u * Mathf.PI * 2f);
 
         ApplyAlpha(Mathf.Lerp(minAlpha, maxAlpha, t));
+    }
+
+    private void PlayBeep()
+    {
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.PlayOneShot(audioSource.clip);
+        }
     }
 
     private bool IsSelected()
