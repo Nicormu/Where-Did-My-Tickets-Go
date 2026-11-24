@@ -17,7 +17,8 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Button backButton;
 
     [Header("Texts")]
-    [SerializeField] private TMP_Text languageText;
+    [SerializeField] private TMP_Text languageText1;
+    [SerializeField] private TMP_Text languageText2;
 
     private int lastActionFrame = -1;
 
@@ -85,7 +86,8 @@ public class SettingsMenu : MonoBehaviour
 
     private void RefreshLanguageName()
     {
-        if (languageText != null) languageText.text = Localization.CurrentName;
+        if (languageText1 != null) languageText1.text = Localization.CurrentName;
+        if (languageText2 != null) languageText2.text = Localization.CurrentName;
     }
 
     private void OnLanguageClicked()

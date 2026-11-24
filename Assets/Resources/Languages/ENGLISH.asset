@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: ENGLISH
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: en
+  displayName: English
+  entries:
+  - key: Start
+    text: Click to Start
+  - key: Autosave
+    text: Saving your progress
+  - key: Play
+    text: Play
+  - key: Settings
+    text: Settings
+  - key: Exit
+    text: Exit
+  - key: Save
+    text: Save
+  - key: Language
+    text: Language
+  - key: Volume
+    text: Volume
+  - key: Music
+    text: '- Music'
+  - key: Return
+    text: Return
+  - key: ExitVerification
+    text: Are you sure you want to exit?
+  - key: Yes
+    text: Yes
+  - key: Thanks
+    text: Thanks for Playing
+  - key: Right
+    text: Right (E)
+  - key: Left
+    text: Left (Q)
+  - key: Select
+    text: Select
+  - key: Buy
+    text: Buy

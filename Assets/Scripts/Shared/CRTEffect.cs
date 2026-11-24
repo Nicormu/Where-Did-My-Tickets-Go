@@ -36,7 +36,7 @@ public class CRTEffect : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource staticSource;
-    [SerializeField] private AudioSource popSource;
+    [SerializeField] private AudioClip popClip;
     [SerializeField, Range(0f, 1f)] private float staticVolume = 0.6f;
 
     private float position;
@@ -144,7 +144,7 @@ public class CRTEffect : MonoBehaviour
         ApplyAt(position);
 
         if (staticSource != null && staticSource.clip != null) staticSource.Play();
-        if (isTurnOn && popSource != null && popSource.clip != null) popSource.Play();
+        if (isTurnOn) SfxPlayer.Play(popClip);
     }
 
     private void Update()
@@ -185,7 +185,7 @@ public class CRTEffect : MonoBehaviour
         isPlaying = false;
 
         if (staticSource != null) staticSource.Stop();
-        if (!turningOn && popSource != null && popSource.clip != null) popSource.Play();
+        if (!turningOn) SfxPlayer.Play(popClip);
 
         System.Action callback = onComplete;
         onComplete = null;

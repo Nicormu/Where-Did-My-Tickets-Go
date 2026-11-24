@@ -38,16 +38,16 @@ public class MachineSelector : MonoBehaviour
     [SerializeField] private TMP_Text selectLabel1;
     [SerializeField] private TMP_Text selectLabel2;
     [SerializeField] private TMP_Text priceText;
-    [SerializeField] private string selectWord = "SELECT";
-    [SerializeField] private string buyWord = "BUY";
+    [SerializeField] private string selectKey = "selector.select";
+    [SerializeField] private string buyKey = "selector.buy";
 
     [Header("Timing (seconds)")]
     [SerializeField] private float turnTime = 0.5f;
     [SerializeField] private float fadeTime = 0.3f;
 
     [Header("Audio (optional)")]
-    [SerializeField] private AudioSource turnSource;
-    [SerializeField] private AudioSource confirmSource;
+    [SerializeField] private AudioClip turnClip;
+    [SerializeField] private AudioClip confirmClip;
 
     private MachineSlot[] slots;
     private float[] depths;
@@ -269,7 +269,7 @@ public class MachineSelector : MonoBehaviour
         turning = true;
 
         RefreshUI();
-        PlaySound(turnSource);
+        SfxPlayer.Play(turnClip);
     }
 
     private void ApplyLayout()
@@ -311,10 +311,12 @@ public class MachineSelector : MonoBehaviour
         bool unlocked = SaveData.IsUnlocked(machine);
         int tickets = SaveData.Tickets;
 
+        string actionWord = Localization.Get(unlocked ? selectKey : buyKey);
+
         nameText.text = machine.DisplayName;
         ticketsText.text = tickets.ToString();
-        selectLabel1.text = unlocked ? selectWord : buyWord;
-        selectLabel2.text = unlocked ? selectWord : buyWord;
+        selectLabel1.text = actionWord;
+        selectLabel2.text = actionWord;
 
         // The price only shows while there is something to buy.
         priceText.gameObject.SetActive(!unlocked);
@@ -349,7 +351,7 @@ public class MachineSelector : MonoBehaviour
         {
             if (!SaveData.TryBuy(machine)) return;
 
-            PlaySound(confirmSource);
+            SfxPlayer.Play(confirmClip);
             ApplyLayout();
             RefreshUI();
             return;
@@ -362,7 +364,7 @@ public class MachineSelector : MonoBehaviour
         }
 
         controller.SetState(MenuController.State.Loading);
-        PlaySound(confirmSource);
+        SfxPlayer.Play(confirmClip);
         slots[currentIndex].SettleToFront(() => LoadMachine(machine));
     }
 
@@ -379,14 +381,6 @@ public class MachineSelector : MonoBehaviour
     {
         // The zoom in goes here later, right before the scene loads.
         SceneManager.LoadScene(machine.SceneName);
-    }
-
-    private static void PlaySound(AudioSource source)
-    {
-        if (source != null && source.clip != null)
-        {
-            source.Play();
-        }
     }
 
 #if UNITY_EDITOR

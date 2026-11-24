@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: "ESPA\xD1OL"
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: es
+  displayName: "Espa\xF1ol"
+  entries:
+  - key: Start
+    text: Click para Comenzar
+  - key: Autosave
+    text: Guardando tu progreso...
+  - key: Play
+    text: Jugar
+  - key: Settings
+    text: Ajustes
+  - key: Exit
+    text: Salir
+  - key: Save
+    text: Guardar
+  - key: Language
+    text: Lenguaje
+  - key: Volume
+    text: Volumen
+  - key: Music
+    text: '- Musica'
+  - key: Return
+    text: Volver
+  - key: ExitVerification
+    text: "\xBFEstas seguro que quieres salir?"
+  - key: Yes
+    text: Si
+  - key: Thanks
+    text: Gracias por Jugar
+  - key: Right
+    text: Derecha (E)
+  - key: Left
+    text: Izquierda (Q)
+  - key: Select
+    text: Elegir
+  - key: Buy
+    text: Comprar

@@ -21,7 +21,7 @@ public class UIHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     [SerializeField] private Vector2 hoverOffset = Vector2.zero;
 
     [Header("Audio (optional)")]
-    [SerializeField] private AudioSource hoverSource;
+    [SerializeField] private AudioClip hoverClip;
 
     [Header("Menu cursor (optional)")]
     [SerializeField] private MenuNavigator navigator;
@@ -124,9 +124,6 @@ public class UIHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     private void PlayHoverSound()
     {
-        if (hoverSource != null && hoverSource.clip != null)
-        {
-            hoverSource.Play();
-        }
+        SfxPlayer.Play(hoverClip);
     }
 }

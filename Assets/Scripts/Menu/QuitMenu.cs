@@ -111,6 +111,9 @@ public class QuitMenu : MonoBehaviour
 
         controller.SetState(MenuController.State.TurningOff);
 
+        // Everything goes quiet, the turn off included.
+        AudioVolumes.Silence();
+
         if (dialogFade != null)
         {
             dialogFade.FadeOut();

@@ -18,7 +18,7 @@ public class BlinkGraphic : MonoBehaviour
     [SerializeField] private bool onlyWhenSelected = false;
 
     [Header("Audio (Optional)")]
-    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip beepClip;
     [SerializeField] private bool playOnEnable = false;
 
     private float timer;
@@ -29,7 +29,6 @@ public class BlinkGraphic : MonoBehaviour
         cycleTime = Mathf.Max(0.05f, cycleTime);
         if (targetGraphic == null) targetGraphic = GetComponent<Graphic>();
         if (parentSelectable == null) parentSelectable = GetComponentInParent<Selectable>();
-        if (audioSource == null) audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -81,10 +80,7 @@ public class BlinkGraphic : MonoBehaviour
 
     private void PlayBeep()
     {
-        if (audioSource != null && audioSource.clip != null)
-        {
-            audioSource.PlayOneShot(audioSource.clip);
-        }
+        SfxPlayer.Play(beepClip);
     }
 
     private bool IsSelected()

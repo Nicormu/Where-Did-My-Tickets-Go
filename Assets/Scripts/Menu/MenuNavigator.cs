@@ -18,8 +18,8 @@ public class MenuNavigator : MonoBehaviour
     [SerializeField] private Vector2 cursorOffset = new Vector2(-40f, 0f);
 
     [Header("Audio")]
-    [SerializeField] private AudioSource moveSource;
-    [SerializeField] private AudioSource selectSource;
+    [SerializeField] private AudioClip moveClip;
+    [SerializeField] private AudioClip selectClip;
 
     private int currentIndex;
     private float holdTimer;
@@ -137,10 +137,7 @@ public class MenuNavigator : MonoBehaviour
             }
         }
 
-        if (playSound && moveSource != null && moveSource.clip != null)
-        {
-            moveSource.Play();
-        }
+        if (playSound) SfxPlayer.Play(moveClip);
     }
 
     public void Confirm()
@@ -150,10 +147,7 @@ public class MenuNavigator : MonoBehaviour
         Button target = buttons[currentIndex];
         if (target != null && target.interactable)
         {
-            if (selectSource != null && selectSource.clip != null)
-            {
-                selectSource.Play();
-            }
+            SfxPlayer.Play(selectClip);
             target.onClick.Invoke();
         }
     }
