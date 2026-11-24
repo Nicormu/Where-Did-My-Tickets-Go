@@ -5,7 +5,6 @@ public static class SaveData
     private const string TicketsKey = "tickets";
     private const string UnlockedKey = "unlocked_";
 
-    // Fires after every save, so the autosave indicator can show up.
     public static event System.Action Saved;
 
     public static int Tickets => PlayerPrefs.GetInt(TicketsKey, 0);
@@ -21,7 +20,6 @@ public static class SaveData
         Commit();
     }
 
-    // Spends the tickets and unlocks the machine in one save.
     public static bool TryBuy(MachineData machine)
     {
         if (IsUnlocked(machine) || Tickets < machine.Price) return false;
@@ -32,13 +30,17 @@ public static class SaveData
         return true;
     }
 
+    public static void SaveNow()
+    {
+        Commit();
+    }
+
     public static void ClearAll()
     {
         PlayerPrefs.DeleteAll();
         Commit();
     }
 
-    // In WebGL the data only reaches the browser storage when Save is called.
     private static void Commit()
     {
         PlayerPrefs.Save();
