@@ -10,42 +10,42 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
-  m_Name: "ESPA\xD1OL"
+  m_Name: English
   m_EditorClassIdentifier: Assembly-CSharp::LanguageData
-  code: es
-  displayName: "Espa\xF1ol"
+  code: en
+  displayName: English
   entries:
   - key: Start
-    text: Click para Comenzar
+    text: Click to Start
   - key: Autosave
-    text: Guardando tu progreso...
+    text: Saving your progress
   - key: Play
-    text: Jugar
+    text: Play
   - key: Settings
-    text: Ajustes
+    text: Settings
   - key: Exit
-    text: Salir
+    text: Exit
   - key: Save
-    text: Guardar
+    text: Save
   - key: Language
-    text: Lenguaje
+    text: Language
   - key: Volume
-    text: Volumen
+    text: Volume
   - key: Music
-    text: '- Musica'
+    text: '- Music'
   - key: Return
-    text: Volver
+    text: Return
   - key: ExitVerification
-    text: "\xBFEstas seguro que quieres salir?"
+    text: Are you sure you want to exit?
   - key: Yes
-    text: Si
+    text: Yes
   - key: Thanks
-    text: Gracias por Jugar
+    text: Thanks for Playing
   - key: Right
-    text: Derecha (E)
+    text: Right (E)
   - key: Left
-    text: Izquierda (Q)
+    text: Left (Q)
   - key: Select
-    text: Elegir
+    text: Select
   - key: Buy
-    text: Comprar
+    text: Buy

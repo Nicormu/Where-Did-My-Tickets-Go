@@ -13767,7 +13767,7 @@ MonoBehaviour:
   selectionGroup: {fileID: 1020060801}
   menuMachine: {fileID: 1837132700}
   machines:
-  - {fileID: 11400000, guid: 3651b780629dba2029facfe77c4a8edc, type: 2}
+  - {fileID: 11400000, guid: eabe6941afb2aa028814b5e43ed50751, type: 2}
   table: {fileID: 269902197}
   slotPrefab: {fileID: 8839230049399121282, guid: 52d3d8c465b30aebe97299a6e66e9a6b, type: 3}
   radius: {x: 450, y: 120}
