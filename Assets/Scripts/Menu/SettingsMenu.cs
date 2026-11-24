@@ -7,11 +7,13 @@ public class SettingsMenu : MonoBehaviour
     [Header("Pieces")]
     [SerializeField] private MenuController controller;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private PanelFade panelFade;
     [SerializeField] private Button backButton;
 
     private void OnValidate()
     {
         if (controller == null) controller = GetComponent<MenuController>();
+        if (panelFade == null && settingsPanel != null) panelFade = settingsPanel.GetComponent<PanelFade>();
     }
 
     private void Start()
@@ -45,7 +47,16 @@ public class SettingsMenu : MonoBehaviour
     {
         if (!controller.CanClick(MenuController.State.Settings)) return;
 
-        settingsPanel.SetActive(false);
-        controller.ReturnToMenu();
+        if (panelFade == null)
+        {
+            settingsPanel.SetActive(false);
+            controller.ReturnToMenu();
+            return;
+        }
+
+        // The state stays on Settings while it fades, so a second press has to be ignored here.
+        if (panelFade.IsClosing) return;
+
+        panelFade.FadeOut(controller.ReturnToMenu);
     }
 }

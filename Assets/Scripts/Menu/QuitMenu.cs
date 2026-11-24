@@ -9,6 +9,7 @@ public class QuitMenu : MonoBehaviour
     [SerializeField] private MenuController controller;
     [SerializeField] private MenuNavigator quitNavigator;
     [SerializeField] private CRTEffect crtEffect;
+    [SerializeField] private PanelFade dialogFade;
 
     [Header("Panels")]
     [SerializeField] private GameObject quitDialog;
@@ -27,10 +28,13 @@ public class QuitMenu : MonoBehaviour
     private int thanksFrame;
     private float thanksTimer;
 
+    private bool DialogClosing => dialogFade != null && dialogFade.IsClosing;
+
     private void OnValidate()
     {
         thanksTime = Mathf.Max(0f, thanksTime);
         if (controller == null) controller = GetComponent<MenuController>();
+        if (dialogFade == null && quitDialog != null) dialogFade = quitDialog.GetComponent<PanelFade>();
     }
 
     private void Start()
@@ -87,16 +91,35 @@ public class QuitMenu : MonoBehaviour
     {
         if (!controller.CanClick(MenuController.State.Quit)) return;
 
-        quitDialog.SetActive(false);
-        controller.ReturnToMenu();
+        if (dialogFade == null)
+        {
+            quitDialog.SetActive(false);
+            controller.ReturnToMenu();
+            return;
+        }
+
+        // The state stays on Quit while the dialog fades, so a second press has to be ignored here.
+        if (DialogClosing) return;
+
+        dialogFade.FadeOut(controller.ReturnToMenu);
     }
 
     private void OnYesClicked()
     {
         if (!controller.CanClick(MenuController.State.Quit)) return;
+        if (DialogClosing) return;
 
         controller.SetState(MenuController.State.TurningOff);
-        quitDialog.SetActive(false);
+
+        if (dialogFade != null)
+        {
+            dialogFade.FadeOut();
+        }
+        else
+        {
+            quitDialog.SetActive(false);
+        }
+
         crtEffect.PlayTurnOff(ShowThanks);
     }
 

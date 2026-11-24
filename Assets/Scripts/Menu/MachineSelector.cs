@@ -25,7 +25,6 @@ public class MachineSelector : MonoBehaviour
     [SerializeField, Range(0.1f, 1f)] private float backScale = 0.6f;
     [SerializeField] private Color backTint = new Color(0.5f, 0.5f, 0.5f, 1f);
     [SerializeField] private Color lockedTint = new Color(0.3f, 0.3f, 0.3f, 1f);
-    [SerializeField, Min(3)] private int minSeats = 5;
 
     [Header("Buttons")]
     [SerializeField] private Button leftButton;
@@ -36,7 +35,9 @@ public class MachineSelector : MonoBehaviour
     [Header("Texts")]
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text ticketsText;
-    [SerializeField] private TMP_Text selectLabel;
+    [SerializeField] private TMP_Text selectLabel1;
+    [SerializeField] private TMP_Text selectLabel2;
+    [SerializeField] private TMP_Text priceText;
     [SerializeField] private string selectWord = "SELECT";
     [SerializeField] private string buyWord = "BUY";
 
@@ -60,8 +61,8 @@ public class MachineSelector : MonoBehaviour
     private float fadeTarget;
     private int lastActionFrame = -1;
 
-    // The ring has at least minSeats seats, so two or three machines don't pile up.
-    private float SeatStep => 360f / Mathf.Max(machines.Length, minSeats);
+    // The machines share the whole ring evenly, so the table can go all the way around.
+    private float SeatStep => 360f / Mathf.Max(1, machines.Length);
 
     private float SeatAngle(int index)
     {
@@ -72,7 +73,6 @@ public class MachineSelector : MonoBehaviour
     {
         turnTime = Mathf.Max(0.05f, turnTime);
         fadeTime = Mathf.Max(0.01f, fadeTime);
-        minSeats = Mathf.Max(3, minSeats);
         radius.x = Mathf.Max(0f, radius.x);
         radius.y = Mathf.Max(0f, radius.y);
         if (controller == null) controller = GetComponent<MenuController>();
@@ -135,6 +135,26 @@ public class MachineSelector : MonoBehaviour
         {
             EventSystem.current.SetSelectedGameObject(selectButton.gameObject);
         }
+    }
+
+    private bool ReturnIsLeft => returnButton.transform.position.x < selectButton.transform.position.x;
+
+    private void Focus(Button button)
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(button.gameObject);
+        }
+    }
+
+    // Enter acts on whichever of the two buttons is highlighted.
+    private void ConfirmFocused()
+    {
+        bool onReturn = EventSystem.current != null
+            && EventSystem.current.currentSelectedGameObject == returnButton.gameObject;
+
+        if (onReturn) OnReturnClicked();
+        else OnSelectClicked();
     }
 
     private void BuildSlots()
@@ -204,10 +224,14 @@ public class MachineSelector : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (kb == null || controller.CurrentState != MenuController.State.Selecting) return;
 
-        if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) Turn(1);
-        else if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) Turn(-1);
+        if (kb.eKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) Turn(1);
+        else if (kb.qKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) Turn(-1);
 
-        if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) OnSelectClicked();
+        // A and D move between Return and Select, going by where they sit on screen.
+        if (kb.aKey.wasPressedThisFrame) Focus(ReturnIsLeft ? returnButton : selectButton);
+        else if (kb.dKey.wasPressedThisFrame) Focus(ReturnIsLeft ? selectButton : returnButton);
+
+        if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) ConfirmFocused();
         if (kb.escapeKey.wasPressedThisFrame) OnReturnClicked();
     }
 
@@ -289,7 +313,13 @@ public class MachineSelector : MonoBehaviour
 
         nameText.text = machine.DisplayName;
         ticketsText.text = tickets.ToString();
-        selectLabel.text = unlocked ? selectWord : buyWord + " " + machine.Price;
+        selectLabel1.text = unlocked ? selectWord : buyWord;
+        selectLabel2.text = unlocked ? selectWord : buyWord;
+
+        // The price only shows while there is something to buy.
+        priceText.gameObject.SetActive(!unlocked);
+        if (!unlocked) priceText.text = machine.Price.ToString();
+
         selectButton.interactable = unlocked || tickets >= machine.Price;
 
         bool canTurn = machines.Length > 1;
