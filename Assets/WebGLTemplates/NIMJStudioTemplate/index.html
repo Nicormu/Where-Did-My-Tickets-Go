@@ -237,6 +237,31 @@
         fullscreenBtn.onclick = function () {
           unityInstance.SetFullscreen(1);
         };
+
+        // Called from Unity (BrowserQuit.jslib) when the player confirms Exit.
+        let quitting = false;
+        window.nimjQuit = function () {
+          if (quitting) return;
+          quitting = true;
+          fullscreenBtn.style.display = "none";
+
+          // Out of the Unity call stack first, then leave fullscreen, then shut Unity down.
+          setTimeout(function () {
+            const fullscreenElement = document.fullscreenElement || document.webkitFullscreenElement;
+            let leaving = Promise.resolve();
+
+            if (fullscreenElement) {
+              const exit = document.exitFullscreen || document.webkitExitFullscreen;
+              try {
+                leaving = Promise.resolve(exit.call(document));
+              } catch (e) {}
+            }
+
+            leaving.catch(function () {}).then(function () {
+              return unityInstance.Quit();
+            }).catch(function () {});
+          }, 0);
+        };
       }).catch(function (message) {
         errorBox.style.display = "block";
         errorBox.textContent = String(message);

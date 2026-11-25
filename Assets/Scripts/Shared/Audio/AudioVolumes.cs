@@ -35,19 +35,18 @@ public class AudioVolumes : MonoBehaviour
         if (instance == this) instance = null;
     }
 
-    // Cuts music and effects. They come back when the next scene applies the saved volumes in Start.
-    public static void Silence()
+    // Cuts only the music, the effects keep playing. It comes back when the next scene applies the saved volumes in Start.
+    public static void SilenceMusic()
     {
         MusicPlayer.StopAll();
-        if (instance != null) instance.MuteGroups();
+        if (instance != null) instance.MuteMusic();
     }
 
-    private void MuteGroups()
+    private void MuteMusic()
     {
         if (mixer == null) return;
 
         mixer.SetFloat(musicParameter, MinDecibels);
-        mixer.SetFloat(sfxParameter, MinDecibels);
     }
 
     private void Apply(SettingsData.Channel channel, float volume)

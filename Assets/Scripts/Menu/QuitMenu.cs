@@ -1,7 +1,6 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 
 public class QuitMenu : MonoBehaviour
 {
@@ -22,11 +21,13 @@ public class QuitMenu : MonoBehaviour
     [Header("Timing (seconds)")]
     [SerializeField] private float thanksTime = 3f;
 
-    [Header("Scenes")]
-    [SerializeField] private string introSceneName = "Intro";
-
-    private int thanksFrame;
     private float thanksTimer;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // Defined in Plugins/WebGL/BrowserQuit.jslib.
+    [DllImport("__Internal")]
+    private static extern void BrowserQuit();
+#endif
 
     private bool DialogClosing => dialogFade != null && dialogFade.IsClosing;
 
@@ -55,18 +56,6 @@ public class QuitMenu : MonoBehaviour
     private void Update()
     {
         if (controller.CurrentState != MenuController.State.Thanks) return;
-
-        if (Application.platform == RuntimePlatform.WebGLPlayer)
-        {
-            // The browser can't quit, so any press goes back to Intro.
-            // The frame check avoids leaving with the same press that opened this screen.
-            if (Time.frameCount > thanksFrame && AnyPressed())
-            {
-                controller.SetState(MenuController.State.Loading);
-                SceneManager.LoadScene(introSceneName);
-            }
-            return;
-        }
 
         // Clamped so a browser hiccup doesn't make the timer jump.
         thanksTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
@@ -111,8 +100,8 @@ public class QuitMenu : MonoBehaviour
 
         controller.SetState(MenuController.State.TurningOff);
 
-        // Everything goes quiet, the turn off included.
-        AudioVolumes.Silence();
+        // Only the music goes quiet, the turn off effects still play.
+        AudioVolumes.SilenceMusic();
 
         if (dialogFade != null)
         {
@@ -129,25 +118,22 @@ public class QuitMenu : MonoBehaviour
     private void ShowThanks()
     {
         controller.SetState(MenuController.State.Thanks);
-        thanksFrame = Time.frameCount;
         thanksTimer = 0f;
         thanksPanel.SetActive(true);
     }
 
     private void QuitGame()
     {
+        // Leaves the Thanks state so this only runs once.
+        controller.SetState(MenuController.State.Loading);
+
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
+#elif UNITY_WEBGL
+        // Application.Quit does nothing in the browser, so the page shuts Unity down.
+        BrowserQuit();
 #else
         Application.Quit();
 #endif
-    }
-
-    private static bool AnyPressed()
-    {
-        bool key = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
-        bool mouse = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-        bool touch = Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
-        return key || mouse || touch;
     }
 }
