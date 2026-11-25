@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    :root {
+      --bg: #000;
+      --bar: #fff;
+      --glitch-1: #ff003c;
+      --glitch-2: #00f0ff;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #unity-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: var(--bg);
+    }
+
+    #loader {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.4s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #logo {
+      max-width: 40vw;
+      max-height: 35vh;
+      image-rendering: pixelated;
+    }
+
+    /* Contenedor de la barra con efecto glitch */
+    #bar {
+      position: relative;
+      width: min(320px, 60vw);
+      height: 16px;
+      border: 2px solid var(--bar);
+      padding: 2px;
+      box-sizing: content-box;
+      overflow: hidden;
+      animation: bar-glitch 2.2s infinite steps(1);
+    }
+
+    /* Relleno de progreso con aberración cromática */
+    #bar-fill {
+      position: relative;
+      width: 0%;
+      height: 100%;
+      background: var(--bar);
+      animation: fill-glitch 0.35s infinite alternate steps(2);
+    }
+
+    /* Ruido estático dentro de la barra */
+    #noise {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      opacity: 0.28;
+      mix-blend-mode: difference;
+      pointer-events: none;
+    }
+
+    @keyframes bar-glitch {
+      0%, 88%, 100% {
+        transform: translate(0, 0) skewX(0deg);
+        box-shadow: none;
+      }
+      90% {
+        transform: translate(-3px, 1px) skewX(-8deg);
+        box-shadow: 3px 0 0 var(--glitch-1), -3px 0 0 var(--glitch-2);
+      }
+      92% {
+        transform: translate(4px, -1px) skewX(10deg);
+        box-shadow: -3px 0 0 var(--glitch-1), 3px 0 0 var(--glitch-2);
+      }
+      94% {
+        transform: translate(-2px, 0) skewX(0deg);
+        box-shadow: 2px 0 0 var(--glitch-2);
+      }
+      96% {
+        transform: translate(2px, 1px) skewX(-5deg);
+        box-shadow: -2px 0 0 var(--glitch-1);
+      }
+    }
+
+    @keyframes fill-glitch {
+      0% {
+        box-shadow: 2px 0 0 var(--glitch-1), -2px 0 0 var(--glitch-2);
+      }
+      50% {
+        box-shadow: -2px 0 0 var(--glitch-1), 2px 0 0 var(--glitch-2);
+        filter: brightness(1.2);
+      }
+      100% {
+        box-shadow: 1px 0 0 var(--glitch-2), -1px 0 0 var(--glitch-1);
+      }
+    }
+
+    #error {
+      display: none;
+      color: var(--bar);
+      font-family: monospace;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* Botón de pantalla completa estilo retro */
+    #fullscreen-btn {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 5;
+      display: none;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--bar);
+      border: 2px solid var(--bar);
+      font-family: monospace;
+      font-size: 13px;
+      padding: 6px 12px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    #fullscreen-btn:hover {
+      opacity: 1;
+      box-shadow: 2px 0 0 var(--glitch-1), -2px 0 0 var(--glitch-2);
+    }
+
+    #fullscreen-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <button id="fullscreen-btn" type="button">[ FULLSCREEN ]</button>
+
+  <div id="loader">
+    <img id="logo" src="TemplateData/logo.png" alt="NIMJ Studios">
+    <div id="bar">
+      <div id="bar-fill"></div>
+      <canvas id="noise" width="160" height="16"></canvas>
+    </div>
+    <div id="error"></div>
+  </div>
+
+  <script>
+    const noiseCanvas = document.getElementById("noise");
+    const noiseContext = noiseCanvas.getContext("2d");
+    const noiseImage = noiseContext.createImageData(noiseCanvas.width, noiseCanvas.height);
+    let noiseTimer = null;
+
+    function drawNoise() {
+      const data = noiseImage.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const v = Math.random() * 255;
+        data[i] = v;
+        data[i + 1] = v;
+        data[i + 2] = v;
+        data[i + 3] = 255;
+      }
+      noiseContext.putImageData(noiseImage, 0, 0);
+    }
+
+    drawNoise();
+    noiseTimer = setInterval(drawNoise, 50);
+
+    const loader = document.getElementById("loader");
+    const barFill = document.getElementById("bar-fill");
+    const errorBox = document.getElementById("error");
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+    function hideLoader() {
+      loader.classList.add("hidden");
+      setTimeout(function () {
+        loader.style.display = "none";
+        clearInterval(noiseTimer);
+      }, 400);
+    }
+
+    const buildUrl = "Build";
+    const config = {
+      dataUrl: buildUrl + "/" + {{{ JSON.stringify(DATA_FILENAME) }}},
+      frameworkUrl: buildUrl + "/" + {{{ JSON.stringify(FRAMEWORK_FILENAME) }}},
+#if USE_WASM
+      codeUrl: buildUrl + "/" + {{{ JSON.stringify(CODE_FILENAME) }}},
+#endif
+#if MEMORY_FILENAME
+      memoryUrl: buildUrl + "/" + {{{ JSON.stringify(MEMORY_FILENAME) }}},
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: buildUrl + "/" + {{{ JSON.stringify(SYMBOLS_FILENAME) }}},
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    };
+
+    const script = document.createElement("script");
+    script.src = buildUrl + "/" + {{{ JSON.stringify(LOADER_FILENAME) }}};
+    script.onload = function () {
+      createUnityInstance(document.getElementById("unity-canvas"), config, function (progress) {
+        barFill.style.width = (progress * 100) + "%";
+      }).then(function (unityInstance) {
+        hideLoader();
+        fullscreenBtn.style.display = "block";
+        fullscreenBtn.onclick = function () {
+          unityInstance.SetFullscreen(1);
+        };
+      }).catch(function (message) {
+        errorBox.style.display = "block";
+        errorBox.textContent = String(message);
+      });
+    };
+    script.onerror = function () {
+      errorBox.style.display = "block";
+      errorBox.textContent = "Could not load the game.";
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
