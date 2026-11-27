@@ -72,6 +72,20 @@ public class PlayTransition : MonoBehaviour
         slideTarget = 0f;
     }
 
+    // Used when coming back from a machine scene: no slide, it opens the selection on that machine.
+    public void JumpToSelection(string machineId)
+    {
+        controller.LeaveMenu(MenuController.State.Sliding);
+        if (menuPanelGroup != null) menuPanelGroup.blocksRaycasts = false;
+
+        slideProgress = 1f;
+        slideTarget = 1f;
+        ApplySlide(1f);
+
+        selector.SelectMachine(machineId);
+        FinishPlaySlide();
+    }
+
     private void ApplySlide(float progress)
     {
         float eased = progress * progress * (3f - 2f * progress);

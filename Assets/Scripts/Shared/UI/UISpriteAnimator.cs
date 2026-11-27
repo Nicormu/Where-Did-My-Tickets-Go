@@ -1,12 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
 public class UISpriteAnimator : MonoBehaviour
 {
+    [System.Serializable]
+    private class FrameSet
+    {
+        [SerializeField] private Sprite[] frames;
+
+        public Sprite[] Frames => frames;
+        public bool IsValid => frames != null && frames.Length > 0;
+    }
+
     [Header("Target & Frames")]
     [SerializeField] private Image targetImage;
     [SerializeField] private Sprite[] frames;
+
+    [Header("Pool (optional)")]
+    [SerializeField] private FrameSet[] pool;
+    [SerializeField] private bool randomizeOnEnable = true;
 
     [Header("Playback Settings")]
     [SerializeField, Min(0.01f)] private float frameTime = 0.1f;
@@ -17,6 +31,7 @@ public class UISpriteAnimator : MonoBehaviour
     private int currentFrame;
     private float timer;
     private bool isPlaying;
+    private int lastSetIndex = -1;
 
     private void OnValidate()
     {
@@ -32,6 +47,8 @@ public class UISpriteAnimator : MonoBehaviour
 
     private void OnEnable()
     {
+        if (randomizeOnEnable) PickFromPool();
+
         if (playOnEnable)
         {
             Play(reset: true);
@@ -51,6 +68,25 @@ public class UISpriteAnimator : MonoBehaviour
 
         timer -= frameTime;
         AdvanceFrame();
+    }
+
+    // Picks a random set from the pool, never the same one twice in a row.
+    private void PickFromPool()
+    {
+        if (pool == null || pool.Length == 0) return;
+
+        List<int> valid = new List<int>();
+        for (int i = 0; i < pool.Length; i++)
+        {
+            if (pool[i] != null && pool[i].IsValid) valid.Add(i);
+        }
+
+        if (valid.Count == 0) return;
+
+        if (valid.Count > 1) valid.Remove(lastSetIndex);
+
+        lastSetIndex = valid[Random.Range(0, valid.Count)];
+        frames = pool[lastSetIndex].Frames;
     }
 
     private void AdvanceFrame()

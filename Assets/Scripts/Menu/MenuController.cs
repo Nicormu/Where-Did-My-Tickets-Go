@@ -47,6 +47,13 @@ public class MenuController : MonoBehaviour
 
     private void Update()
     {
+        // Coming back from a machine scene lands on the selection.
+        // It waits for Update so every Start has already run.
+        if (MenuEntry.Pending)
+        {
+            playTransition.JumpToSelection(MenuEntry.Consume());
+        }
+
         KeepSelection();
     }
 

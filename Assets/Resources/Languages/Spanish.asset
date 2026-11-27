@@ -15,7 +15,7 @@ MonoBehaviour:
   code: es
   displayName: "Espa\xF1ol"
   entries:
-  - key: Start
+  - key: ClickStart
     text: Click para Comenzar
   - key: Autosave
     text: Guardando tu progreso...
@@ -49,3 +49,9 @@ MonoBehaviour:
     text: Elegir
   - key: Buy
     text: Comprar
+  - key: HeadphoneRecommendation
+    text: Usa audifonos para una mejor experiencia
+  - key: Shop
+    text: Tienda
+  - key: Start
+    text: Empezar

@@ -15,7 +15,7 @@ MonoBehaviour:
   code: en
   displayName: English
   entries:
-  - key: Start
+  - key: ClickStart
     text: Click to Start
   - key: Autosave
     text: Saving your progress
@@ -49,3 +49,9 @@ MonoBehaviour:
     text: Select
   - key: Buy
     text: Buy
+  - key: HeadphoneRecommendation
+    text: Use headphones for a better experience
+  - key: Shop
+    text: Shop
+  - key: Start
+    text: Start

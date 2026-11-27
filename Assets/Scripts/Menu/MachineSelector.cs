@@ -105,6 +105,19 @@ public class MachineSelector : MonoBehaviour
         ReadKeyboard();
     }
 
+    // Puts the table on the machine with that Id before Open. If it isn't there, it stays where it was.
+    public void SelectMachine(string id)
+    {
+        for (int i = 0; i < machines.Length; i++)
+        {
+            if (machines[i].Id == id)
+            {
+                currentIndex = i;
+                return;
+            }
+        }
+    }
+
     // Called by PlayTransition when the slide ends. Returns false if there is nothing to show.
     public bool Open()
     {
