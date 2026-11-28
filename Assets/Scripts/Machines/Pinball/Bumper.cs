@@ -8,11 +8,13 @@ public class Bumper : MonoBehaviour
 
     [Header("Hit")]
     [SerializeField] private int points = 100;
+    [SerializeField] private int tickets = 0;
     [SerializeField] private float kickSpeed = 12f;
 
     private void OnValidate()
     {
         points = Mathf.Max(0, points);
+        tickets = Mathf.Max(0, tickets);
         kickSpeed = Mathf.Max(0f, kickSpeed);
     }
 
@@ -26,5 +28,6 @@ public class Bumper : MonoBehaviour
         ball.Body.linearVelocity = away * speed;
 
         game.AddScore(points);
+        game.AddTickets(tickets);
     }
 }

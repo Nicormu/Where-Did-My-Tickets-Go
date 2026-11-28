@@ -57,3 +57,29 @@ MonoBehaviour:
     text: Start
   - key: ClickContinue
     text: Click to continue
+  - key: Score
+    text: 'Score:'
+  - key: Balls
+    text: 'Balls:'
+  - key: Target
+    text: 'Target:'
+  - key: Round
+    text: 'Round:'
+  - key: Retire
+    text: Press {key} to retire
+  - key: Won
+    text: You Won :D
+  - key: Lost
+    text: You Lost :c
+  - key: RoundsCleared
+    text: 'Rounds Cleared:'
+  - key: EndlessEnd
+    text: Endless End :0
+  - key: Endless
+    text: Endless
+  - key: PlayAgain
+    text: Play Again
+  - key: TotalScore
+    text: 'Total Score:'
+  - key: TicketsWon
+    text: 'Tickets Won:'

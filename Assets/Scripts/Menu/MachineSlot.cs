@@ -20,7 +20,6 @@ public class MachineSlot : MonoBehaviour
 
     public RectTransform Rect => (RectTransform)transform;
 
-    // Looked up on demand because Setup can run before Awake (the table starts disabled).
     public Image Image
     {
         get
@@ -45,52 +44,70 @@ public class MachineSlot : MonoBehaviour
         if (timer < frameTime) return;
 
         timer -= frameTime;
-        currentFrame = (currentFrame + 1) % data.Frames.Length;
-        ShowFrame();
+        currentFrame++;
 
-        if (mode == Mode.Settling && currentFrame == data.FrontFrame) Settle();
+        if (mode == Mode.Settling && currentFrame >= data.Frames.Length)
+        {
+            Settle();
+            return;
+        }
+
+        currentFrame %= data.Frames.Length;
+        ShowFrame();
     }
 
-    // Starts still, on the frame that looks at the player.
     public void Setup(MachineData machine)
     {
         data = machine;
         mode = Mode.Still;
         onSettled = null;
         timer = 0f;
-        currentFrame = machine.FrontFrame;
-        ShowFrame();
+        currentFrame = 0;
+        ShowFront();
     }
 
     public void StartSpin()
     {
         onSettled = null;
         timer = 0f;
+        currentFrame = 0;
         mode = Mode.Spinning;
+        ShowFrame();
     }
 
-    // Keeps spinning until it reaches the front frame, then stops and calls back.
     public void SettleToFront(System.Action onFinished = null)
     {
         onSettled = onFinished;
 
-        if (!HasFrames || currentFrame == data.FrontFrame)
+        if (!HasFrames)
         {
             Settle();
             return;
         }
 
-        timer = 0f;
         mode = Mode.Settling;
     }
 
     private void Settle()
     {
         mode = Mode.Still;
+        currentFrame = 0;
+        ShowFront();
 
         System.Action callback = onSettled;
         onSettled = null;
         if (callback != null) callback();
+    }
+
+    private void ShowFront()
+    {
+        if (data != null && data.FrontFrame != null)
+        {
+            Image.sprite = data.FrontFrame;
+            return;
+        }
+
+        ShowFrame();
     }
 
     private void ShowFrame()

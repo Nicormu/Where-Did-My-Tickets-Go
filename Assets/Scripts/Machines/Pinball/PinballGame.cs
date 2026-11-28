@@ -3,11 +3,9 @@ using UnityEngine;
 
 public class PinballGame : MonoBehaviour
 {
-    private enum State { Idle, Ready, InPlay, Ending }
+    private enum State { Idle, Ready, InPlay }
 
     [Header("Pieces")]
-    [SerializeField] private MachineSceneController controller;
-    [SerializeField] private MachineTutorial tutorial;
     [SerializeField] private Plunger plunger;
     [SerializeField] private PinballBall ballPrefab;
     [SerializeField] private Transform launchPoint;
@@ -15,8 +13,9 @@ public class PinballGame : MonoBehaviour
     [Header("Run")]
     [SerializeField] private int startingBalls = 3;
 
-    [Header("Timing (seconds)")]
-    [SerializeField] private float endDelay = 2f;
+    [Header("Stuck ball")]
+    [SerializeField] private float stuckSpeed = 0.2f;
+    [SerializeField] private float stuckTime = 4f;
 
     [Header("Physics")]
     [SerializeField] private float physicsStep = 0.01f;
@@ -25,12 +24,16 @@ public class PinballGame : MonoBehaviour
     private PinballBall ball;
     private int score;
     private int ballsLeft;
-    private float endTimer;
+    private float stuckTimer;
     private float previousStep;
 
     public event Action<int> ScoreChanged;
     public event Action<int> BallsChanged;
+    public event Action<int> ScoreAdded;
+    public event Action<int> TicketsAdded;
+    public event Action<int> BallLost;
 
+    // Score of the current round only.
     public int Score => score;
     public int BallsLeft => ballsLeft;
     public bool IsRunning => state == State.Ready || state == State.InPlay;
@@ -38,34 +41,63 @@ public class PinballGame : MonoBehaviour
     private void OnValidate()
     {
         startingBalls = Mathf.Max(1, startingBalls);
-        endDelay = Mathf.Max(0f, endDelay);
+        stuckSpeed = Mathf.Max(0f, stuckSpeed);
+        stuckTime = Mathf.Max(0.5f, stuckTime);
         physicsStep = Mathf.Clamp(physicsStep, 0.002f, 0.02f);
-        if (controller == null) controller = GetComponent<MachineSceneController>();
     }
 
     private void Awake()
     {
-        if (controller == null) controller = GetComponent<MachineSceneController>();
         previousStep = Time.fixedDeltaTime;
         Time.fixedDeltaTime = physicsStep;
-        if (controller != null) controller.RunStarted += OnRunStarted;
     }
 
     private void OnDestroy()
     {
-        if (controller != null) controller.RunStarted -= OnRunStarted;
         if (previousStep > 0f) Time.fixedDeltaTime = previousStep;
     }
 
     private void Update()
     {
-        if (state != State.Ending) return;
+        if (state != State.InPlay || ball == null) return;
 
-        endTimer -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-        if (endTimer > 0f) return;
+        // A ball that keeps moving is never stuck.
+        if (ball.Body.linearVelocity.sqrMagnitude > stuckSpeed * stuckSpeed)
+        {
+            stuckTimer = 0f;
+            return;
+        }
+
+        // Clamped so a browser hiccup doesn't make the timer jump.
+        stuckTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (stuckTimer >= stuckTime) ReturnBallToPlunger();
+    }
+
+    // The balls are the lives of the whole run, so only a new run refills them.
+    public void BeginRun()
+    {
+        ballsLeft = startingBalls;
+        BallsChanged?.Invoke(ballsLeft);
+    }
+
+    public void BeginRound()
+    {
+        score = 0;
+        ScoreChanged?.Invoke(score);
+        SpawnBall();
+    }
+
+    // Ends the round without losing a ball, used when the player retires.
+    public void StopRound()
+    {
+        if (ball != null)
+        {
+            plunger.Disarm();
+            Destroy(ball.gameObject);
+            ball = null;
+        }
 
         state = State.Idle;
-        if (controller != null) controller.EndRun();
     }
 
     public void AddScore(int amount)
@@ -74,6 +106,14 @@ public class PinballGame : MonoBehaviour
 
         score += amount;
         ScoreChanged?.Invoke(score);
+        ScoreAdded?.Invoke(amount);
+    }
+
+    public void AddTickets(int amount)
+    {
+        if (!IsRunning || amount <= 0) return;
+
+        TicketsAdded?.Invoke(amount);
     }
 
     public void BallDrained(PinballBall drained)
@@ -83,47 +123,39 @@ public class PinballGame : MonoBehaviour
         plunger.Disarm();
         Destroy(ball.gameObject);
         ball = null;
+        state = State.Idle;
 
         ballsLeft--;
         BallsChanged?.Invoke(ballsLeft);
 
-        if (ballsLeft > 0)
-        {
-            SpawnBall();
-            return;
-        }
-
-        state = State.Ending;
-        endTimer = endDelay;
+        // PinballRun decides what comes next: another ball, the shop or the end of the run.
+        BallLost?.Invoke(ballsLeft);
     }
 
-    private void OnRunStarted()
-    {
-        if (state != State.Idle) return;
-
-        if (tutorial != null) tutorial.ShowIfNeeded(BeginRun);
-        else BeginRun();
-    }
-
-    private void BeginRun()
-    {
-        score = 0;
-        ballsLeft = startingBalls;
-        ScoreChanged?.Invoke(score);
-        BallsChanged?.Invoke(ballsLeft);
-
-        SpawnBall();
-    }
-
-    private void SpawnBall()
+    public void SpawnBall()
     {
         ball = Instantiate(ballPrefab, launchPoint.position, Quaternion.identity);
+        stuckTimer = 0f;
+        state = State.Ready;
+        plunger.Arm(ball.Body, OnBallLaunched);
+    }
+
+    // Puts a stuck ball back on the plunger. It doesn't cost a life.
+    private void ReturnBallToPlunger()
+    {
+        ball.Body.linearVelocity = Vector2.zero;
+        ball.Body.angularVelocity = 0f;
+        ball.Body.position = launchPoint.position;
+        ball.transform.position = launchPoint.position;
+
+        stuckTimer = 0f;
         state = State.Ready;
         plunger.Arm(ball.Body, OnBallLaunched);
     }
 
     private void OnBallLaunched()
     {
+        stuckTimer = 0f;
         state = State.InPlay;
     }
 }

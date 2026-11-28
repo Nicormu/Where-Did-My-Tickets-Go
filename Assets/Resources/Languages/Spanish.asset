@@ -57,3 +57,29 @@ MonoBehaviour:
     text: Empezar
   - key: ClickContinue
     text: Click para continuar
+  - key: Score
+    text: 'Puntaje:'
+  - key: Balls
+    text: 'Bolas:'
+  - key: Target
+    text: 'Objetivo:'
+  - key: Round
+    text: 'Ronda:'
+  - key: Retire
+    text: Pulsa {key} para retirarte
+  - key: Won
+    text: Ganaste :D
+  - key: Lost
+    text: Perdiste :c
+  - key: RoundsCleared
+    text: 'Rondas Despejadas:'
+  - key: EndlessEnd
+    text: Infinito finito :0
+  - key: Endless
+    text: Infinito
+  - key: PlayAgain
+    text: Jugar otra vez
+  - key: TotalScore
+    text: 'Puntaje Total:'
+  - key: TicketsWon
+    text: 'Tickets Ganados:'
