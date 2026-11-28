@@ -7,7 +7,7 @@ public static class SettingsData
 
     private const string VolumeKey = "volume_";
     private const string LanguageKey = "language";
-    private const float DefaultVolume = 0.5f;
+    private const float DefaultVolume = 0.8f;
 
     // Fires when a volume changes, so the mixer can follow.
     public static event System.Action<Channel, float> VolumeChanged;

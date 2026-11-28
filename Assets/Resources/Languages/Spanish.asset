@@ -70,7 +70,7 @@ MonoBehaviour:
   - key: Won
     text: Ganaste :D
   - key: Lost
-    text: Perdiste :c
+    text: Perdiste :(
   - key: RoundsCleared
     text: 'Rondas Despejadas:'
   - key: EndlessEnd

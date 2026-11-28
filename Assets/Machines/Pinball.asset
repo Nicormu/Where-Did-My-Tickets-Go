@@ -15,7 +15,15 @@ MonoBehaviour:
   id: pinball
   displayName: Pinball
   sceneName: Pinball
-  frames: []
-  frontFrame: 0
+  frames:
+  - {fileID: -1435556884503045513, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: 4169764231146702813, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -8790993419887027548, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2940192431585881525, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -6242895319472318694, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -7245289688309268289, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2380142557695235329, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -3972678822552557826, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  frontFrame: {fileID: -6887033682988834132, guid: 0fdc8f5f2328bd9379e4a22d0fd09380, type: 3}
   unlockedByDefault: 1
   price: 100

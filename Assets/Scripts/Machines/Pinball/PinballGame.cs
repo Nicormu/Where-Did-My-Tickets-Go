@@ -38,6 +38,9 @@ public class PinballGame : MonoBehaviour
     public int BallsLeft => ballsLeft;
     public bool IsRunning => state == State.Ready || state == State.InPlay;
 
+    // The ball in play, or null between balls. The camera follows it.
+    public PinballBall Ball => ball;
+
     private void OnValidate()
     {
         startingBalls = Mathf.Max(1, startingBalls);

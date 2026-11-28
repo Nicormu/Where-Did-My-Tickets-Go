@@ -11243,7 +11243,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 550, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 350, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1837132702
 MonoBehaviour:
@@ -11265,7 +11265,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1435556884503045513, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11296,13 +11296,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISpriteAnimator
   targetImage: {fileID: 1837132702}
-  frames: []
+  frames:
+  - {fileID: -1435556884503045513, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: 4169764231146702813, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -8790993419887027548, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2940192431585881525, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -6242895319472318694, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -7245289688309268289, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2380142557695235329, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -3972678822552557826, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
   pool: []
   randomizeOnEnable: 1
   frameTime: 0.1
   loop: 1
   playOnEnable: 1
-  useUnscaledTime: 1
+  useUnscaledTime: 0
 --- !u!1 &1851152804
 GameObject:
   m_ObjectHideFlags: 0
