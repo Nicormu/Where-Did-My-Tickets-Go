@@ -91,6 +91,15 @@ public class MachineSceneController : MonoBehaviour
         shopNavigator.SetActive(true);
     }
 
+    // The machine's own script calls this when the run is over, and the shop comes back.
+    public void EndRun()
+    {
+        if (state != State.Playing) return;
+
+        shopPanel.SetActive(true);
+        ReturnToShop();
+    }
+
     // The Menu opens straight on the machine selection, on this machine.
     private void LoadMenu()
     {

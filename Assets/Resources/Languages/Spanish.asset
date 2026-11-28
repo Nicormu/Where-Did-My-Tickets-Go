@@ -55,3 +55,5 @@ MonoBehaviour:
     text: Tienda
   - key: Start
     text: Empezar
+  - key: ClickContinue
+    text: Click para continuar

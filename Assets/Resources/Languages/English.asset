@@ -18,7 +18,7 @@ MonoBehaviour:
   - key: ClickStart
     text: Click to Start
   - key: Autosave
-    text: Saving your progress
+    text: Saving your progress...
   - key: Play
     text: Play
   - key: Settings
@@ -55,3 +55,5 @@ MonoBehaviour:
     text: Shop
   - key: Start
     text: Start
+  - key: ClickContinue
+    text: Click to continue

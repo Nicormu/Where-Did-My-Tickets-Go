@@ -393,7 +393,7 @@ MonoBehaviour:
   hoverOffset: {x: 0, y: 0}
   hoverClip: {fileID: 0}
   navigator: {fileID: 1714775895}
-  menuIndex: 1
+  menuIndex: 0
 --- !u!222 &71690013
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1996,7 +1996,7 @@ MonoBehaviour:
   hoverOffset: {x: 0, y: 0}
   hoverClip: {fileID: 0}
   navigator: {fileID: 1714775895}
-  menuIndex: 0
+  menuIndex: 1
 --- !u!222 &183070405
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5264,7 +5264,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -400, y: 200}
-  m_SizeDelta: {x: 800, y: 400}
+  m_SizeDelta: {x: 800, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &766939314
 MonoBehaviour:
@@ -5507,6 +5507,7 @@ GameObject:
   - component: {fileID: 785372876}
   - component: {fileID: 785372878}
   - component: {fileID: 785372877}
+  - component: {fileID: 785372879}
   m_Layer: 5
   m_Name: TicketImage
   m_TagString: Untagged
@@ -5571,6 +5572,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 785372875}
   m_CullTransparentMesh: 1
+--- !u!114 &785372879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785372875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d1a203c7ed9f85f0ab47ac0c9aa9dfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFloatingEffect
+  targetTransform: {fileID: 785372876}
+  amplitude: {x: 5, y: 5}
+  frequency: 2
+  tiltAngle: 2
+  tiltFrequency: 1.5
+  randomizeStart: 1
 --- !u!1 &799078937
 GameObject:
   m_ObjectHideFlags: 0
@@ -10503,8 +10522,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 183070401}
   - {fileID: 71690009}
+  - {fileID: 183070401}
   m_Father: {fileID: 1020060798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
