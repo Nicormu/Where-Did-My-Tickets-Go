@@ -83,3 +83,31 @@ MonoBehaviour:
     text: 'Puntaje Total:'
   - key: TicketsWon
     text: 'Tickets Ganados:'
+  - key: ExtraBall
+    text: Bola Extra
+  - key: ExtraBallDescription
+    text: "\xBFTe estas quedando sin bolas?"
+  - key: SoldOut
+    text: Vendido
+  - key: ScoreMultiplier
+    text: Multiplicador de Puntaje
+  - key: ScoreMultiplierDescription
+    text: "M\xE1s puntos..."
+  - key: Welcome
+    text: Bienvenido
+  - key: Reroll
+    text: Cambiar
+  - key: Continue
+    text: Continuar
+  - key: Wallet
+    text: 'Monedero:'
+  - key: BallSpeed
+    text: Rapi-Dash
+  - key: BallSpeedDescription
+    text: "\xBFAceite en una bola?"
+  - key: SlowFall
+    text: "\xBFPlumas?"
+  - key: SlowFallDescription
+    text: A eso llamo caer con estilo
+  - key: Stuck
+    text: "\xA1Bola estancada! Se reiniciara en {n}"

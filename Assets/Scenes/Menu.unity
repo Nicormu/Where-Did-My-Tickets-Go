@@ -2723,8 +2723,8 @@ MonoBehaviour:
   horizontal: 0
   repeatDelay: 0.25
   cursorOffset: {x: -360, y: 0}
-  moveClip: {fileID: 0}
-  selectClip: {fileID: 0}
+  moveClip: {fileID: 8300000, guid: f92b288c8cb6af6e5a378f8387489a49, type: 3}
+  selectClip: {fileID: 8300000, guid: 83ac26947fc43fc779f7f678601ad3f5, type: 3}
 --- !u!1 &455492354
 GameObject:
   m_ObjectHideFlags: 0
@@ -4054,8 +4054,8 @@ MonoBehaviour:
   horizontal: 0
   repeatDelay: 0.25
   cursorOffset: {x: -200, y: 10}
-  moveClip: {fileID: 0}
-  selectClip: {fileID: 0}
+  moveClip: {fileID: 8300000, guid: f92b288c8cb6af6e5a378f8387489a49, type: 3}
+  selectClip: {fileID: 8300000, guid: 83ac26947fc43fc779f7f678601ad3f5, type: 3}
 --- !u!1 &561374686
 GameObject:
   m_ObjectHideFlags: 0
@@ -7415,8 +7415,8 @@ MonoBehaviour:
   horizontal: 1
   repeatDelay: 0.25
   cursorOffset: {x: -125, y: 10}
-  moveClip: {fileID: 0}
-  selectClip: {fileID: 0}
+  moveClip: {fileID: 8300000, guid: f92b288c8cb6af6e5a378f8387489a49, type: 3}
+  selectClip: {fileID: 8300000, guid: 83ac26947fc43fc779f7f678601ad3f5, type: 3}
 --- !u!1 &1169050117
 GameObject:
   m_ObjectHideFlags: 0
@@ -10551,8 +10551,8 @@ MonoBehaviour:
   horizontal: 1
   repeatDelay: 0.25
   cursorOffset: {x: -240, y: 10}
-  moveClip: {fileID: 0}
-  selectClip: {fileID: 0}
+  moveClip: {fileID: 8300000, guid: f92b288c8cb6af6e5a378f8387489a49, type: 3}
+  selectClip: {fileID: 8300000, guid: 83ac26947fc43fc779f7f678601ad3f5, type: 3}
 --- !u!1 &1748953585
 GameObject:
   m_ObjectHideFlags: 0

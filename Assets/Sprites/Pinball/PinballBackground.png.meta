@@ -123,7 +123,7 @@ TextureImporter:
         width: 270
         height: 480
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -136,11 +136,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: PinballBackground_1
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 21
+        width: 22
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d0cd8c135c7f551a8d973e4c09847f
+      internalID: 1458216399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3a815722e9224687da3fde31eb4dd183
     internalID: 0
     vertices: []
     indices: 
@@ -151,6 +173,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       PinballBackground_0: -7547932610038114505
+      PinballBackground_1: 1458216399
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

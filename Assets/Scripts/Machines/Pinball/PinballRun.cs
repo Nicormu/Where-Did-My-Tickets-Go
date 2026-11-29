@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PinballRun : MonoBehaviour
 {
-    private enum State { Idle, Playing, Between, Summary }
+    private enum State { Idle, Playing, Between, Shop, Summary }
 
     public struct RunResult
     {
@@ -31,8 +32,11 @@ public class PinballRun : MonoBehaviour
     [SerializeField] private float endlessGrowthStep = 0.1f;
     [SerializeField, Range(0, 100)] private int endlessPayoutPercent = 100;
 
+    [Header("Wallet")]
+    [SerializeField] private float walletPerPoint = 1f;
+
     [Header("Tickets")]
-    [SerializeField] private int pointsPerTicket = 100;
+    [SerializeField, FormerlySerializedAs("pointsPerTicket")] private int walletPerTicket = 100;
     [SerializeField, Range(0, 100)] private int lossPayoutPercent = 30;
 
     [Header("Input")]
@@ -47,6 +51,8 @@ public class PinballRun : MonoBehaviour
     private State state = State.Idle;
     private int roundIndex;
     private int wallet;
+    private float walletCarry;
+    private int roundStartWallet;
     private int bonusTickets;
     private int totalScore;
     private int ticketsEarned;
@@ -61,6 +67,7 @@ public class PinballRun : MonoBehaviour
     public event Action TargetReachedEvent;
     public event Action RoundBegan;
     public event Action RoundEnded;
+    public event Action ShopOpened;
     public event Action<RunResult> RunEnded;
 
     // Rounds count from 1 on screen.
@@ -68,6 +75,9 @@ public class PinballRun : MonoBehaviour
     public int Target => TargetFor(roundIndex);
     public int Wallet => wallet;
     public bool IsTargetReached => targetReached;
+
+    // What the wallet held when the round began, the shop counts up from here.
+    public int RoundStartWallet => roundStartWallet;
 
     // The name of the retire key as the player's keyboard shows it.
     public string RetireKeyName
@@ -89,7 +99,8 @@ public class PinballRun : MonoBehaviour
 
         endlessGrowth = Mathf.Max(1.01f, endlessGrowth);
         endlessGrowthStep = Mathf.Max(0f, endlessGrowthStep);
-        pointsPerTicket = Mathf.Max(1, pointsPerTicket);
+        walletPerPoint = Mathf.Max(0f, walletPerPoint);
+        walletPerTicket = Mathf.Max(1, walletPerTicket);
         roundEndDelay = Mathf.Max(0f, roundEndDelay);
         if (controller == null) controller = GetComponent<MachineSceneController>();
         if (game == null) game = GetComponent<PinballGame>();
@@ -166,9 +177,9 @@ public class PinballRun : MonoBehaviour
             return;
         }
 
-        // The shop between rounds goes here later. For now the next round starts by itself.
-        roundIndex++;
-        StartRound();
+        // The shop takes it from here and calls ContinueFromShop when the player is done.
+        state = State.Shop;
+        ShopOpened?.Invoke();
     }
 
     private void OnRunStarted()
@@ -183,11 +194,13 @@ public class PinballRun : MonoBehaviour
     {
         roundIndex = 0;
         wallet = 0;
+        walletCarry = 0f;
         bonusTickets = 0;
         totalScore = 0;
         ticketsEarned = 0;
         runOver = false;
 
+        RunUpgrades.Reset();
         game.BeginRun();
         WalletChanged?.Invoke(wallet);
         StartRound();
@@ -196,6 +209,7 @@ public class PinballRun : MonoBehaviour
     private void StartRound()
     {
         targetReached = false;
+        roundStartWallet = wallet;
         state = State.Playing;
 
         RoundChanged?.Invoke(Round);
@@ -203,6 +217,41 @@ public class PinballRun : MonoBehaviour
         RoundBegan?.Invoke();
 
         game.BeginRound();
+    }
+
+    // Called by the shop when the player leaves it.
+    public void ContinueFromShop()
+    {
+        if (state != State.Shop) return;
+
+        roundIndex++;
+        StartRound();
+    }
+
+    // The shop pays with the wallet. Returns false if it can't be paid.
+    public bool TrySpend(int amount)
+    {
+        if (state != State.Shop || amount < 0 || amount > wallet) return false;
+
+        wallet -= amount;
+        WalletChanged?.Invoke(wallet);
+        return true;
+    }
+
+    public bool TryBuy(UpgradeData upgrade)
+    {
+        if (upgrade == null || RunUpgrades.IsMaxed(upgrade)) return false;
+        if (!TrySpend(upgrade.Price)) return false;
+
+        RunUpgrades.Add(upgrade);
+
+        // Extra balls count right away, the other effects are read by whoever needs them.
+        if (upgrade.Kind == UpgradeData.Effect.ExtraBalls)
+        {
+            game.AddBalls(Mathf.RoundToInt(upgrade.ValuePerLevel));
+        }
+
+        return true;
     }
 
     // Called by the summary panel.
@@ -219,6 +268,7 @@ public class PinballRun : MonoBehaviour
         if (state != State.Summary || !result.CanGoEndless) return;
 
         wallet = 0;
+        walletCarry = 0f;
         bonusTickets = 0;
         runOver = false;
         WalletChanged?.Invoke(wallet);
@@ -235,11 +285,20 @@ public class PinballRun : MonoBehaviour
         if (controller != null) controller.EndRun();
     }
 
+    // Points become wallet here. The decimals left over carry to the next hit, so nothing is lost.
+    private int ToWallet(int points)
+    {
+        walletCarry += points * walletPerPoint;
+        int whole = Mathf.FloorToInt(walletCarry);
+        walletCarry -= whole;
+        return whole;
+    }
+
     private void OnScoreAdded(int amount)
     {
         if (state != State.Playing) return;
 
-        wallet += amount;
+        wallet += ToWallet(amount);
         totalScore += amount;
         WalletChanged?.Invoke(wallet);
 
@@ -301,7 +360,7 @@ public class PinballRun : MonoBehaviour
         bool endless = InEndless;
 
         int percent = won ? 100 : (endless ? endlessPayoutPercent : lossPayoutPercent);
-        int total = (wallet / pointsPerTicket + bonusTickets) * percent / 100;
+        int total = (wallet / walletPerTicket + bonusTickets) * percent / 100;
         if (total > 0) SaveData.AddTickets(total);
         ticketsEarned += total;
 

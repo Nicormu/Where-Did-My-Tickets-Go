@@ -83,3 +83,31 @@ MonoBehaviour:
     text: 'Total Score:'
   - key: TicketsWon
     text: 'Tickets Won:'
+  - key: ExtraBall
+    text: Extra Ball
+  - key: ExtraBallDescription
+    text: Running out of balls?
+  - key: SoldOut
+    text: Sold Out
+  - key: ScoreMultiplier
+    text: Score Multiplier
+  - key: ScoreMultiplierDescription
+    text: More points...
+  - key: Welcome
+    text: Welcome
+  - key: Reroll
+    text: Reroll
+  - key: Continue
+    text: Continue
+  - key: Wallet
+    text: 'Wallet:'
+  - key: BallSpeed
+    text: Speedier
+  - key: BallSpeedDescription
+    text: How put oil on the ball?
+  - key: SlowFall
+    text: Feathers?
+  - key: SlowFallDescription
+    text: That's falling with style
+  - key: Stuck
+    text: Ball stuck! Reset in {n}

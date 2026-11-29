@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 using TMPro;
 
@@ -6,6 +7,8 @@ public class PinballHud : MonoBehaviour
     [Header("Pieces")]
     [SerializeField] private PinballGame game;
     [SerializeField] private PinballRun run;
+    [SerializeField] private ComboMeter combo;
+    [SerializeField] private RecentPoints recent;
     [SerializeField] private GameObject panel;
 
     [Header("Texts")]
@@ -19,16 +22,32 @@ public class PinballHud : MonoBehaviour
     [SerializeField] private TMP_Text retireHint;
     [SerializeField] private string retireTextKey = "hud.retire";
 
+    [Header("Stuck hint")]
+    [SerializeField] private TMP_Text stuckHint;
+    [SerializeField] private string stuckTextKey = "hud.stuck";
+
+    [Header("Combo hint")]
+    [SerializeField] private TMP_Text comboText;
+    [SerializeField] private string comboTextKey = "hud.combo";
+
+    [Header("Spinner window hint")]
+    [SerializeField] private TMP_Text windowText;
+    [SerializeField] private string windowTextKey = "hud.window";
+
+    private int shownWindow;
+
     private void Start()
     {
         game.ScoreChanged += ShowScore;
         game.BallsChanged += ShowBalls;
+        game.StuckCountdown += ShowStuckHint;
         run.RoundChanged += ShowRound;
         run.TargetChanged += ShowTarget;
         run.WalletChanged += ShowWallet;
         run.TargetReachedEvent += ShowRetireHint;
         run.RoundBegan += OnRoundBegan;
         run.RoundEnded += OnRoundEnded;
+        if (combo != null) combo.Changed += ShowCombo;
 
         ShowScore(game.Score);
         ShowBalls(game.BallsLeft);
@@ -36,6 +55,9 @@ public class PinballHud : MonoBehaviour
         ShowTarget(run.Target);
         ShowWallet(run.Wallet);
         HideRetireHint();
+        HideStuckHint();
+        ShowCombo();
+        ShowWindow(0);
         HidePanel();
     }
 
@@ -45,6 +67,7 @@ public class PinballHud : MonoBehaviour
         {
             game.ScoreChanged -= ShowScore;
             game.BallsChanged -= ShowBalls;
+            game.StuckCountdown -= ShowStuckHint;
         }
 
         if (run != null)
@@ -56,6 +79,20 @@ public class PinballHud : MonoBehaviour
             run.RoundBegan -= OnRoundBegan;
             run.RoundEnded -= OnRoundEnded;
         }
+
+        if (combo != null) combo.Changed -= ShowCombo;
+    }
+
+    // The window empties with time, so it is read every frame.
+    private void Update()
+    {
+        if (recent == null) return;
+
+        int points = recent.Points;
+        if (points == shownWindow) return;
+
+        shownWindow = points;
+        ShowWindow(points);
     }
 
     private void ShowScore(int value)
@@ -86,12 +123,14 @@ public class PinballHud : MonoBehaviour
     private void OnRoundBegan()
     {
         HideRetireHint();
+        HideStuckHint();
         ShowPanel();
     }
 
     private void OnRoundEnded()
     {
         HideRetireHint();
+        HideStuckHint();
         HidePanel();
     }
 
@@ -107,6 +146,57 @@ public class PinballHud : MonoBehaviour
     private void HideRetireHint()
     {
         if (retireHint != null) retireHint.gameObject.SetActive(false);
+    }
+
+    // The text carries a {n} marker that gets the seconds left. Zero hides it.
+    private void ShowStuckHint(int seconds)
+    {
+        if (stuckHint == null) return;
+
+        if (seconds <= 0)
+        {
+            stuckHint.gameObject.SetActive(false);
+            return;
+        }
+
+        stuckHint.text = Localization.Get(stuckTextKey).Replace("{n}", seconds.ToString());
+        stuckHint.gameObject.SetActive(true);
+    }
+
+    private void HideStuckHint()
+    {
+        if (stuckHint != null) stuckHint.gameObject.SetActive(false);
+    }
+
+    // The text carries a {n} marker that gets the multiplier. It hides when there is no combo.
+    private void ShowCombo()
+    {
+        if (comboText == null) return;
+
+        if (combo == null || combo.Hits <= 0)
+        {
+            comboText.gameObject.SetActive(false);
+            return;
+        }
+
+        string multiplier = combo.Multiplier.ToString("0.#", CultureInfo.InvariantCulture);
+        comboText.text = Localization.Get(comboTextKey).Replace("{n}", multiplier);
+        comboText.gameObject.SetActive(true);
+    }
+
+    // The text carries a {n} marker that gets the points of the window. Zero hides it.
+    private void ShowWindow(int points)
+    {
+        if (windowText == null) return;
+
+        if (points <= 0)
+        {
+            windowText.gameObject.SetActive(false);
+            return;
+        }
+
+        windowText.text = Localization.Get(windowTextKey).Replace("{n}", points.ToString());
+        windowText.gameObject.SetActive(true);
     }
 
     private void ShowPanel()

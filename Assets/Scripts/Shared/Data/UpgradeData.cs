@@ -1,0 +1,35 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "NewUpgrade", menuName = "Machines/Upgrade Data")]
+public class UpgradeData : ScriptableObject
+{
+    public enum Effect { ExtraBalls, ScoreMultiplier, BallSpeed, SlowFall }
+
+    [Header("Identity")]
+    [SerializeField] private string id = "";
+    [SerializeField] private string nameKey = "";
+    [SerializeField] private string descriptionKey = "";
+
+    [Header("Shop")]
+    [SerializeField] private int price = 100;
+    [SerializeField] private int maxLevel = 1;
+
+    [Header("Effect")]
+    [SerializeField] private Effect effect = Effect.ExtraBalls;
+    [SerializeField] private float valuePerLevel = 1f;
+
+    // Fill it and never change it after players have saves.
+    public string Id => string.IsNullOrWhiteSpace(id) ? name : id;
+    public string NameKey => nameKey;
+    public string DescriptionKey => descriptionKey;
+    public int Price => price;
+    public int MaxLevel => maxLevel;
+    public Effect Kind => effect;
+    public float ValuePerLevel => valuePerLevel;
+
+    private void OnValidate()
+    {
+        price = Mathf.Max(0, price);
+        maxLevel = Mathf.Max(1, maxLevel);
+    }
+}
