@@ -111,3 +111,7 @@ MonoBehaviour:
     text: That's falling with style
   - key: Stuck
     text: Ball stuck! Reset in {n}
+  - key: Combo
+    text: x{n}
+  - key: Window
+    text: '{n}'

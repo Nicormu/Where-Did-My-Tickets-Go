@@ -31,7 +31,6 @@ public class CountUpText : MonoBehaviour
         if (targetText == null) targetText = GetComponent<TMP_Text>();
     }
 
-    // If the object turns off mid count, it jumps to the final number so nothing waits forever.
     private void OnDisable()
     {
         if (counting) Finish();
@@ -41,7 +40,6 @@ public class CountUpText : MonoBehaviour
     {
         if (!counting) return;
 
-        // Clamped so a browser hiccup doesn't make the count jump.
         progress = Mathf.MoveTowards(progress, 1f, Mathf.Min(Time.unscaledDeltaTime, 0.1f) / duration);
 
         float eased = 1f - (1f - progress) * (1f - progress);
@@ -58,6 +56,11 @@ public class CountUpText : MonoBehaviour
         counting = from != to;
 
         Show(counting ? from : to);
+    }
+
+    public void Stop()
+    {
+        counting = false;
     }
 
     private void Finish()

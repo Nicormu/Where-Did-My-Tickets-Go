@@ -1,9 +1,12 @@
 using System.Globalization;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class PinballHud : MonoBehaviour
 {
+    private enum PayPhase { None, Merging, ShowingFormula, ShowingResult, Draining }
+
     [Header("Pieces")]
     [SerializeField] private PinballGame game;
     [SerializeField] private PinballRun run;
@@ -13,6 +16,7 @@ public class PinballHud : MonoBehaviour
 
     [Header("Texts")]
     [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private CountUpText scoreCounter;
     [SerializeField] private TMP_Text ballsText;
     [SerializeField] private TMP_Text roundText;
     [SerializeField] private TMP_Text targetText;
@@ -28,13 +32,103 @@ public class PinballHud : MonoBehaviour
 
     [Header("Combo hint")]
     [SerializeField] private TMP_Text comboText;
+    [SerializeField] private RectTransform comboBar;
+    [SerializeField] private UIFloatingEffect comboEffect;
     [SerializeField] private string comboTextKey = "hud.combo";
+    [SerializeField] private int minHits = 1;
+    [SerializeField] private float baseFrequency = 2f;
+    [SerializeField] private float frequencyPerHit = -0.35f;
+
+    [Header("Fire effects")]
+    [SerializeField] private Material comboFireMaterial;
+    [SerializeField] private Material barFireMaterial;
+    [SerializeField] private Gradient comboFireGradient;
+    [SerializeField] private Gradient barFireGradient;
 
     [Header("Spinner window hint")]
     [SerializeField] private TMP_Text windowText;
+    [SerializeField] private CountUpText windowCounter;
+    [SerializeField] private UIFloatingEffect windowEffect;
     [SerializeField] private string windowTextKey = "hud.window";
 
-    private int shownWindow;
+    [Header("Pay animation")]
+    [SerializeField] private float mergeDuration = 0.25f;
+    [SerializeField] private float formulaDuration = 0.35f;
+    [SerializeField] private float resultDuration = 0.3f;
+    [SerializeField] private float resultPopScale = 1.25f;
+
+    private static readonly int FireIntensityId = Shader.PropertyToID("_FireIntensity");
+
+    private int shownWindow = -1;
+    private PayPhase payPhase = PayPhase.None;
+    private float phaseTimer;
+    private int pendingWindowPoints;
+    private float pendingMultiplier;
+    private int pendingPaid;
+    private int pendingScoreBefore;
+    private int pendingScoreAfter;
+
+    private Image comboBarImage;
+    private Material comboFireInstance;
+    private Material barFireInstance;
+    private RectTransform comboRect;
+    private RectTransform windowRect;
+    private Vector2 comboBasePos;
+    private Vector2 windowBasePos;
+    private Vector3 comboBaseScale = Vector3.one;
+    private Vector3 windowBaseScale = Vector3.one;
+    private Color comboBaseColor = Color.white;
+    private Color barBaseColor = Color.white;
+    private Vector3 comboBarInitialScale = Vector3.one;
+
+    public bool IsAnimatingScore => payPhase != PayPhase.None || (scoreCounter != null && scoreCounter.IsCounting);
+
+    private void Awake()
+    {
+        if (comboBar != null)
+        {
+            comboBarInitialScale = comboBar.localScale;
+            comboBarImage = comboBar.GetComponent<Image>();
+            if (comboBarImage != null) barBaseColor = comboBarImage.color;
+        }
+
+        if (scoreCounter == null && scoreText != null) scoreCounter = scoreText.GetComponent<CountUpText>();
+        if (windowCounter == null && windowText != null) windowCounter = windowText.GetComponent<CountUpText>();
+
+        if (comboText != null)
+        {
+            comboRect = comboText.GetComponent<RectTransform>();
+            comboBasePos = comboRect.anchoredPosition;
+            comboBaseScale = comboRect.localScale;
+            comboBaseColor = comboText.color;
+        }
+
+        if (windowText != null)
+        {
+            windowRect = windowText.GetComponent<RectTransform>();
+            windowBasePos = windowRect.anchoredPosition;
+            windowBaseScale = windowRect.localScale;
+        }
+
+        SetupFireMaterials();
+    }
+
+    private void SetupFireMaterials()
+    {
+        if (comboFireMaterial != null && comboText != null)
+        {
+            comboFireInstance = new Material(comboFireMaterial);
+            comboFireInstance.SetFloat(FireIntensityId, 0f);
+            comboText.fontMaterial = comboFireInstance;
+        }
+
+        if (barFireMaterial != null && comboBarImage != null)
+        {
+            barFireInstance = new Material(barFireMaterial);
+            barFireInstance.SetFloat(FireIntensityId, 0f);
+            comboBarImage.material = barFireInstance;
+        }
+    }
 
     private void Start()
     {
@@ -47,7 +141,11 @@ public class PinballHud : MonoBehaviour
         run.TargetReachedEvent += ShowRetireHint;
         run.RoundBegan += OnRoundBegan;
         run.RoundEnded += OnRoundEnded;
-        if (combo != null) combo.Changed += ShowCombo;
+        if (combo != null)
+        {
+            combo.Changed += ShowCombo;
+            combo.Paid += OnComboPaid;
+        }
 
         ShowScore(game.Score);
         ShowBalls(game.BallsLeft);
@@ -57,7 +155,6 @@ public class PinballHud : MonoBehaviour
         HideRetireHint();
         HideStuckHint();
         ShowCombo();
-        ShowWindow(0);
         HidePanel();
     }
 
@@ -80,12 +177,27 @@ public class PinballHud : MonoBehaviour
             run.RoundEnded -= OnRoundEnded;
         }
 
-        if (combo != null) combo.Changed -= ShowCombo;
+        if (combo != null)
+        {
+            combo.Changed -= ShowCombo;
+            combo.Paid -= OnComboPaid;
+        }
+
+        if (comboFireInstance != null) Destroy(comboFireInstance);
+        if (barFireInstance != null) Destroy(barFireInstance);
     }
 
-    // The window empties with time, so it is read every frame.
     private void Update()
     {
+        UpdateComboBar();
+        UpdateFireEffects();
+
+        if (payPhase != PayPhase.None)
+        {
+            UpdatePayAnimation();
+            return;
+        }
+
         if (recent == null) return;
 
         int points = recent.Points;
@@ -95,8 +207,242 @@ public class PinballHud : MonoBehaviour
         ShowWindow(points);
     }
 
+    private void UpdateFireEffects()
+    {
+        bool active = combo != null && combo.Hits >= minHits;
+        float comboHeat = active ? combo.MaxProgress : 0f;
+        float barHeat = active ? 1f - combo.RemainingRatio : 0f;
+
+        if (comboFireInstance != null)
+        {
+            comboFireInstance.SetFloat(FireIntensityId, comboHeat);
+        }
+
+        if (comboText != null && payPhase == PayPhase.None)
+        {
+            comboText.color = active && comboFireGradient != null
+                ? comboFireGradient.Evaluate(comboHeat)
+                : comboBaseColor;
+        }
+
+        if (barFireInstance != null)
+        {
+            barFireInstance.SetFloat(FireIntensityId, barHeat);
+        }
+
+        if (comboBarImage != null)
+        {
+            comboBarImage.color = active && barFireGradient != null
+                ? barFireGradient.Evaluate(barHeat)
+                : barBaseColor;
+        }
+    }
+
+    private void UpdateComboBar()
+    {
+        if (comboBar == null) return;
+
+        if (combo == null || combo.Hits < minHits)
+        {
+            if (comboBar.gameObject.activeSelf) comboBar.gameObject.SetActive(false);
+            return;
+        }
+
+        if (!comboBar.gameObject.activeSelf) comboBar.gameObject.SetActive(true);
+
+        Vector3 scale = comboBarInitialScale;
+        scale.x = comboBarInitialScale.x * combo.RemainingRatio;
+        comboBar.localScale = scale;
+    }
+
+    private void OnComboPaid(int windowPoints, float multiplier, int paid, int scoreBefore, int scoreAfter)
+    {
+        pendingWindowPoints = windowPoints;
+        pendingMultiplier = multiplier;
+        pendingPaid = paid;
+        pendingScoreBefore = scoreBefore;
+        pendingScoreAfter = scoreAfter;
+
+        if (windowText == null || comboText == null)
+        {
+            if (scoreCounter != null) scoreCounter.Play(scoreBefore, scoreAfter);
+            HideComboVisuals();
+            return;
+        }
+
+        if (windowCounter != null) windowCounter.Stop();
+        SetEffectsEnabled(false);
+
+        comboText.gameObject.SetActive(true);
+        windowText.gameObject.SetActive(true);
+
+        if (comboRect != null)
+        {
+            comboRect.anchoredPosition = comboBasePos;
+            comboRect.localScale = comboBaseScale;
+        }
+        if (windowRect != null)
+        {
+            windowRect.anchoredPosition = windowBasePos;
+            windowRect.localScale = windowBaseScale;
+        }
+
+        windowText.text = Localization.Get(windowTextKey).Replace("{n}", windowPoints.ToString());
+
+        payPhase = PayPhase.Merging;
+        phaseTimer = 0f;
+    }
+
+    private void UpdatePayAnimation()
+    {
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+
+        if (payPhase == PayPhase.Merging)
+        {
+            phaseTimer += dt;
+            float t = mergeDuration > 0f ? Mathf.Clamp01(phaseTimer / mergeDuration) : 1f;
+            float eased = 1f - (1f - t) * (1f - t);
+
+            Vector2 center = (comboBasePos + windowBasePos) * 0.5f;
+            if (comboRect != null) comboRect.anchoredPosition = Vector2.Lerp(comboBasePos, center, eased);
+            if (windowRect != null) windowRect.anchoredPosition = Vector2.Lerp(windowBasePos, center, eased);
+
+            if (comboText != null)
+            {
+                Color c = comboText.color;
+                c.a = Mathf.Lerp(1f, 0f, eased);
+                comboText.color = c;
+            }
+
+            if (t >= 1f)
+            {
+                if (comboText != null) comboText.gameObject.SetActive(false);
+
+                string mult = pendingMultiplier.ToString("0.0", CultureInfo.InvariantCulture);
+                if (windowText != null)
+                {
+                    windowText.text = pendingWindowPoints + " x" + mult;
+                }
+                if (windowRect != null)
+                {
+                    windowRect.localScale = windowBaseScale * resultPopScale;
+                }
+
+                payPhase = PayPhase.ShowingFormula;
+                phaseTimer = 0f;
+            }
+            return;
+        }
+
+        if (payPhase == PayPhase.ShowingFormula)
+        {
+            phaseTimer += dt;
+            float t = formulaDuration > 0f ? Mathf.Clamp01(phaseTimer / formulaDuration) : 1f;
+            if (windowRect != null)
+            {
+                windowRect.localScale = Vector3.Lerp(windowBaseScale * resultPopScale, windowBaseScale, t);
+            }
+
+            if (t >= 1f)
+            {
+                if (windowText != null)
+                {
+                    windowText.text = Localization.Get(windowTextKey).Replace("{n}", pendingPaid.ToString());
+                }
+                if (windowRect != null)
+                {
+                    windowRect.localScale = windowBaseScale * resultPopScale;
+                }
+
+                payPhase = PayPhase.ShowingResult;
+                phaseTimer = 0f;
+            }
+            return;
+        }
+
+        if (payPhase == PayPhase.ShowingResult)
+        {
+            phaseTimer += dt;
+            float t = resultDuration > 0f ? Mathf.Clamp01(phaseTimer / resultDuration) : 1f;
+            if (windowRect != null)
+            {
+                windowRect.localScale = Vector3.Lerp(windowBaseScale * resultPopScale, windowBaseScale, t);
+            }
+
+            if (t >= 1f)
+            {
+                if (scoreCounter != null) scoreCounter.Play(pendingScoreBefore, pendingScoreAfter);
+
+                if (windowCounter != null)
+                {
+                    windowCounter.Play(pendingPaid, 0);
+                    payPhase = PayPhase.Draining;
+                }
+                else
+                {
+                    HideComboVisuals();
+                }
+            }
+            return;
+        }
+
+        if (payPhase == PayPhase.Draining)
+        {
+            if (windowCounter == null || !windowCounter.IsCounting)
+            {
+                HideComboVisuals();
+            }
+        }
+    }
+
+    private void CancelPayAnimation(bool restoreActiveCombo)
+    {
+        if (payPhase == PayPhase.None) return;
+
+        if (windowCounter != null) windowCounter.Stop();
+        payPhase = PayPhase.None;
+        phaseTimer = 0f;
+        shownWindow = -1;
+
+        if (comboRect != null)
+        {
+            comboRect.anchoredPosition = comboBasePos;
+            comboRect.localScale = comboBaseScale;
+        }
+        if (windowRect != null)
+        {
+            windowRect.anchoredPosition = windowBasePos;
+            windowRect.localScale = windowBaseScale;
+        }
+        if (comboText != null)
+        {
+            comboText.color = comboBaseColor;
+        }
+
+        SetEffectsEnabled(true);
+
+        if (!restoreActiveCombo)
+        {
+            if (comboText != null) comboText.gameObject.SetActive(false);
+            if (windowText != null) windowText.gameObject.SetActive(false);
+        }
+    }
+
+    private void HideComboVisuals()
+    {
+        CancelPayAnimation(false);
+        if (comboBar != null) comboBar.gameObject.SetActive(false);
+    }
+
+    private void SetEffectsEnabled(bool enabled)
+    {
+        if (comboEffect != null) comboEffect.enabled = enabled;
+        if (windowEffect != null) windowEffect.enabled = enabled;
+    }
+
     private void ShowScore(int value)
     {
+        if (scoreCounter != null && scoreCounter.IsCounting) return;
         scoreText.text = value.ToString();
     }
 
@@ -122,19 +468,21 @@ public class PinballHud : MonoBehaviour
 
     private void OnRoundBegan()
     {
+        HideComboVisuals();
         HideRetireHint();
         HideStuckHint();
+        ShowCombo();
         ShowPanel();
     }
 
     private void OnRoundEnded()
     {
+        HideComboVisuals();
         HideRetireHint();
         HideStuckHint();
         HidePanel();
     }
 
-    // The text carries a {key} marker that gets the real key name.
     private void ShowRetireHint()
     {
         if (retireHint == null) return;
@@ -148,7 +496,6 @@ public class PinballHud : MonoBehaviour
         if (retireHint != null) retireHint.gameObject.SetActive(false);
     }
 
-    // The text carries a {n} marker that gets the seconds left. Zero hides it.
     private void ShowStuckHint(int seconds)
     {
         if (stuckHint == null) return;
@@ -168,28 +515,51 @@ public class PinballHud : MonoBehaviour
         if (stuckHint != null) stuckHint.gameObject.SetActive(false);
     }
 
-    // The text carries a {n} marker that gets the multiplier. It hides when there is no combo.
     private void ShowCombo()
     {
-        if (comboText == null) return;
+        bool active = combo != null && combo.Hits >= minHits;
 
-        if (combo == null || combo.Hits <= 0)
+        if (!active)
         {
-            comboText.gameObject.SetActive(false);
+            if (payPhase == PayPhase.None)
+            {
+                if (comboText != null) comboText.gameObject.SetActive(false);
+                if (windowText != null) windowText.gameObject.SetActive(false);
+            }
+            UpdateEffectsFrequency(0);
             return;
         }
 
-        string multiplier = combo.Multiplier.ToString("0.#", CultureInfo.InvariantCulture);
-        comboText.text = Localization.Get(comboTextKey).Replace("{n}", multiplier);
-        comboText.gameObject.SetActive(true);
+        if (payPhase != PayPhase.None)
+        {
+            CancelPayAnimation(true);
+        }
+
+        if (comboText != null)
+        {
+            string multiplier = combo.Multiplier.ToString("0.0", CultureInfo.InvariantCulture);
+            comboText.text = Localization.Get(comboTextKey).Replace("{n}", multiplier);
+            comboText.gameObject.SetActive(true);
+        }
+
+        UpdateEffectsFrequency(combo.Hits - minHits);
+        int currentPoints = recent != null ? recent.Points : 0;
+        shownWindow = currentPoints;
+        ShowWindow(currentPoints);
     }
 
-    // The text carries a {n} marker that gets the points of the window. Zero hides it.
+    private void UpdateEffectsFrequency(int extraHits)
+    {
+        float freq = baseFrequency + Mathf.Max(0, extraHits) * frequencyPerHit;
+        if (comboEffect != null) comboEffect.Frequency = freq;
+        if (windowEffect != null) windowEffect.Frequency = freq;
+    }
+
     private void ShowWindow(int points)
     {
-        if (windowText == null) return;
+        if (windowText == null || payPhase != PayPhase.None) return;
 
-        if (points <= 0)
+        if (combo == null || combo.Hits < minHits)
         {
             windowText.gameObject.SetActive(false);
             return;

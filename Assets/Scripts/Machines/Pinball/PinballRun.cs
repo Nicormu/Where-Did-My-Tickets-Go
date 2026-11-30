@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 public class PinballRun : MonoBehaviour
 {
-    private enum State { Idle, Playing, Between, Shop, Summary }
+    private enum State { Idle, Playing, SettlingBall, SettlingRound, Between, Shop, Summary }
 
     public struct RunResult
     {
@@ -23,6 +23,8 @@ public class PinballRun : MonoBehaviour
     [SerializeField] private MachineSceneController controller;
     [SerializeField] private MachineTutorial tutorial;
     [SerializeField] private PinballGame game;
+    [SerializeField] private ComboMeter combo;
+    [SerializeField] private PinballHud hud;
 
     [Header("Rounds")]
     [SerializeField] private int[] roundTargets = { 500, 1000, 2000, 3500, 5000, 7500, 10000, 14000, 19000, 25000 };
@@ -45,7 +47,6 @@ public class PinballRun : MonoBehaviour
     [Header("Timing (seconds)")]
     [SerializeField] private float roundEndDelay = 2f;
 
-    // Keeps the target inside an int, however far the endless mode goes.
     private const int MaxTarget = 1000000000;
 
     private State state = State.Idle;
@@ -58,6 +59,7 @@ public class PinballRun : MonoBehaviour
     private int ticketsEarned;
     private bool targetReached;
     private bool runOver;
+    private bool retiredByPlayer;
     private float delayTimer;
     private RunResult result;
 
@@ -70,16 +72,12 @@ public class PinballRun : MonoBehaviour
     public event Action ShopOpened;
     public event Action<RunResult> RunEnded;
 
-    // Rounds count from 1 on screen.
     public int Round => roundIndex + 1;
     public int Target => TargetFor(roundIndex);
     public int Wallet => wallet;
     public bool IsTargetReached => targetReached;
-
-    // What the wallet held when the round began, the shop counts up from here.
     public int RoundStartWallet => roundStartWallet;
 
-    // The name of the retire key as the player's keyboard shows it.
     public string RetireKeyName
     {
         get
@@ -91,6 +89,16 @@ public class PinballRun : MonoBehaviour
 
     private bool IsFinalRound => roundIndex == roundTargets.Length - 1;
     private bool InEndless => roundIndex >= roundTargets.Length;
+
+    private bool IsSettled
+    {
+        get
+        {
+            if (combo != null && combo.IsActive) return false;
+            if (hud != null && hud.IsAnimatingScore) return false;
+            return true;
+        }
+    }
 
     private void OnValidate()
     {
@@ -104,6 +112,7 @@ public class PinballRun : MonoBehaviour
         roundEndDelay = Mathf.Max(0f, roundEndDelay);
         if (controller == null) controller = GetComponent<MachineSceneController>();
         if (game == null) game = GetComponent<PinballGame>();
+        if (combo == null) combo = GetComponent<ComboMeter>();
     }
 
     private void Start()
@@ -132,13 +141,20 @@ public class PinballRun : MonoBehaviour
         {
             ReadRetire();
         }
+        else if (state == State.SettlingBall)
+        {
+            WaitBallSettle();
+        }
+        else if (state == State.SettlingRound)
+        {
+            WaitRoundSettle();
+        }
         else if (state == State.Between)
         {
             WaitBetween();
         }
     }
 
-    // After the last round the target keeps growing, a bit faster every round.
     private int TargetFor(int index)
     {
         int last = roundTargets.Length - 1;
@@ -163,21 +179,59 @@ public class PinballRun : MonoBehaviour
         if (kb[retireKey].wasPressedThisFrame) Retire();
     }
 
+    private void WaitBallSettle()
+    {
+        if (!IsSettled) return;
+
+        if (targetReached)
+        {
+            FinalizeRoundOutcome(false);
+            return;
+        }
+
+        state = State.Playing;
+        game.SpawnBall();
+    }
+
+    private void WaitRoundSettle()
+    {
+        if (!IsSettled) return;
+
+        FinalizeRoundOutcome(retiredByPlayer);
+    }
+
+    private void FinalizeRoundOutcome(bool retired)
+    {
+        game.StopRound();
+
+        if (retired)
+        {
+            if (IsFinalRound) FinishRun();
+            else EndRound();
+            return;
+        }
+
+        if (game.BallsLeft <= 0 || (targetReached && IsFinalRound))
+        {
+            FinishRun();
+            return;
+        }
+
+        EndRound();
+    }
+
     private void WaitBetween()
     {
-        // Clamped so a browser hiccup doesn't make the timer jump.
         delayTimer -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
         if (delayTimer > 0f) return;
 
         if (runOver)
         {
-            // The summary panel takes it from here and calls back with the player's choice.
             state = State.Summary;
             RunEnded?.Invoke(result);
             return;
         }
 
-        // The shop takes it from here and calls ContinueFromShop when the player is done.
         state = State.Shop;
         ShopOpened?.Invoke();
     }
@@ -209,6 +263,7 @@ public class PinballRun : MonoBehaviour
     private void StartRound()
     {
         targetReached = false;
+        retiredByPlayer = false;
         roundStartWallet = wallet;
         state = State.Playing;
 
@@ -219,7 +274,6 @@ public class PinballRun : MonoBehaviour
         game.BeginRound();
     }
 
-    // Called by the shop when the player leaves it.
     public void ContinueFromShop()
     {
         if (state != State.Shop) return;
@@ -228,7 +282,6 @@ public class PinballRun : MonoBehaviour
         StartRound();
     }
 
-    // The shop pays with the wallet. Returns false if it can't be paid.
     public bool TrySpend(int amount)
     {
         if (state != State.Shop || amount < 0 || amount > wallet) return false;
@@ -245,7 +298,6 @@ public class PinballRun : MonoBehaviour
 
         RunUpgrades.Add(upgrade);
 
-        // Extra balls count right away, the other effects are read by whoever needs them.
         if (upgrade.Kind == UpgradeData.Effect.ExtraBalls)
         {
             game.AddBalls(Mathf.RoundToInt(upgrade.ValuePerLevel));
@@ -254,7 +306,6 @@ public class PinballRun : MonoBehaviour
         return true;
     }
 
-    // Called by the summary panel.
     public void PlayAgain()
     {
         if (state != State.Summary) return;
@@ -262,7 +313,6 @@ public class PinballRun : MonoBehaviour
         BeginRun();
     }
 
-    // Keeps the run going past the last round. The tickets so far are already paid.
     public void GoEndless()
     {
         if (state != State.Summary || !result.CanGoEndless) return;
@@ -285,7 +335,6 @@ public class PinballRun : MonoBehaviour
         if (controller != null) controller.EndRun();
     }
 
-    // Points become wallet here. The decimals left over carry to the next hit, so nothing is lost.
     private int ToWallet(int points)
     {
         walletCarry += points * walletPerPoint;
@@ -296,7 +345,7 @@ public class PinballRun : MonoBehaviour
 
     private void OnScoreAdded(int amount)
     {
-        if (state != State.Playing) return;
+        if (state != State.Playing && state != State.SettlingBall && state != State.SettlingRound) return;
 
         wallet += ToWallet(amount);
         totalScore += amount;
@@ -320,30 +369,27 @@ public class PinballRun : MonoBehaviour
     {
         if (state != State.Playing) return;
 
-        // Out of lives, or the final round is cleared: the run is over.
-        if (ballsLeft <= 0 || (targetReached && IsFinalRound))
-        {
-            FinishRun();
-            return;
-        }
+        game.Freeze();
+        if (combo != null) combo.AccelerateToFinish();
 
-        // The ball lost after the target still counts, and sends the player on.
-        if (targetReached)
+        if (ballsLeft <= 0 || targetReached)
         {
-            EndRound();
-            return;
+            retiredByPlayer = false;
+            state = State.SettlingRound;
         }
-
-        game.SpawnBall();
+        else
+        {
+            state = State.SettlingBall;
+        }
     }
 
-    // Leaves the round with every life still in hand.
     private void Retire()
     {
-        game.StopRound();
+        game.Freeze();
+        if (combo != null) combo.AccelerateToFinish();
 
-        if (IsFinalRound) FinishRun();
-        else EndRound();
+        retiredByPlayer = true;
+        state = State.SettlingRound;
     }
 
     private void EndRound()
@@ -353,7 +399,6 @@ public class PinballRun : MonoBehaviour
         RoundEnded?.Invoke();
     }
 
-    // Tickets are paid here, and only here.
     private void FinishRun()
     {
         bool won = IsFinalRound && targetReached;

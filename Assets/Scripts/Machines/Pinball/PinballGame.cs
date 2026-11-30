@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class PinballGame : MonoBehaviour
 {
-    private enum State { Idle, Ready, InPlay }
+    private enum State { Idle, Ready, InPlay, Frozen }
 
     [Header("Pieces")]
     [SerializeField] private Plunger plunger;
     [SerializeField] private PinballBall ballPrefab;
     [SerializeField] private Transform launchPoint;
+    [SerializeField] private ComboMeter combo;
 
     [Header("Run")]
     [SerializeField] private int startingBalls = 3;
@@ -34,16 +35,11 @@ public class PinballGame : MonoBehaviour
     public event Action<int> ScoreAdded;
     public event Action<int> TicketsAdded;
     public event Action<int> BallLost;
-
-    // Seconds left before a stuck ball is reset, 0 when there is nothing to show.
     public event Action<int> StuckCountdown;
 
-    // Score of the current round only.
     public int Score => score;
     public int BallsLeft => ballsLeft;
-    public bool IsRunning => state == State.Ready || state == State.InPlay;
-
-    // The ball in play, or null between balls. The camera follows it.
+    public bool IsRunning => state == State.Ready || state == State.InPlay || state == State.Frozen;
     public PinballBall Ball => ball;
 
     private void OnValidate()
@@ -53,12 +49,14 @@ public class PinballGame : MonoBehaviour
         stuckTime = Mathf.Max(0.5f, stuckTime);
         countdownSeconds = Mathf.Max(0f, countdownSeconds);
         physicsStep = Mathf.Clamp(physicsStep, 0.002f, 0.02f);
+        if (combo == null) combo = GetComponent<ComboMeter>();
     }
 
     private void Awake()
     {
         previousStep = Time.fixedDeltaTime;
         Time.fixedDeltaTime = physicsStep;
+        if (combo == null) combo = GetComponent<ComboMeter>();
     }
 
     private void OnDestroy()
@@ -70,7 +68,6 @@ public class PinballGame : MonoBehaviour
     {
         if (state != State.InPlay || ball == null) return;
 
-        // A ball that keeps moving is never stuck.
         if (ball.Body.linearVelocity.sqrMagnitude > stuckSpeed * stuckSpeed)
         {
             stuckTimer = 0f;
@@ -78,7 +75,6 @@ public class PinballGame : MonoBehaviour
             return;
         }
 
-        // Clamped so a browser hiccup doesn't make the timer jump.
         stuckTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
         if (stuckTimer >= stuckTime)
         {
@@ -86,19 +82,16 @@ public class PinballGame : MonoBehaviour
             return;
         }
 
-        // The last seconds before the reset are counted on screen.
         float left = stuckTime - stuckTimer;
         ShowCountdown(left <= countdownSeconds ? Mathf.CeilToInt(left) : 0);
     }
 
-    // The balls are the lives of the whole run, so only a new run refills them.
     public void BeginRun()
     {
         ballsLeft = startingBalls;
         BallsChanged?.Invoke(ballsLeft);
     }
 
-    // The shop uses this when an extra ball is bought in the middle of a run.
     public void AddBalls(int amount)
     {
         if (amount <= 0) return;
@@ -114,7 +107,22 @@ public class PinballGame : MonoBehaviour
         SpawnBall();
     }
 
-    // Ends the round without losing a ball, used when the player retires.
+    public void Freeze()
+    {
+        if (!IsRunning) return;
+
+        state = State.Frozen;
+        plunger.Disarm();
+        ShowCountdown(0);
+
+        if (ball != null && ball.Body != null)
+        {
+            ball.Body.linearVelocity = Vector2.zero;
+            ball.Body.angularVelocity = 0f;
+            ball.Body.simulated = false;
+        }
+    }
+
     public void StopRound()
     {
         if (ball != null)
@@ -132,8 +140,15 @@ public class PinballGame : MonoBehaviour
     {
         if (!IsRunning) return;
 
-        // The multiplier goes first, so the score, the target and the wallet all see the same number.
         amount = Mathf.RoundToInt(amount * RunUpgrades.ScoreMultiplier);
+        if (amount <= 0) return;
+
+        if (combo != null && !combo.IsPaying)
+        {
+            if (state == State.Frozen) return;
+            combo.RegisterHit(amount);
+            return;
+        }
 
         score += amount;
         ScoreChanged?.Invoke(score);
@@ -142,37 +157,42 @@ public class PinballGame : MonoBehaviour
 
     public void AddTickets(int amount)
     {
-        if (!IsRunning || amount <= 0) return;
+        if (state != State.Ready && state != State.InPlay) return;
+        if (amount <= 0) return;
 
         TicketsAdded?.Invoke(amount);
     }
 
     public void BallDrained(PinballBall drained)
     {
-        if (!IsRunning || drained != ball) return;
+        if ((state != State.Ready && state != State.InPlay) || drained != ball) return;
 
         plunger.Disarm();
         Destroy(ball.gameObject);
         ball = null;
-        state = State.Idle;
+        state = State.Frozen;
         ShowCountdown(0);
 
         ballsLeft--;
         BallsChanged?.Invoke(ballsLeft);
 
-        // PinballRun decides what comes next: another ball, the shop or the end of the run.
         BallLost?.Invoke(ballsLeft);
     }
 
     public void SpawnBall()
     {
+        if (ball != null)
+        {
+            Destroy(ball.gameObject);
+            ball = null;
+        }
+
         ball = Instantiate(ballPrefab, launchPoint.position, Quaternion.identity);
         stuckTimer = 0f;
         state = State.Ready;
         plunger.Arm(ball.Body, OnBallLaunched);
     }
 
-    // Puts a stuck ball back on the plunger. It doesn't cost a life.
     private void ReturnBallToPlunger()
     {
         ball.Body.linearVelocity = Vector2.zero;
@@ -191,11 +211,9 @@ public class PinballGame : MonoBehaviour
         stuckTimer = 0f;
         state = State.InPlay;
 
-        // The speed cap of the ball grows from this moment.
         if (ball != null) ball.StartFlight();
     }
 
-    // Only fires when the number changes.
     private void ShowCountdown(int seconds)
     {
         if (seconds == shownCountdown) return;

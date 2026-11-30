@@ -118,12 +118,12 @@ TextureImporter:
       name: IntroBackground_0
       rect:
         serializedVersion: 2
-        x: 144
-        y: 205
-        width: 1760
-        height: 1328
+        x: 37
+        y: 53
+        width: 438
+        height: 331
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

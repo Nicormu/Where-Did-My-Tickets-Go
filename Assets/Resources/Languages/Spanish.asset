@@ -111,3 +111,7 @@ MonoBehaviour:
     text: A eso llamo caer con estilo
   - key: Stuck
     text: "\xA1Bola estancada! Se reiniciara en {n}"
+  - key: Combo
+    text: x{n}
+  - key: Window
+    text: '{n}'

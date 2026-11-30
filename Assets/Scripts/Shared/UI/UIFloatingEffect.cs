@@ -18,7 +18,14 @@ public class UIFloatingEffect : MonoBehaviour
 
     private Vector2 basePosition;
     private Quaternion baseRotation;
-    private float timeOffset;
+    private float phase;
+    private float tiltPhase;
+
+    public float Frequency
+    {
+        get => frequency;
+        set => frequency = Mathf.Max(0f, value);
+    }
 
     private void OnValidate()
     {
@@ -36,7 +43,8 @@ public class UIFloatingEffect : MonoBehaviour
 
         if (randomizeStart)
         {
-            timeOffset = Random.Range(0f, 100f);
+            phase = Random.Range(0f, 100f);
+            tiltPhase = Random.Range(0f, 100f);
         }
     }
 
@@ -53,15 +61,17 @@ public class UIFloatingEffect : MonoBehaviour
     {
         if (targetTransform == null) return;
 
-        float t = Time.unscaledTime + timeOffset;
+        float dt = Time.unscaledDeltaTime;
+        phase += dt * frequency;
+        tiltPhase += dt * tiltFrequency;
 
-        float offsetX = Mathf.Sin(t * frequency) * amplitude.x;
-        float offsetY = Mathf.Sin(t * frequency) * amplitude.y;
+        float offsetX = Mathf.Sin(phase) * amplitude.x;
+        float offsetY = Mathf.Sin(phase) * amplitude.y;
         targetTransform.anchoredPosition = basePosition + new Vector2(offsetX, offsetY);
 
         if (tiltAngle > 0f)
         {
-            float angle = Mathf.Sin(t * tiltFrequency) * tiltAngle;
+            float angle = Mathf.Sin(tiltPhase) * tiltAngle;
             targetTransform.localRotation = baseRotation * Quaternion.Euler(0f, 0f, angle);
         }
     }
