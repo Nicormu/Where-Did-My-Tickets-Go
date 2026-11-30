@@ -37,7 +37,7 @@ public class PinballHud : MonoBehaviour
     [SerializeField] private string comboTextKey = "hud.combo";
     [SerializeField] private int minHits = 1;
     [SerializeField] private float baseFrequency = 2f;
-    [SerializeField] private float frequencyPerHit = -0.35f;
+    [SerializeField] private float frequencyPerHit = 0.35f;
 
     [Header("Fire effects")]
     [SerializeField] private Material comboFireMaterial;
@@ -60,6 +60,7 @@ public class PinballHud : MonoBehaviour
     private static readonly int FireIntensityId = Shader.PropertyToID("_FireIntensity");
 
     private int shownWindow = -1;
+    private int displayedScore;
     private PayPhase payPhase = PayPhase.None;
     private float phaseTimer;
     private int pendingWindowPoints;
@@ -147,7 +148,8 @@ public class PinballHud : MonoBehaviour
             combo.Paid += OnComboPaid;
         }
 
-        ShowScore(game.Score);
+        displayedScore = game.Score;
+        if (scoreText != null) scoreText.text = displayedScore.ToString();
         ShowBalls(game.BallsLeft);
         ShowRound(run.Round);
         ShowTarget(run.Target);
@@ -260,12 +262,15 @@ public class PinballHud : MonoBehaviour
         pendingWindowPoints = windowPoints;
         pendingMultiplier = multiplier;
         pendingPaid = paid;
-        pendingScoreBefore = scoreBefore;
+        pendingScoreBefore = displayedScore;
         pendingScoreAfter = scoreAfter;
+
+        if (scoreCounter != null) scoreCounter.Stop();
+        if (scoreText != null) scoreText.text = pendingScoreBefore.ToString();
 
         if (windowText == null || comboText == null)
         {
-            if (scoreCounter != null) scoreCounter.Play(scoreBefore, scoreAfter);
+            StartScoreCountUp();
             HideComboVisuals();
             return;
         }
@@ -291,6 +296,19 @@ public class PinballHud : MonoBehaviour
 
         payPhase = PayPhase.Merging;
         phaseTimer = 0f;
+    }
+
+    private void StartScoreCountUp()
+    {
+        if (scoreCounter != null)
+        {
+            scoreCounter.Play(pendingScoreBefore, pendingScoreAfter);
+        }
+        else if (scoreText != null)
+        {
+            scoreText.text = pendingScoreAfter.ToString();
+        }
+        displayedScore = pendingScoreAfter;
     }
 
     private void UpdatePayAnimation()
@@ -371,7 +389,7 @@ public class PinballHud : MonoBehaviour
 
             if (t >= 1f)
             {
-                if (scoreCounter != null) scoreCounter.Play(pendingScoreBefore, pendingScoreAfter);
+                StartScoreCountUp();
 
                 if (windowCounter != null)
                 {
@@ -400,6 +418,17 @@ public class PinballHud : MonoBehaviour
         if (payPhase == PayPhase.None) return;
 
         if (windowCounter != null) windowCounter.Stop();
+        if (scoreCounter != null && scoreCounter.IsCounting)
+        {
+            scoreCounter.Stop();
+        }
+
+        if (game != null)
+        {
+            displayedScore = game.Score;
+            if (scoreText != null) scoreText.text = displayedScore.ToString();
+        }
+
         payPhase = PayPhase.None;
         phaseTimer = 0f;
         shownWindow = -1;
@@ -442,18 +471,38 @@ public class PinballHud : MonoBehaviour
 
     private void ShowScore(int value)
     {
+        if (value == 0)
+        {
+            if (scoreCounter != null) scoreCounter.Stop();
+            displayedScore = 0;
+            if (scoreText != null) scoreText.text = "0";
+            return;
+        }
+
+        if (payPhase != PayPhase.None) return;
+        if (combo != null && (combo.IsPaying || combo.IsActive)) return;
         if (scoreCounter != null && scoreCounter.IsCounting) return;
-        scoreText.text = value.ToString();
+
+        if (scoreCounter != null && value != displayedScore)
+        {
+            scoreCounter.Play(displayedScore, value);
+            displayedScore = value;
+            return;
+        }
+
+        displayedScore = value;
+        if (scoreText != null) scoreText.text = value.ToString();
     }
 
     private void ShowBalls(int value)
     {
-        ballsText.text = value.ToString();
+        if (ballsText != null) ballsText.text = value.ToString();
     }
 
     private void ShowRound(int value)
     {
-        if (roundText != null) roundText.text = value.ToString();
+        if (roundText != null)
+            roundText.text = $"{value}/{run.AmountRounds}";
     }
 
     private void ShowTarget(int value)
@@ -469,6 +518,9 @@ public class PinballHud : MonoBehaviour
     private void OnRoundBegan()
     {
         HideComboVisuals();
+        if (scoreCounter != null) scoreCounter.Stop();
+        displayedScore = game != null ? game.Score : 0;
+        if (scoreText != null) scoreText.text = displayedScore.ToString();
         HideRetireHint();
         HideStuckHint();
         ShowCombo();

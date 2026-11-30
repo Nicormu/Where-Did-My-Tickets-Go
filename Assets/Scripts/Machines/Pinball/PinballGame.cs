@@ -155,6 +155,15 @@ public class PinballGame : MonoBehaviour
         ScoreAdded?.Invoke(amount);
     }
 
+    public void AddBonusScore(int amount)
+    {
+        if (!IsRunning || amount <= 0) return;
+
+        score += amount;
+        ScoreChanged?.Invoke(score);
+        ScoreAdded?.Invoke(amount);
+    }
+
     public void AddTickets(int amount)
     {
         if (state != State.Ready && state != State.InPlay) return;

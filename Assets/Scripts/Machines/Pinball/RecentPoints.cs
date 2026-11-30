@@ -35,14 +35,19 @@ public class RecentPoints : MonoBehaviour
         total += amount;
     }
 
+    public int CalculateBonus(float factor)
+    {
+        return Mathf.RoundToInt(total * factor);
+    }
+
     public int Pay(float factor)
     {
-        int bonus = Mathf.RoundToInt(total * factor);
+        int bonus = CalculateBonus(factor);
         if (clearOnPay) Clear();
 
         if (bonus <= 0) return 0;
 
-        game.AddScore(bonus);
+        game.AddBonusScore(bonus);
         return bonus;
     }
 

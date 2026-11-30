@@ -219,8 +219,8 @@ MonoBehaviour:
   nameText: {fileID: 730901915596225771}
   segmentsParent: {fileID: 4350114503595205075}
   segmentPrefab: {fileID: 4081746613922461187, guid: 7d1d9f35d126720c49f0babe382bd3f6, type: 3}
-  filledColor: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
-  emptyColor: {r: 1, g: 1, b: 1, a: 1}
+  filledColor: {r: 0.5915446, g: 0.13679248, b: 1, a: 1}
+  emptyColor: {r: 0.8588108, g: 0.76161444, b: 0.990566, a: 1}
 --- !u!1 &7914909324884708590
 GameObject:
   m_ObjectHideFlags: 0

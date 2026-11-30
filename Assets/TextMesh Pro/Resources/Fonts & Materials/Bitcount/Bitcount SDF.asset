@@ -134,6 +134,30 @@ MonoBehaviour:
       m_LigatureGlyphID: 405
     - m_ComponentGlyphIDs: a3000000b9000000u
       m_LigatureGlyphID: 406
+    - m_ComponentGlyphIDs: 4d010000c3000000cc00000099000000be000000aa0000009900000085000000ce000000d8000000u
+      m_LigatureGlyphID: 402
+    - m_ComponentGlyphIDs: 4d010000bd00000085000000d8000000ce000000ac000000ed0000001e0100001901000018010000u
+      m_LigatureGlyphID: 399
+    - m_ComponentGlyphIDs: 4d010000bd00000085000000d8000000ce000000ac000000ed0000001e010000190100001a010000u
+      m_LigatureGlyphID: 400
+    - m_ComponentGlyphIDs: 4d010000bd00000085000000d8000000ce000000ac000000ed0000001d0100001f010000u
+      m_LigatureGlyphID: 397
+    - m_ComponentGlyphIDs: 4d010000bd00000085000000d8000000ce000000ac000000ed0000001d01000020010000u
+      m_LigatureGlyphID: 398
+    - m_ComponentGlyphIDs: 4d010000bd00000085000000d8000000ce000000ac000000ed0000001e01000020010000u
+      m_LigatureGlyphID: 401
+    - m_ComponentGlyphIDs: 4d0100009100000085000000be000000e700000085000000d2000000u
+      m_LigatureGlyphID: 395
+    - m_ComponentGlyphIDs: 4d01000057000000ee000000cc00000099000000d8000000ce000000u
+      m_LigatureGlyphID: 404
+    - m_ComponentGlyphIDs: 4d010000570000006d0000004b00000017000000570000004d000000u
+      m_LigatureGlyphID: 404
+    - m_ComponentGlyphIDs: 4d010000d8000000ee000000cc00000099000000d8000000ce000000u
+      m_LigatureGlyphID: 404
+    - m_ComponentGlyphIDs: 4d0100009700000099000000d2000000ac000000a4000000be000000u
+      m_LigatureGlyphID: 392
+    - m_ComponentGlyphIDs: 4d010000aa0000009900000085000000ce000000d8000000u
+      m_LigatureGlyphID: 396
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords:
     - m_BaseGlyphID: 14
@@ -4273,6 +4297,118 @@ MonoBehaviour:
         m_XPositionAdjustment: 0
         m_YPositionAdjustment: 0
     - m_BaseGlyphID: 33
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 417.06003
+        m_YCoordinate: 416.16
+      m_MarkGlyphID: 279
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 0
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 266
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 267
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 268
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 269
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 270
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 271
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 272
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 273
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 274
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 275
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 63.000004
+      m_MarkGlyphID: 276
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 45
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 0
+      m_MarkGlyphID: 277
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 0
+    - m_BaseGlyphID: 21
+      m_BaseGlyphAnchorPoint:
+        m_XCoordinate: 18
+        m_YCoordinate: 0
+      m_MarkGlyphID: 278
+      m_MarkPositionAdjustment:
+        m_XPositionAdjustment: 0
+        m_YPositionAdjustment: 0
+    - m_BaseGlyphID: 21
       m_BaseGlyphAnchorPoint:
         m_XCoordinate: 417.06003
         m_YCoordinate: 416.16

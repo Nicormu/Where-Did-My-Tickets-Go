@@ -3,60 +3,69 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class AspectRatioEnforcer : MonoBehaviour
 {
-    // Relación de aspecto objetivo (16:9)
-    public float targetAspect = 16.0f / 9.0f;
+    [SerializeField] private Vector2 targetAspect = new Vector2(16f, 9f);
+    [SerializeField] private Color barColor = Color.black;
 
     private Camera cam;
-    private int lastScreenWidth = 0;
-    private int lastScreenHeight = 0;
+    private Camera backgroundCam;
+    private int lastWidth;
+    private int lastHeight;
 
-    void Start()
+    private void Awake()
     {
         cam = GetComponent<Camera>();
-        UpdateCrop();
+        CreateBackgroundCamera();
+        UpdateViewport();
     }
 
-    void Update()
+    private void LateUpdate()
     {
-        // Solo recalculamos si el usuario cambia el tamaño de la ventana o entra en pantalla completa
-        if (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)
+        if (Screen.width != lastWidth || Screen.height != lastHeight)
         {
-            UpdateCrop();
+            UpdateViewport();
         }
     }
 
-    public void UpdateCrop()
+    private void CreateBackgroundCamera()
     {
-        lastScreenWidth = Screen.width;
-        lastScreenHeight = Screen.height;
+        GameObject bgObj = new GameObject("LetterboxCamera");
+        bgObj.transform.SetParent(transform);
+        backgroundCam = bgObj.AddComponent<Camera>();
+        backgroundCam.depth = cam.depth - 1;
+        backgroundCam.clearFlags = CameraClearFlags.SolidColor;
+        backgroundCam.backgroundColor = barColor;
+        backgroundCam.cullingMask = 0;
+    }
 
-        // Relación de aspecto actual de la ventana/monitor
-        float windowAspect = (float)Screen.width / (float)Screen.height;
+    private void UpdateViewport()
+    {
+        lastWidth = Screen.width;
+        lastHeight = Screen.height;
 
-        // Proporción entre la pantalla actual y nuestro objetivo 16:9
-        float scaleHeight = windowAspect / targetAspect;
+        if (lastHeight <= 0 || targetAspect.y <= 0f) return;
 
-        Rect rect = cam.rect;
+        float desiredAspect = targetAspect.x / targetAspect.y;
+        float windowAspect = (float)lastWidth / lastHeight;
+        float scaleHeight = windowAspect / desiredAspect;
 
-        if (scaleHeight < 1.0f)
+        if (scaleHeight < 1f)
         {
-            // La pantalla es más alta/cuadrada que 16:9 -> Barras arriba y abajo (Letterbox)
-            rect.width = 1.0f;
+            Rect rect = cam.rect;
+            rect.width = 1f;
             rect.height = scaleHeight;
-            rect.x = 0;
-            rect.y = (1.0f - scaleHeight) / 2.0f;
+            rect.x = 0f;
+            rect.y = (1f - scaleHeight) * 0.5f;
+            cam.rect = rect;
         }
         else
         {
-            // La pantalla es más ancha que 16:9 (ej. Ultrawide 21:9) -> Barras a los lados (Pillarbox)
-            float scaleWidth = 1.0f / scaleHeight;
-
+            float scaleWidth = 1f / scaleHeight;
+            Rect rect = cam.rect;
             rect.width = scaleWidth;
-            rect.height = 1.0f;
-            rect.x = (1.0f - scaleWidth) / 2.0f;
-            rect.y = 0;
+            rect.height = 1f;
+            rect.x = (1f - scaleWidth) * 0.5f;
+            rect.y = 0f;
+            cam.rect = rect;
         }
-
-        cam.rect = rect;
     }
 }

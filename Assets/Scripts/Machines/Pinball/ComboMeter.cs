@@ -83,24 +83,21 @@ public class ComboMeter : MonoBehaviour
 
     public int PayBonus(RecentPoints targetRecent, float factor)
     {
-        if (hits < minHitsToPay) return 0;
+        if (hits < minHitsToPay || targetRecent == null) return 0;
 
-        int paid = 0;
-        int windowPoints = targetRecent != null ? targetRecent.Points : 0;
+        int windowPoints = targetRecent.Points;
         int scoreBefore = game != null ? game.Score : 0;
         float totalFactor = factor * Multiplier;
+        int expectedPaid = targetRecent.CalculateBonus(totalFactor);
+
+        if (expectedPaid > 0)
+        {
+            Paid?.Invoke(windowPoints, totalFactor, expectedPaid, scoreBefore, scoreBefore + expectedPaid);
+        }
 
         paying = true;
-        if (targetRecent != null)
-        {
-            paid = targetRecent.Pay(totalFactor);
-        }
+        int paid = targetRecent.Pay(totalFactor);
         paying = false;
-
-        if (paid > 0)
-        {
-            Paid?.Invoke(windowPoints, totalFactor, paid, scoreBefore, scoreBefore + paid);
-        }
 
         ResetCombo();
         return paid;
@@ -120,15 +117,16 @@ public class ComboMeter : MonoBehaviour
             int windowPoints = recent.Points;
             int scoreBefore = game != null ? game.Score : 0;
             float totalFactor = basePayFactor * Multiplier;
+            int expectedPaid = recent.CalculateBonus(totalFactor);
+
+            if (expectedPaid > 0)
+            {
+                Paid?.Invoke(windowPoints, totalFactor, expectedPaid, scoreBefore, scoreBefore + expectedPaid);
+            }
 
             paying = true;
-            int paid = recent.Pay(totalFactor);
+            recent.Pay(totalFactor);
             paying = false;
-
-            if (paid > 0)
-            {
-                Paid?.Invoke(windowPoints, totalFactor, paid, scoreBefore, scoreBefore + paid);
-            }
         }
 
         ResetCombo();
