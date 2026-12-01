@@ -16,6 +16,6 @@ MonoBehaviour:
   nameKey: BallSpeed
   descriptionKey: BallSpeedDescription
   price: 400
-  maxLevel: 3
+  maxLevel: 7
   effect: 2
   valuePerLevel: 0.1

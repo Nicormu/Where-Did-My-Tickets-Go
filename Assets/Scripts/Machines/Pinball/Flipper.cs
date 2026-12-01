@@ -55,7 +55,8 @@ public class Flipper : MonoBehaviour
     {
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
-        bool canFlip = (kb != null || mouse != null) && (game == null || game.IsRunning);
+        bool hasInput = kb != null || mouse != null || Touchscreen.current != null;
+        bool canFlip = hasInput && (game == null || game.IsRunning);
 
         if (!canFlip)
         {
@@ -71,7 +72,9 @@ public class Flipper : MonoBehaviour
             ? mouse.leftButton.isPressed
             : mouse.rightButton.isPressed);
 
-        pressed = key || click;
+        bool touch = side == Side.Left ? TouchZones.LeftHeld : TouchZones.RightHeld;
+
+        pressed = key || click || touch;
     }
 
     private void FixedUpdate()

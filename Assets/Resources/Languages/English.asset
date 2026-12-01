@@ -94,7 +94,7 @@ MonoBehaviour:
   - key: ScoreMultiplierDescription
     text: More points...
   - key: Welcome
-    text: Welcome
+    text: Welcome to
   - key: Reroll
     text: Reroll
   - key: Continue
@@ -115,3 +115,27 @@ MonoBehaviour:
     text: x{n}
   - key: Window
     text: '{n}'
+  - key: ResetVerification
+    text: Are you sure you want to reset your progress?
+  - key: ResetData
+    text: Reset Data
+  - key: ComboMax
+    text: Combo Max
+  - key: ComboMaxDescription
+    text: Increase combo maximum multiplier
+  - key: Soon1.1
+    text: You should not be here...
+  - key: Soon1.2
+    text: As a reward of your greed...
+  - key: Soon1.3
+    text: 'You''ll be able to ask for a personal easter egg... '
+  - key: Soon1.4
+    text: Be the first one to send a screenshot of this scene to nicorojasm10@gmail.com
+  - key: Soon2.1
+    text: You seem to be the greediest...
+  - key: Soon2.2
+    text: I had never seen someone as you before...
+  - key: Soon2.3
+    text: Now, you have the power to choose whichever machine the arcade should have
+  - key: Soon2.4
+    text: + your easter egg :D

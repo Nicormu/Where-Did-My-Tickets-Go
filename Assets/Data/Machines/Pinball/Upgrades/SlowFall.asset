@@ -16,6 +16,6 @@ MonoBehaviour:
   nameKey: SlowFall
   descriptionKey: SlowFallDescription
   price: 500
-  maxLevel: 3
+  maxLevel: 7
   effect: 3
   valuePerLevel: 0.1

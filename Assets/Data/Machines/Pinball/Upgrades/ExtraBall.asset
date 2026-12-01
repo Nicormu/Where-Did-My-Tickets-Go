@@ -16,6 +16,6 @@ MonoBehaviour:
   nameKey: ExtraBall
   descriptionKey: ExtraBallDescription
   price: 600
-  maxLevel: 3
+  maxLevel: 5
   effect: 0
   valuePerLevel: 1

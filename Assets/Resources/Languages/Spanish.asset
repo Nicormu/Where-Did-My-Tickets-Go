@@ -94,7 +94,7 @@ MonoBehaviour:
   - key: ScoreMultiplierDescription
     text: "M\xE1s puntos..."
   - key: Welcome
-    text: Bienvenido
+    text: Bienvenido al
   - key: Reroll
     text: Cambiar
   - key: Continue
@@ -115,3 +115,27 @@ MonoBehaviour:
     text: x{n}
   - key: Window
     text: '{n}'
+  - key: ResetVerification
+    text: "\xBFEstas seguro de reiniciar tu progreso?"
+  - key: ResetData
+    text: Borrar Datos
+  - key: ComboMax
+    text: Combo Max
+  - key: ComboMaxDescription
+    text: "Incrementa el multiplicador m\xE1ximo de los combos"
+  - key: Soon1.1
+    text: No deberias estar aqui...
+  - key: Soon1.2
+    text: Como recompensa por tu codicia...
+  - key: Soon1.3
+    text: Podras ser pedir un huevo de pascua personal...
+  - key: Soon1.4
+    text: Se el primero en mandar captura de esta pantalla a nicorojasm10@gmail.com
+  - key: Soon2.1
+    text: "Pareces ser el m\xE1s codicioso..."
+  - key: Soon2.2
+    text: Nunca habia conocido a alguien como tu...
+  - key: Soon2.3
+    text: "Ahora tienes el poder de elegir cualquier m\xE1quina que deba tener el arcade"
+  - key: Soon2.4
+    text: + tu huevo de pascua :D

@@ -38,6 +38,14 @@ public static class Localization
         Set(languages[(index + 1) % languages.Length]);
     }
 
+    // Forgets the loaded language, so the next read starts again from what is saved.
+    // Used after the data reset, since this class survives scene changes.
+    public static void Reload()
+    {
+        languages = null;
+        current = null;
+    }
+
     private static void Set(LanguageData language)
     {
         current = language;

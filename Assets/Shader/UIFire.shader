@@ -1,4 +1,4 @@
-Shader "UI/UIFire"
+Shader "NIMJ/UIFire"
 {
     Properties
     {

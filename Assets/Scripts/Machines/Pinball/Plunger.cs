@@ -35,6 +35,8 @@ public class Plunger : MonoBehaviour
     private float springRestLength;
     private float charge;
     private bool charging;
+    private bool chargedByTouch;
+    private bool touchBothLast;
     private int armedFrame;
 
     // How far the plunger is from rest along its up axis. Negative means pulled back.
@@ -78,12 +80,21 @@ public class Plunger : MonoBehaviour
         // The rebound keeps going after launch, even without a ball.
         if (rebounding) StepRebound();
 
-        if (ball == null || kb == null) return;
+        // On touch the plunger is both halves of the screen held at once.
+        // It is read every frame, so holding both while the ball arrives doesn't start a charge.
+        bool touchBoth = TouchZones.LeftHeld && TouchZones.RightHeld;
+        bool touchStarted = touchBoth && !touchBothLast;
+        touchBothLast = touchBoth;
 
-        // The frame check avoids charging with the same Space press that started the run.
-        if (!charging && kb.spaceKey.wasPressedThisFrame && Time.frameCount > armedFrame)
+        if (ball == null) return;
+
+        bool spaceStarted = kb != null && kb.spaceKey.wasPressedThisFrame;
+
+        // The frame check avoids charging with the same press that started the run.
+        if (!charging && (spaceStarted || touchStarted) && Time.frameCount > armedFrame)
         {
             charging = true;
+            chargedByTouch = touchStarted && !spaceStarted;
             rebounding = false;
             velocity = 0f;
 
@@ -98,14 +109,19 @@ public class Plunger : MonoBehaviour
         offset = -pullDistance * charge;
         ShowPull();
 
-        if (kb.spaceKey.wasReleasedThisFrame)
+        // Lifting either finger counts as letting go.
+        bool released = chargedByTouch
+            ? !touchBoth
+            : kb != null && kb.spaceKey.wasReleasedThisFrame;
+
+        if (released)
         {
             if (BallInContact()) Launch();
             else Miss();
         }
     }
 
-    // Holds the ball until the player releases Space.
+    // Holds the ball until the player lets go.
     public void Arm(Rigidbody2D newBall, System.Action onFinished)
     {
         ball = newBall;
@@ -114,6 +130,7 @@ public class Plunger : MonoBehaviour
         armedFrame = Time.frameCount;
         charge = 0f;
         charging = false;
+        chargedByTouch = false;
     }
 
     public void Disarm()
@@ -126,6 +143,7 @@ public class Plunger : MonoBehaviour
         onLaunched = null;
         charge = 0f;
         charging = false;
+        chargedByTouch = false;
     }
 
     // Without both colliders there is nothing to measure, so it launches like before.
@@ -154,6 +172,7 @@ public class Plunger : MonoBehaviour
     {
         charge = 0f;
         charging = false;
+        chargedByTouch = false;
         StartRebound();
     }
 

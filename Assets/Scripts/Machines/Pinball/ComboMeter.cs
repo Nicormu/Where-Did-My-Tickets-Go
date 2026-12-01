@@ -24,11 +24,14 @@ public class ComboMeter : MonoBehaviour
     public event Action Changed;
     public event Action<int, float, int, int, int> Paid;
 
+    // The cap from the Inspector plus what the upgrades added.
+    private float CurrentMax => maxMultiplier + RunUpgrades.Total(UpgradeData.Effect.ComboMax);
+
     public int Hits => hits;
     public bool IsPaying => paying;
     public bool IsActive => hits > 0;
-    public float Multiplier => hits <= 0 ? 1f : Mathf.Min(1f + (hits - 1) * bonusPerHit, maxMultiplier);
-    public float MaxProgress => maxMultiplier <= 1f ? 1f : Mathf.Clamp01((Multiplier - 1f) / (maxMultiplier - 1f));
+    public float Multiplier => hits <= 0 ? 1f : Mathf.Min(1f + (hits - 1) * bonusPerHit, CurrentMax);
+    public float MaxProgress => CurrentMax <= 1f ? 1f : Mathf.Clamp01((Multiplier - 1f) / (CurrentMax - 1f));
     public float RemainingRatio => hits > 0 ? Mathf.Clamp01(timer / breakSeconds) : 0f;
 
     private void OnValidate()

@@ -3,7 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewUpgrade", menuName = "Machines/Upgrade Data")]
 public class UpgradeData : ScriptableObject
 {
-    public enum Effect { ExtraBalls, ScoreMultiplier, BallSpeed, SlowFall }
+    // New effects go at the end, so the assets that already exist keep their value.
+    public enum Effect { ExtraBalls, ScoreMultiplier, BallSpeed, SlowFall, ComboMax }
 
     [Header("Identity")]
     [SerializeField] private string id = "";
