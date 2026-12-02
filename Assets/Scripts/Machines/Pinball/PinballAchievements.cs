@@ -23,10 +23,12 @@ public class PinballAchievements : MonoBehaviour
     private void Start()
     {
         game.BallLost += OnBallLost;
+        game.BallRestarted += OnBallRestarted;
         game.ScoreChanged += OnRoundScoreChanged;
         run.WalletChanged += OnWalletChanged;
         run.RoundChanged += OnRoundChanged;
         run.RunEnded += OnRunEnded;
+        run.UpgradeBought += OnUpgradeBought;
         if (combo != null) combo.Changed += OnComboChanged;
     }
 
@@ -35,6 +37,7 @@ public class PinballAchievements : MonoBehaviour
         if (game != null)
         {
             game.BallLost -= OnBallLost;
+            game.BallRestarted -= OnBallRestarted;
             game.ScoreChanged -= OnRoundScoreChanged;
         }
 
@@ -43,6 +46,7 @@ public class PinballAchievements : MonoBehaviour
             run.WalletChanged -= OnWalletChanged;
             run.RoundChanged -= OnRoundChanged;
             run.RunEnded -= OnRunEnded;
+            run.UpgradeBought -= OnUpgradeBought;
         }
 
         if (combo != null) combo.Changed -= OnComboChanged;
@@ -62,6 +66,35 @@ public class PinballAchievements : MonoBehaviour
         {
             Unlock(AchievementData.Trigger.FirstRunLoss);
         }
+    }
+
+    private void OnBallRestarted()
+    {
+        Unlock(AchievementData.Trigger.BallRestart);
+    }
+
+    private void OnUpgradeBought(UpgradeData bought)
+    {
+        Unlock(AchievementData.Trigger.FirstUpgrade);
+
+        if (RunUpgrades.IsMaxed(bought)) Unlock(AchievementData.Trigger.MaxedUpgrade);
+        if (AllUpgradesMaxed()) Unlock(AchievementData.Trigger.AllUpgrades);
+    }
+
+    private bool AllUpgradesMaxed()
+    {
+        UpgradeData[] all = run.Upgrades;
+        if (all == null) return false;
+
+        bool any = false;
+        foreach (UpgradeData upgrade in all)
+        {
+            if (upgrade == null) continue;
+            if (!RunUpgrades.IsMaxed(upgrade)) return false;
+            any = true;
+        }
+
+        return any;
     }
 
     private void OnRoundScoreChanged(int score)

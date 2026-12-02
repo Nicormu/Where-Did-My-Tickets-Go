@@ -75,6 +75,7 @@ public class PinballRun : MonoBehaviour
     public event Action ShopOpened;
     public event Action RunLeft;
     public event Action<RunResult> RunEnded;
+    public event Action<UpgradeData> UpgradeBought;
 
     public int Round => roundIndex + 1;
     public int Target => TargetFor(roundIndex);
@@ -83,6 +84,7 @@ public class PinballRun : MonoBehaviour
     public int RoundStartWallet => roundStartWallet;
     public int AmountRounds => roundTargets.Length;
     public int TotalScore => totalScore;
+    public UpgradeData[] Upgrades => upgrades;
 
     public string RetireKeyName
     {
@@ -372,6 +374,7 @@ public class PinballRun : MonoBehaviour
         }
 
         SaveRun();
+        UpgradeBought?.Invoke(upgrade);
         return true;
     }
 

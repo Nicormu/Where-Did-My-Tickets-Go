@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -14,6 +15,8 @@ public class MachineSelector : MonoBehaviour
     [SerializeField] private GameObject selectionPanel;
     [SerializeField] private CanvasGroup selectionGroup;
     [SerializeField] private GameObject menuMachine;
+    [SerializeField] private GameObject mainMenuPanelToHide;
+    [SerializeField] private MachineTransition machineTransition;
 
     [Header("Machines")]
     [SerializeField] private MachineData[] machines;
@@ -44,6 +47,9 @@ public class MachineSelector : MonoBehaviour
     [Header("Timing (seconds)")]
     [SerializeField] private float turnTime = 0.5f;
     [SerializeField] private float fadeTime = 0.3f;
+
+    [Header("Transition UI")]
+    [SerializeField] private CanvasGroup inputBlockerCanvasGroup;
 
     [Header("Audio (optional)")]
     [SerializeField] private AudioClip turnClip;
@@ -76,17 +82,84 @@ public class MachineSelector : MonoBehaviour
         radius.y = Mathf.Max(0f, radius.y);
         if (controller == null) controller = GetComponent<MenuController>();
         if (playTransition == null) playTransition = GetComponent<PlayTransition>();
+        if (machineTransition == null) machineTransition = GetComponent<MachineTransition>();
     }
 
     private void Start()
     {
-        selectionPanel.SetActive(false);
         BuildSlots();
 
         leftButton.onClick.AddListener(OnLeftClicked);
         rightButton.onClick.AddListener(OnRightClicked);
         selectButton.onClick.AddListener(OnSelectClicked);
         returnButton.onClick.AddListener(OnReturnClicked);
+
+        if (MachineTransition.ShouldZoomOut)
+        {
+            MachineTransition.ShouldZoomOut = false;
+            StartCoroutine(ReturnFromMachineRoutine());
+        }
+        else
+        {
+            selectionPanel.SetActive(false);
+        }
+    }
+
+    private IEnumerator ReturnFromMachineRoutine()
+    {
+        if (!string.IsNullOrEmpty(MachineTransition.LastMachineId))
+        {
+            SelectMachine(MachineTransition.LastMachineId);
+        }
+
+        if (inputBlockerCanvasGroup != null)
+        {
+            inputBlockerCanvasGroup.interactable = true;
+            inputBlockerCanvasGroup.blocksRaycasts = true;
+        }
+
+        yield return null;
+
+        if (mainMenuPanelToHide != null)
+        {
+            mainMenuPanelToHide.SetActive(false);
+        }
+
+        menuMachine.SetActive(false);
+        selectionPanel.SetActive(true);
+        selectionGroup.alpha = 1f;
+        fade = 1f;
+        fadeTarget = 1f;
+        turning = false;
+        tableAngle = SeatAngle(currentIndex);
+        controller.SetState(MenuController.State.Selecting);
+
+        ApplyLayout();
+        RefreshUI();
+
+        if (machineTransition != null)
+        {
+            machineTransition.PlayZoomOut(slots[currentIndex].Rect, () =>
+            {
+                if (inputBlockerCanvasGroup != null)
+                {
+                    inputBlockerCanvasGroup.interactable = false;
+                    inputBlockerCanvasGroup.blocksRaycasts = false;
+                }
+                slots[currentIndex].StartSpin();
+                RestoreSelection();
+            });
+        }
+        else
+        {
+            if (inputBlockerCanvasGroup != null)
+            {
+                inputBlockerCanvasGroup.interactable = false;
+                inputBlockerCanvasGroup.blocksRaycasts = false;
+            }
+            slots[currentIndex].StartSpin();
+            RestoreSelection();
+        }
     }
 
     private void OnDestroy()
@@ -383,21 +456,38 @@ public class MachineSelector : MonoBehaviour
 
         controller.SetState(MenuController.State.Loading);
         SfxPlayer.Play(confirmClip);
-        slots[currentIndex].SettleToFront(() => LoadMachine(machine));
+
+        if (inputBlockerCanvasGroup != null)
+        {
+            inputBlockerCanvasGroup.interactable = true;
+            inputBlockerCanvasGroup.blocksRaycasts = true;
+        }
+
+        slots[currentIndex].SettleToFront(() =>
+        {
+            if (machineTransition != null)
+            {
+                machineTransition.PlayZoomIn(slots[currentIndex].Rect, machine.Id, machine.SceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(machine.SceneName);
+            }
+        });
     }
 
     private void OnReturnClicked()
     {
         if (!CanAct()) return;
 
+        if (mainMenuPanelToHide != null)
+        {
+            mainMenuPanelToHide.SetActive(true);
+        }
+
         fadeTarget = 0f;
         menuMachine.SetActive(true);
         playTransition.Back();
-    }
-
-    private void LoadMachine(MachineData machine)
-    {
-        SceneManager.LoadScene(machine.SceneName);
     }
 
 #if UNITY_EDITOR

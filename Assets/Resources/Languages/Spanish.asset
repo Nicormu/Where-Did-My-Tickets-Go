@@ -132,7 +132,7 @@ MonoBehaviour:
   - key: pinball.achievements.dittodescription
     text: Alcanza un multiplicador de x2
   - key: pinball.achievements.firstblood
-    text: Primera de Muchas
+    text: La primera que se va
   - key: pinball.achievements.firstblooddescription
     text: Pierde una bola por primera vez
   - key: pinball.achievements.itwasntthathardright
@@ -163,3 +163,23 @@ MonoBehaviour:
     text: "Es broma, \xBFno?"
   - key: pinball.achievements.areuseriousdescription
     text: Pierde una bola sin haber obtenido multiplicador ni puntaje
+  - key: pinball.achievements.firstofmany
+    text: Tranquilo, es la primera de muchas
+  - key: pinball.achievements.firstofmanydescription
+    text: Quedate sin bolas por primera vez
+  - key: pinball.achievements.howdidyougethere
+    text: "\xBFComo llegaste aqui?"
+  - key: pinball.achievements.howdidyougetheredescription
+    text: Devuelve la bola al lanzador
+  - key: pinball.achievements.handyman
+    text: El Manitas
+  - key: pinball.achievements.handymandescription
+    text: Compra una mejora
+  - key: pinball.achievements.maestry
+    text: Maestria
+  - key: pinball.achievements.maestrydescription
+    text: Compra todas las mejoras de un tipo
+  - key: pinball.achievements.itwasworthy
+    text: "\xBFValio la pena?"
+  - key: pinball.achievements.itwasworthydescription
+    text: Compra todas las mejoras

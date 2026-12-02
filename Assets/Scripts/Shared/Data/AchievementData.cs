@@ -4,10 +4,10 @@ using UnityEngine;
 public class AchievementData : ScriptableObject
 {
     // New triggers go at the end, so the assets that already exist keep their value.
-    // FirstLoss and WinRun ignore the value.
+    // FirstLoss, WinRun, FirstUpgrade, AllUpgrades, MaxedUpgrade and BallRestart ignore the value.
     // ComboMultiplier: the multiplier (2, 3, 4). RoundScore and RunScore: the points.
     // ReachRound and LoseInRound: the round number.
-    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious, FirstRunLoss }
+    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious, FirstRunLoss,FirstUpgrade, AllUpgrades, MaxedUpgrade, BallRestart }
 
     [Header("Identity")]
     [SerializeField] private string id = "";
@@ -16,6 +16,7 @@ public class AchievementData : ScriptableObject
 
     [Header("Look")]
     [SerializeField] private Sprite icon;
+    [SerializeField] private bool secret = false;
 
     [Header("Unlock")]
     [SerializeField] private Trigger trigger = Trigger.FirstLoss;
@@ -26,6 +27,7 @@ public class AchievementData : ScriptableObject
     public string NameKey => nameKey;
     public string DescriptionKey => descriptionKey;
     public Sprite Icon => icon;
+    public bool IsSecret => secret;
     public Trigger Kind => trigger;
     public float Value => value;
 

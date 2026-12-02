@@ -22,6 +22,8 @@ public class PinballGame : MonoBehaviour
     [Header("Physics")]
     [SerializeField] private float physicsStep = 0.01f;
 
+    private readonly Collider2D[] contacts = new Collider2D[8];
+
     private State state = State.Idle;
     private PinballBall ball;
     private int score;
@@ -36,6 +38,9 @@ public class PinballGame : MonoBehaviour
     public event Action<int> TicketsAdded;
     public event Action<int> BallLost;
     public event Action<int> StuckCountdown;
+
+    // Only when the ball was really stuck, not when a flipper was holding it.
+    public event Action BallRestarted;
 
     public int Score => score;
     public int BallsLeft => ballsLeft;
@@ -211,6 +216,9 @@ public class PinballGame : MonoBehaviour
 
     private void ReturnBallToPlunger()
     {
+        // Holding the ball on a flipper on purpose doesn't count as a real restart.
+        bool heldByFlipper = TouchingFlipper();
+
         ball.Body.linearVelocity = Vector2.zero;
         ball.Body.angularVelocity = 0f;
         ball.Body.position = launchPoint.position;
@@ -220,6 +228,20 @@ public class PinballGame : MonoBehaviour
         state = State.Ready;
         ShowCountdown(0);
         plunger.Arm(ball.Body, OnBallLaunched);
+
+        if (!heldByFlipper) BallRestarted?.Invoke();
+    }
+
+    private bool TouchingFlipper()
+    {
+        int count = ball.Body.GetContacts(contacts);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (contacts[i] != null && contacts[i].GetComponentInParent<Flipper>() != null) return true;
+        }
+
+        return false;
     }
 
     private void OnBallLaunched()

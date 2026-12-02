@@ -20,6 +20,9 @@ public class AchievementRow : MonoBehaviour
     [SerializeField] private Color unlockedIconColor = Color.white;
     [SerializeField] private Color unlockedTitleColor = Color.white;
 
+    [Header("Secret")]
+    [SerializeField] private string secretDescription = "????";
+
     private AchievementData achievement;
 
     public void Setup(AchievementData data)
@@ -36,7 +39,9 @@ public class AchievementRow : MonoBehaviour
         bool unlocked = Achievements.IsUnlocked(achievement);
 
         string title = Localization.Get(achievement.NameKey);
-        string description = Localization.Get(achievement.DescriptionKey);
+        string description = achievement.IsSecret && !unlocked
+            ? secretDescription
+            : Localization.Get(achievement.DescriptionKey);
 
         SetText(titleText1, title);
         SetText(titleText2, title);

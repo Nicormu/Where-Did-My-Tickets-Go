@@ -15,6 +15,7 @@ MonoBehaviour:
   id: ahh_almost_almost
   nameKey: pinball.achievements.ahhalmostalmost
   descriptionKey: pinball.achievements.ahhalmostalmostdescription
-  icon: {fileID: 0}
+  icon: {fileID: 87797688, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
+  secret: 0
   trigger: 6
   value: 7

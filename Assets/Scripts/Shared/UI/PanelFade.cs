@@ -47,7 +47,6 @@ public class PanelFade : MonoBehaviour
     {
         if (!fadingIn && !fadingOut) return;
 
-        // Clamped so a browser hiccup doesn't make the fade jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
         float target = fadingOut ? 0f : 1f;
         group.alpha = Mathf.MoveTowards(group.alpha, target, dt / fadeTime);
@@ -64,7 +63,6 @@ public class PanelFade : MonoBehaviour
         }
     }
 
-    // Fades out, turns the panel off and then calls back.
     public void FadeOut(System.Action onFinished = null)
     {
         if (fadingOut) return;

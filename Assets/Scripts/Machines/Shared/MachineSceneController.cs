@@ -7,18 +7,20 @@ using TMPro;
 
 public class MachineSceneController : MonoBehaviour
 {
-    public enum State { Shop, Settings, Playing, Loading }
+    public enum State { Shop, Settings, Achievements, Playing, Loading }
 
     [Header("Pieces")]
     [SerializeField] private MachineData machine;
     [SerializeField] private MenuNavigator shopNavigator;
     [SerializeField] private MachineSettings machineSettings;
+    [SerializeField] private AchievementsMenu achievementsMenu;
     [SerializeField] private GameObject shopPanel;
 
     [Header("Buttons")]
     [SerializeField] private Button playButton;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button settingsButton;
+    [SerializeField] private Button achievementsButton;
     [SerializeField] private Button returnButton;
 
     [Header("Texts")]
@@ -40,6 +42,7 @@ public class MachineSceneController : MonoBehaviour
     private void OnValidate()
     {
         if (machineSettings == null) machineSettings = GetComponent<MachineSettings>();
+        if (achievementsMenu == null) achievementsMenu = GetComponent<AchievementsMenu>();
     }
 
     private void Start()
@@ -48,6 +51,7 @@ public class MachineSceneController : MonoBehaviour
         settingsButton.onClick.AddListener(OnSettingsClicked);
         returnButton.onClick.AddListener(OnReturnClicked);
         if (continueButton != null) continueButton.onClick.AddListener(OnContinueClicked);
+        if (achievementsButton != null) achievementsButton.onClick.AddListener(OnAchievementsClicked);
 
         SaveData.Saved += RefreshTickets;
         RefreshTickets();
@@ -60,6 +64,7 @@ public class MachineSceneController : MonoBehaviour
         settingsButton.onClick.RemoveListener(OnSettingsClicked);
         returnButton.onClick.RemoveListener(OnReturnClicked);
         if (continueButton != null) continueButton.onClick.RemoveListener(OnContinueClicked);
+        if (achievementsButton != null) achievementsButton.onClick.RemoveListener(OnAchievementsClicked);
 
         SaveData.Saved -= RefreshTickets;
     }
@@ -131,6 +136,9 @@ public class MachineSceneController : MonoBehaviour
             case State.Settings:
                 machineSettings.RestoreSelection();
                 break;
+            case State.Achievements:
+                if (achievementsMenu != null) achievementsMenu.RestoreSelection();
+                break;
         }
     }
 
@@ -178,6 +186,13 @@ public class MachineSceneController : MonoBehaviour
         if (!CanClick(State.Shop)) return;
 
         machineSettings.Open();
+    }
+
+    private void OnAchievementsClicked()
+    {
+        if (!CanClick(State.Shop) || achievementsMenu == null) return;
+
+        achievementsMenu.Open();
     }
 
     private void OnReturnClicked()

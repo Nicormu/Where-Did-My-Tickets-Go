@@ -15,6 +15,7 @@ MonoBehaviour:
   id: left_4_dead
   nameKey: pinball.achievements.left#dead
   descriptionKey: pinball.achievements.left#deaddescription
-  icon: {fileID: 0}
+  icon: {fileID: 1046814048, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
+  secret: 0
   trigger: 1
   value: 4
