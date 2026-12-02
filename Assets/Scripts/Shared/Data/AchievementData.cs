@@ -7,7 +7,7 @@ public class AchievementData : ScriptableObject
     // FirstLoss and WinRun ignore the value.
     // ComboMultiplier: the multiplier (2, 3, 4). RoundScore and RunScore: the points.
     // ReachRound and LoseInRound: the round number.
-    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious }
+    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious, FirstRunLoss }
 
     [Header("Identity")]
     [SerializeField] private string id = "";

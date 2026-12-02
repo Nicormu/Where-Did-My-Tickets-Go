@@ -16,131 +16,133 @@ MonoBehaviour:
   displayName: "Espa\xF1ol"
   entries:
   - key: common.play
-    text: Play
+    text: Jugar
   - key: common.settings
-    text: Settings
+    text: Ajustes
   - key: common.exit
-    text: Exit
+    text: Salir
   - key: common.yes
-    text: Yes
+    text: Si
   - key: common.return
-    text: Return
+    text: Volver
   - key: common.welcome
-    text: Welcome to
+    text: Bienvenido al
   - key: common.continue
-    text: Continue
+    text: Continuar
   - key: common.start
-    text: Start
+    text: Comenzar
   - key: common.shop
-    text: Shop
+    text: Tienda
   - key: common.wallet
-    text: Wallet
+    text: 'Monedero:'
   - key: intro.clickstart
-    text: Click to Start
+    text: Click para Comenzar
   - key: intro.headphones
-    text: Use headphones for a better experience
+    text: Usa audifonos para una mejor experiencia
   - key: settings.volume
-    text: Volume
+    text: Volumen
   - key: settings.music
-    text: '- Music'
+    text: '- Musica'
   - key: settings.language
-    text: Language
+    text: Lenguaje
   - key: settings.resetdata
-    text: Reset Data
+    text: Borrar Datos
   - key: settings.save
-    text: Save
+    text: Guardar
   - key: selector.select
-    text: Select
+    text: Elegir
   - key: selector.buy
-    text: Buy
+    text: Comprar
   - key: selector.right
-    text: Right
+    text: Derecha
   - key: selector.left
-    text: Left
+    text: Izquierda
   - key: autosave.save
-    text: Saving your progress...
+    text: Guardando tu progreso...
   - key: exit.verification
-    text: Are you sure you want to exit?
+    text: Estas seguro de querer salir?
   - key: reset.verification
-    text: Are you sure you want to reset your progress?
+    text: Estas seguro de borrar tus datos?
   - key: menu.thanks
-    text: Thanks for Playing
+    text: Gracias por Jugar
+  - key: tutorial.clicktocontinue
+    text: Click to Continue
   - key: summary.roundscleared
-    text: 'Rounds Cleared:'
+    text: 'Rondas Limpiadas:'
   - key: summary.totalscore
-    text: 'Total Score:'
+    text: 'Puntaje Total:'
   - key: summary.ticketswon
-    text: 'Tickets Won:'
+    text: 'Tickets Ganados:'
   - key: summary.won
-    text: You won :D
+    text: Ganaste :D
   - key: summary.lost
-    text: You lost :(
+    text: Perdiste :(
   - key: summary.endlessover
-    text: Endless is Over :0
+    text: Fin del Infinito :0
   - key: summary.endless
-    text: Enter Endless
+    text: Entrar al Infinito
   - key: summary.playagain
-    text: Play Again
+    text: Jugar Otra Vez
   - key: hud.retire
-    text: Press {key} to retire
+    text: Presiona {key} para retirarte
   - key: hud.score
-    text: 'Score:'
+    text: 'Puntaje:'
   - key: hud.balls
-    text: Balls
+    text: 'Bolas:'
   - key: hud.target
-    text: Target
+    text: 'Objetivo:'
   - key: hud.round
-    text: Round
+    text: 'Ronda:'
   - key: hud.ballstuck
-    text: Ball is stuck! Restarting in {n}
+    text: "\xA1Bola Atascada! Reiniciando en {n}"
   - key: hud.combo
-    text: '{n}'
-  - key: hud.window
     text: x{n}
+  - key: hud.window
+    text: '{n}'
   - key: shop.reroll
-    text: Reroll
+    text: Cambiar
   - key: shop.soldout
-    text: Sold Out
+    text: Vendido
   - key: pinball.upgrade.extraball
-    text: Extra Ball
+    text: Bola Extra
   - key: pinball.upgrade.extraballdescription
-    text: Running out of balls?
+    text: "\xBFQuedandote sin bolas?"
   - key: pinball.upgrade.scoremultiplier
-    text: Score Multiplier
+    text: Multiplicador de Puntaje
   - key: pinball.upgrade.scoremultiplierdescription
-    text: Increase bumpers and spinners points
+    text: Incrementa el puntaje dado por bumpers y spinners
   - key: pinball.upgrade.ballspeed
-    text: Speedier
+    text: Rapi-Dash
   - key: pinball.upgrade.ballspeeddescription
-    text: Slippy ball
+    text: "\xBFPor qu\xE9 le vas a poner aceite?"
   - key: pinball.upgrade.slowfall
-    text: Feathers?
+    text: Plumas :0
   - key: pinball.upgrade.slowfalldescription
-    text: Why would you add feathers to a ball?
+    text: "\xBFPlumas para flotar?"
   - key: pinball.upgrade.combomax
     text: Combo Max
   - key: pinball.upgrade.combomaxdescription
-    text: Increase combo maximum multiplier
+    text: Incrementa el multiplicador maximo de los combos
   - key: pinball.achievements.ahhalmostalmost
     text: Ahh Almost Almost
   - key: pinball.achievements.ahhalmostalmostdescription
-    text: Lose in round 7
+    text: Pierde en la ronda 7
   - key: pinball.achievements.ditto
-    text: Ditto
+    text: Binomio de Oro
   - key: pinball.achievements.dittodescription
-    text: Reach a combo multiplier of x2
+    text: Alcanza un multiplicador de x2
   - key: pinball.achievements.firstblood
-    text: First Blood
+    text: Primera de Muchas
   - key: pinball.achievements.firstblooddescription
-    text: Die for the first time
+    text: Pierde una bola por primera vez
   - key: pinball.achievements.itwasntthathardright
-    text: It wasn't that hard, right?
+    text: "No era tan diicil, \xBFverdad?"
   - key: pinball.achievements.itwasntthathardrightdescription
-    text: Reach 100.000 score in one round
+    text: Alccanza 100.000 de puntaje en una sola ronda
   - key: pinball.achievements.left#dead
-    text: Leaft # Dead
+    text: Left # Dead
   - key: pinball.achievements.left#deaddescription
-    text: Reach a combo multiplier of x4
+    text: Alcanza un multiplicador de x4
   - key: pinball.achievements.sonimveryproud
     text: Son, I'm very proud
   - key: pinball.achievements.sonimveryproud
@@ -150,12 +152,14 @@ MonoBehaviour:
   - key: pinball.achievements.thatsimpresivedescription
     text: Reach round 12
   - key: pinball.achievements.threemusketeers
-    text: Three Musketeers
+    text: Los Tres Mosqueteros
   - key: pinball.achievements.threemusketeersdescription
-    text: Reach a combo multiplier of x3
+    text: Alcanza un multiplicador de x3
   - key: pinball.achievements.wow
     text: Wow
   - key: pinball.achievements.wowdescription
-    text: Reach 100.000 total score in one run
-  - key: tutorial.clicktocontinue
-    text: Click to Continue
+    text: Alcanza 100.000 de puntaje en una partida
+  - key: pinball.achievements.areuserious
+    text: "Es broma, \xBFno?"
+  - key: pinball.achievements.areuseriousdescription
+    text: Pierde una bola sin haber obtenido multiplicador ni puntaje

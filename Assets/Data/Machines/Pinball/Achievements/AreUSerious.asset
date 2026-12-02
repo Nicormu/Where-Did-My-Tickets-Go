@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4210b6920de545085fd112e2390520, type: 3}
   m_Name: AreUSerious
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
-  id: 
-  nameKey: 
-  descriptionKey: 
+  id: are_u_serious
+  nameKey: pinball.achievements.areuserious
+  descriptionKey: pinball.achievements.areuseriousdescription
   icon: {fileID: 0}
-  trigger: 0
+  trigger: 7
   value: 1

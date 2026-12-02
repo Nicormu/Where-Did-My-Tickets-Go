@@ -65,6 +65,8 @@ MonoBehaviour:
     text: Are you sure you want to reset your progress?
   - key: menu.thanks
     text: Thanks for Playing
+  - key: tutorial.clicktocontinue
+    text: Click to Continue
   - key: summary.roundscleared
     text: 'Rounds Cleared:'
   - key: summary.totalscore
@@ -86,17 +88,17 @@ MonoBehaviour:
   - key: hud.score
     text: 'Score:'
   - key: hud.balls
-    text: Balls
+    text: 'Balls:'
   - key: hud.target
-    text: Target
+    text: 'Target:'
   - key: hud.round
-    text: Round
+    text: 'Round:'
   - key: hud.ballstuck
     text: Ball is stuck! Restarting in {n}
   - key: hud.combo
-    text: '{n}'
-  - key: hud.window
     text: x{n}
+  - key: hud.window
+    text: '{n}'
   - key: shop.reroll
     text: Reroll
   - key: shop.soldout
@@ -132,23 +134,23 @@ MonoBehaviour:
   - key: pinball.achievements.firstblood
     text: First Blood
   - key: pinball.achievements.firstblooddescription
-    text: Die for the first time
+    text: Lose a ball for first time
   - key: pinball.achievements.itwasntthathardright
     text: It wasn't that hard, right?
   - key: pinball.achievements.itwasntthathardrightdescription
     text: Reach 100.000 score in one round
   - key: pinball.achievements.left#dead
-    text: Leaft # Dead
+    text: Left # Dead
   - key: pinball.achievements.left#deaddescription
     text: Reach a combo multiplier of x4
   - key: pinball.achievements.sonimveryproud
-    text: Son, I'm very proud
+    text: Hijo, estoy orgulloso de ti
   - key: pinball.achievements.sonimveryprouddescription
-    text: Win a run
+    text: Gana una partida
   - key: pinball.achievements.thatsimpresive
-    text: That's Impresive
+    text: Eso es impresionante
   - key: pinball.achievements.thatsimpresivedescription
-    text: Reach round 12
+    text: Alcanza la ronda 12
   - key: pinball.achievements.threemusketeers
     text: Three Musketeers
   - key: pinball.achievements.threemusketeersdescription
@@ -157,5 +159,7 @@ MonoBehaviour:
     text: Wow
   - key: pinball.achievements.wowdescription
     text: Reach 100.000 total score in one run
-  - key: tutorial.clicktocontinue
-    text: Click to Continue
+  - key: pinball.achievements.areuserious
+    text: Are you serious?
+  - key: pinball.achievements.areuseriousdescription
+    text: Lose a ball without having obtained a multiplier or score

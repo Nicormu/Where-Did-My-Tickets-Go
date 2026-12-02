@@ -57,6 +57,11 @@ public class PinballAchievements : MonoBehaviour
         {
             Unlock(AchievementData.Trigger.AreUSerious);
         }
+
+        if (ballsLeft <= 0 && !run.IsTargetReached)
+        {
+            Unlock(AchievementData.Trigger.FirstRunLoss);
+        }
     }
 
     private void OnRoundScoreChanged(int score)
