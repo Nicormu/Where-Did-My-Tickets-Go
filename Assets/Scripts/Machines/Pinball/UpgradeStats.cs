@@ -22,6 +22,7 @@ public class UpgradeStats : MonoBehaviour
         RunUpgrades.Changed += Refresh;
         run.ShopOpened += OnShopOpened;
         run.RoundBegan += OnRoundBegan;
+        run.RunLeft += OnRunLeft;
     }
 
     private void OnDestroy()
@@ -32,6 +33,7 @@ public class UpgradeStats : MonoBehaviour
         {
             run.ShopOpened -= OnShopOpened;
             run.RoundBegan -= OnRoundBegan;
+            run.RunLeft -= OnRunLeft;
         }
     }
 
@@ -62,6 +64,12 @@ public class UpgradeStats : MonoBehaviour
     }
 
     private void OnRoundBegan()
+    {
+        panel.SetActive(false);
+    }
+
+    // Leaving the shop for the machine menu also hides it.
+    private void OnRunLeft()
     {
         panel.SetActive(false);
     }

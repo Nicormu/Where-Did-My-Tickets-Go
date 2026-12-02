@@ -42,9 +42,9 @@ MonoBehaviour:
   - key: Thanks
     text: Thanks for Playing
   - key: Right
-    text: Right (E)
+    text: Right
   - key: Left
-    text: Left (Q)
+    text: Left
   - key: Select
     text: Select
   - key: Buy
@@ -123,6 +123,8 @@ MonoBehaviour:
     text: Combo Max
   - key: ComboMaxDescription
     text: Increase combo maximum multiplier
+  - key: Continue
+    text: Continue
   - key: Soon1.1
     text: You should not be here...
   - key: Soon1.2

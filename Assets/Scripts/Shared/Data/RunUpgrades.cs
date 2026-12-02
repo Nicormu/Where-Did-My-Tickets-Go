@@ -41,6 +41,44 @@ public static class RunUpgrades
         Changed?.Invoke();
     }
 
+    // Ids and levels of what was bought, to save the run.
+    public static void Export(out string[] ids, out int[] amounts)
+    {
+        ids = new string[levels.Count];
+        amounts = new int[levels.Count];
+
+        int i = 0;
+        foreach (KeyValuePair<UpgradeData, int> pair in levels)
+        {
+            ids[i] = pair.Key.Id;
+            amounts[i] = pair.Value;
+            i++;
+        }
+    }
+
+    // Puts the levels back from a save, finding each upgrade by its Id.
+    public static void Restore(UpgradeData[] all, string[] ids, int[] amounts)
+    {
+        levels.Clear();
+
+        if (all != null && ids != null && amounts != null)
+        {
+            int count = Mathf.Min(ids.Length, amounts.Length);
+            for (int i = 0; i < count; i++)
+            {
+                foreach (UpgradeData upgrade in all)
+                {
+                    if (upgrade == null || upgrade.Id != ids[i]) continue;
+
+                    levels[upgrade] = Mathf.Clamp(amounts[i], 0, upgrade.MaxLevel);
+                    break;
+                }
+            }
+        }
+
+        Changed?.Invoke();
+    }
+
     public static float Total(UpgradeData.Effect effect)
     {
         float sum = 0f;

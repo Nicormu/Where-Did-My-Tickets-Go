@@ -100,6 +100,13 @@ public class PinballGame : MonoBehaviour
         BallsChanged?.Invoke(ballsLeft);
     }
 
+    // Used when a saved run comes back, with the balls it had left.
+    public void SetBalls(int amount)
+    {
+        ballsLeft = Mathf.Max(0, amount);
+        BallsChanged?.Invoke(ballsLeft);
+    }
+
     public void BeginRound()
     {
         score = 0;

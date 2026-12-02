@@ -16,6 +16,6 @@ MonoBehaviour:
   nameKey: ScoreMultiplier
   descriptionKey: ScoreMultiplierDescription
   price: 750
-  maxLevel: 7
+  maxLevel: 8
   effect: 1
   valuePerLevel: 0.5

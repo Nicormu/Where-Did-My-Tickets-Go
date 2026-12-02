@@ -26,6 +26,9 @@ public class PinballRun : MonoBehaviour
     [SerializeField] private ComboMeter combo;
     [SerializeField] private PinballHud hud;
 
+    [Header("Upgrades")]
+    [SerializeField] private UpgradeData[] upgrades;
+
     [Header("Rounds")]
     [SerializeField] private int[] roundTargets = { 500, 1000, 2000, 3500, 5000, 7500, 10000, 14000, 19000, 25000 };
 
@@ -70,6 +73,7 @@ public class PinballRun : MonoBehaviour
     public event Action RoundBegan;
     public event Action RoundEnded;
     public event Action ShopOpened;
+    public event Action RunLeft;
     public event Action<RunResult> RunEnded;
 
     public int Round => roundIndex + 1;
@@ -87,6 +91,8 @@ public class PinballRun : MonoBehaviour
             return kb != null ? kb[retireKey].displayName : retireKey.ToString();
         }
     }
+
+    private string MachineId => controller != null && controller.Machine != null ? controller.Machine.Id : "";
 
     private bool IsFinalRound => roundIndex == roundTargets.Length - 1;
     private bool InEndless => roundIndex >= roundTargets.Length;
@@ -119,6 +125,7 @@ public class PinballRun : MonoBehaviour
     private void Start()
     {
         controller.RunStarted += OnRunStarted;
+        controller.RunContinued += OnRunContinued;
         game.ScoreAdded += OnScoreAdded;
         game.TicketsAdded += OnTicketsAdded;
         game.BallLost += OnBallLost;
@@ -126,7 +133,11 @@ public class PinballRun : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (controller != null) controller.RunStarted -= OnRunStarted;
+        if (controller != null)
+        {
+            controller.RunStarted -= OnRunStarted;
+            controller.RunContinued -= OnRunContinued;
+        }
 
         if (game != null)
         {
@@ -234,6 +245,7 @@ public class PinballRun : MonoBehaviour
         }
 
         state = State.Shop;
+        SaveRun();
         ShopOpened?.Invoke();
     }
 
@@ -241,8 +253,44 @@ public class PinballRun : MonoBehaviour
     {
         if (state != State.Idle) return;
 
+        // Play always starts a new run, so a saved one is dropped without asking.
+        RunSave.Clear(MachineId);
+
         if (tutorial != null) tutorial.ShowIfNeeded(BeginRun);
         else BeginRun();
+    }
+
+    // Continue puts the run back in the shop it was saved from.
+    private void OnRunContinued()
+    {
+        if (state != State.Idle) return;
+
+        if (!RunSave.TryLoad(MachineId, out RunSave.Data data))
+        {
+            OnRunStarted();
+            return;
+        }
+
+        roundIndex = data.RoundIndex;
+        wallet = data.Wallet;
+        walletCarry = 0f;
+        roundStartWallet = wallet;
+        bonusTickets = data.BonusTickets;
+        totalScore = data.TotalScore;
+        ticketsEarned = data.TicketsEarned;
+        runOver = false;
+        targetReached = true;
+
+        RunUpgrades.Restore(upgrades, data.UpgradeIds, data.UpgradeLevels);
+        game.BeginRun();
+        game.SetBalls(data.BallsLeft);
+
+        WalletChanged?.Invoke(wallet);
+        RoundChanged?.Invoke(Round);
+        TargetChanged?.Invoke(Target);
+
+        state = State.Shop;
+        ShopOpened?.Invoke();
     }
 
     private void BeginRun()
@@ -283,7 +331,17 @@ public class PinballRun : MonoBehaviour
         StartRound();
     }
 
-    public bool TrySpend(int amount)
+    // Leaves the run from the shop. The save is already there, Continue brings it back.
+    public void LeaveRun()
+    {
+        if (state != State.Shop) return;
+
+        state = State.Idle;
+        RunLeft?.Invoke();
+        if (controller != null) controller.EndRun();
+    }
+
+    private bool Spend(int amount)
     {
         if (state != State.Shop || amount < 0 || amount > wallet) return false;
 
@@ -292,10 +350,18 @@ public class PinballRun : MonoBehaviour
         return true;
     }
 
+    public bool TrySpend(int amount)
+    {
+        if (!Spend(amount)) return false;
+
+        SaveRun();
+        return true;
+    }
+
     public bool TryBuy(UpgradeData upgrade)
     {
         if (upgrade == null || RunUpgrades.IsMaxed(upgrade)) return false;
-        if (!TrySpend(upgrade.Price)) return false;
+        if (!Spend(upgrade.Price)) return false;
 
         RunUpgrades.Add(upgrade);
 
@@ -304,6 +370,7 @@ public class PinballRun : MonoBehaviour
             game.AddBalls(Mathf.RoundToInt(upgrade.ValuePerLevel));
         }
 
+        SaveRun();
         return true;
     }
 
@@ -334,6 +401,23 @@ public class PinballRun : MonoBehaviour
 
         state = State.Idle;
         if (controller != null) controller.EndRun();
+    }
+
+    private void SaveRun()
+    {
+        RunUpgrades.Export(out string[] ids, out int[] amounts);
+
+        RunSave.Save(MachineId, new RunSave.Data
+        {
+            RoundIndex = roundIndex,
+            Wallet = wallet,
+            BonusTickets = bonusTickets,
+            TotalScore = totalScore,
+            TicketsEarned = ticketsEarned,
+            BallsLeft = game.BallsLeft,
+            UpgradeIds = ids,
+            UpgradeLevels = amounts
+        });
     }
 
     private int ToWallet(int points)
@@ -409,6 +493,9 @@ public class PinballRun : MonoBehaviour
         int total = (wallet / walletPerTicket + bonusTickets) * percent / 100;
         if (total > 0) SaveData.AddTickets(total);
         ticketsEarned += total;
+
+        // The tickets are paid now, so the shop save can't be used to collect them again.
+        RunSave.Clear(MachineId);
 
         result = new RunResult
         {

@@ -45,6 +45,7 @@ public class RoundShop : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button rerollButton;
     [SerializeField] private Button continueButton;
+    [SerializeField] private Button exitButton;
 
     [Header("Texts")]
     [SerializeField] private TMP_Text rerollPriceText;
@@ -90,6 +91,7 @@ public class RoundShop : MonoBehaviour
         run.ShopOpened += OnShopOpened;
         rerollButton.onClick.AddListener(OnRerollClicked);
         continueButton.onClick.AddListener(OnContinueClicked);
+        if (exitButton != null) exitButton.onClick.AddListener(OnExitClicked);
 
         offerActions = new UnityAction[offers.Length];
         for (int i = 0; i < offers.Length; i++)
@@ -105,6 +107,7 @@ public class RoundShop : MonoBehaviour
         if (run != null) run.ShopOpened -= OnShopOpened;
         rerollButton.onClick.RemoveListener(OnRerollClicked);
         continueButton.onClick.RemoveListener(OnContinueClicked);
+        if (exitButton != null) exitButton.onClick.RemoveListener(OnExitClicked);
 
         if (offerActions == null) return;
         for (int i = 0; i < offers.Length; i++)
@@ -292,5 +295,22 @@ public class RoundShop : MonoBehaviour
         }
 
         panelFade.FadeOut(run.ContinueFromShop);
+    }
+
+    // Leaves to the machine shop, where Settings is. The run stays saved there.
+    private void OnExitClicked()
+    {
+        if (!CanAct()) return;
+
+        open = false;
+
+        if (panelFade == null)
+        {
+            panel.SetActive(false);
+            run.LeaveRun();
+            return;
+        }
+
+        panelFade.FadeOut(run.LeaveRun);
     }
 }

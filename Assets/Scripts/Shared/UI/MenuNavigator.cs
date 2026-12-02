@@ -2,12 +2,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class MenuNavigator : MonoBehaviour
 {
     [Header("Pieces")]
     [SerializeField] private Button[] buttons;
-    [SerializeField] private RectTransform cursor;
+    [SerializeField] private RectTransform cursor1;
+    [SerializeField] private RectTransform cursor2;
 
     [Header("Navigation")]
     [SerializeField] private bool wrapAround = true;
@@ -15,7 +17,9 @@ public class MenuNavigator : MonoBehaviour
     [SerializeField] private float repeatDelay = 0.25f;
 
     [Header("Cursor offset")]
-    [SerializeField] private Vector2 cursorOffset = new Vector2(-40f, 0f);
+    [SerializeField] private Vector2 cursorOffset = new Vector2(0f, -8f);
+    [SerializeField] private Vector2 frontCursorOffset = new Vector2(6f, -6f);
+    [SerializeField] private float extraWidth = 10f;
 
     [Header("Audio")]
     [SerializeField] private AudioClip moveClip;
@@ -31,15 +35,19 @@ public class MenuNavigator : MonoBehaviour
     public void SetActive(bool isActive)
     {
         active = isActive;
-        if (cursor != null) cursor.gameObject.SetActive(isActive);
-        if (isActive) SelectIndex(currentIndex, false);
+        if (cursor1 != null && cursor2 != null)
+        {
+            cursor1.gameObject.SetActive(isActive);
+            cursor2.gameObject.SetActive(isActive);
+        }
+        if (isActive) SelectIndex(ValidIndex(), false);
     }
 
     private void OnEnable()
     {
         if (buttons != null && buttons.Length > 0)
         {
-            SelectIndex(0, false);
+            SelectIndex(FirstShown(), false);
         }
     }
 
@@ -95,18 +103,41 @@ public class MenuNavigator : MonoBehaviour
         return 0;
     }
 
+    private static bool IsShown(Button button)
+    {
+        return button != null && button.gameObject.activeInHierarchy;
+    }
+
+    private int FirstShown()
+    {
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (IsShown(buttons[i])) return i;
+        }
+        return 0;
+    }
+
+    private int ValidIndex()
+    {
+        if (buttons == null || buttons.Length == 0) return currentIndex;
+
+        int index = Mathf.Clamp(currentIndex, 0, buttons.Length - 1);
+        return IsShown(buttons[index]) ? index : FirstShown();
+    }
+
     private void Step(int delta)
     {
         int count = buttons.Length;
-        int next = currentIndex + delta;
+        int next = currentIndex;
 
-        if (wrapAround)
+        for (int i = 0; i < count; i++)
         {
-            next = (next % count + count) % count;
-        }
-        else
-        {
-            next = Mathf.Clamp(next, 0, count - 1);
+            next += delta;
+
+            if (wrapAround) next = (next % count + count) % count;
+            else if (next < 0 || next >= count) return;
+
+            if (IsShown(buttons[next])) break;
         }
 
         if (next != currentIndex)
@@ -130,10 +161,31 @@ public class MenuNavigator : MonoBehaviour
                 EventSystem.current.SetSelectedGameObject(target.gameObject);
             }
 
-            if (cursor != null)
+            if (cursor1 != null && cursor2 != null)
             {
-                cursor.position = target.transform.position;
-                cursor.anchoredPosition += cursorOffset;
+                Canvas.ForceUpdateCanvases();
+
+                TMP_Text tmpText = target.GetComponentInChildren<TMP_Text>();
+                Text legacyText = target.GetComponentInChildren<Text>();
+
+                float textWidth = 100f;
+
+                if (tmpText != null)
+                {
+                    textWidth = tmpText.preferredWidth;
+                }
+                else if (legacyText != null)
+                {
+                    textWidth = legacyText.preferredWidth;
+                }
+
+                cursor1.position = target.transform.position;
+                cursor1.anchoredPosition += cursorOffset;
+                cursor1.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textWidth + extraWidth);
+
+                cursor2.position = target.transform.position;
+                cursor2.anchoredPosition += cursorOffset + frontCursorOffset;
+                cursor2.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, textWidth + extraWidth);
             }
         }
 

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
 public class SpinnerSpin : MonoBehaviour
 {
     [Header("Pieces")]
@@ -17,7 +16,6 @@ public class SpinnerSpin : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioClip spinClip;
-    private AudioSource audioSource;
 
     private bool spinning;
     private float spinTimer;
@@ -30,21 +28,17 @@ public class SpinnerSpin : MonoBehaviour
         minSpinTime = Mathf.Max(0.05f, minSpinTime);
         maxSpinTime = Mathf.Max(minSpinTime, maxSpinTime);
         if (targetRenderer == null) targetRenderer = GetComponent<SpriteRenderer>();
-        if (audioSource == null) audioSource = GetComponent<AudioSource>();
     }
 
     private void Awake()
     {
         if (targetRenderer == null) targetRenderer = GetComponent<SpriteRenderer>();
-        if (audioSource == null) audioSource = GetComponent<AudioSource>();
-
         ShowSprite(sides != null && sides.Length > 0 ? sides[0] : null);
     }
 
     private void OnDisable()
     {
         spinning = false;
-        if (audioSource != null && audioSource.isPlaying) audioSource.Stop();
     }
 
     private void Update()
@@ -77,23 +71,13 @@ public class SpinnerSpin : MonoBehaviour
         spinning = true;
         spinTimer = Random.Range(minSpinTime, maxSpinTime);
 
-        if (audioSource != null && spinClip != null)
-        {
-            audioSource.clip = spinClip;
-            audioSource.loop = true;
-            audioSource.Play();
-        }
+        SfxPlayer.Play(spinClip);
     }
 
     private void Land()
     {
         spinning = false;
         frameTimer = 0f;
-
-        if (audioSource != null && audioSource.isPlaying)
-        {
-            audioSource.Stop();
-        }
 
         if (sides == null || sides.Length == 0) return;
         ShowSprite(sides[Random.Range(0, sides.Length)]);

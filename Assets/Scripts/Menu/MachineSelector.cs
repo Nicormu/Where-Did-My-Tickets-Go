@@ -61,7 +61,6 @@ public class MachineSelector : MonoBehaviour
     private float fadeTarget;
     private int lastActionFrame = -1;
 
-    // The machines share the whole ring evenly, so the table can go all the way around.
     private float SeatStep => 360f / Mathf.Max(1, machines.Length);
 
     private float SeatAngle(int index)
@@ -103,9 +102,9 @@ public class MachineSelector : MonoBehaviour
         UpdateFade();
         UpdateTurn();
         ReadKeyboard();
+        ReadMouseScroll();
     }
 
-    // Puts the table on the machine with that Id before Open. If it isn't there, it stays where it was.
     public void SelectMachine(string id)
     {
         for (int i = 0; i < machines.Length; i++)
@@ -118,7 +117,6 @@ public class MachineSelector : MonoBehaviour
         }
     }
 
-    // Called by PlayTransition when the slide ends. Returns false if there is nothing to show.
     public bool Open()
     {
         if (machines == null || machines.Length == 0)
@@ -141,7 +139,6 @@ public class MachineSelector : MonoBehaviour
         return true;
     }
 
-    // So Enter or Space also work on Select.
     public void RestoreSelection()
     {
         if (EventSystem.current != null)
@@ -160,7 +157,6 @@ public class MachineSelector : MonoBehaviour
         }
     }
 
-    // Enter acts on whichever of the two buttons is highlighted.
     private void ConfirmFocused()
     {
         bool onReturn = EventSystem.current != null
@@ -201,14 +197,12 @@ public class MachineSelector : MonoBehaviour
     {
         if (Mathf.Approximately(fade, fadeTarget)) return;
 
-        // Clamped so a browser hiccup doesn't make the fade jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
         fade = Mathf.MoveTowards(fade, fadeTarget, dt / fadeTime);
         selectionGroup.alpha = fade;
 
         if (!Mathf.Approximately(fade, fadeTarget)) return;
 
-        // The menu machine hides once the table is fully visible on top of it.
         if (fadeTarget > 0f) menuMachine.SetActive(false);
         else selectionPanel.SetActive(false);
     }
@@ -240,7 +234,6 @@ public class MachineSelector : MonoBehaviour
         if (kb.eKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) Turn(1);
         else if (kb.qKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) Turn(-1);
 
-        // A and D move between Return and Select, going by where they sit on screen.
         if (kb.aKey.wasPressedThisFrame) Focus(ReturnIsLeft ? returnButton : selectButton);
         else if (kb.dKey.wasPressedThisFrame) Focus(ReturnIsLeft ? selectButton : returnButton);
 
@@ -248,8 +241,25 @@ public class MachineSelector : MonoBehaviour
         if (kb.escapeKey.wasPressedThisFrame) OnReturnClicked();
     }
 
-    // Enter can reach Select twice in the same frame (my key read and the EventSystem Submit).
-    // Buying twice would buy and then select, so only the first action of a frame counts.
+    private void ReadMouseScroll()
+    {
+        Mouse mouse = Mouse.current;
+        if (mouse == null || controller.CurrentState != MenuController.State.Selecting) return;
+
+        float scrollY = mouse.scroll.y.ReadValue();
+
+        if (scrollY > 0f)
+        {
+            Turn(-1);
+            RestoreSelection();
+        }
+        else if (scrollY < 0f)
+        {
+            Turn(1);
+            RestoreSelection();
+        }
+    }
+
     private bool CanAct()
     {
         if (turning || !controller.CanClick(MenuController.State.Selecting)) return false;
@@ -259,7 +269,6 @@ public class MachineSelector : MonoBehaviour
         return true;
     }
 
-    // direction: 1 brings the machine on the right to the front, -1 the one on the left.
     private void Turn(int direction)
     {
         int count = machines.Length;
@@ -267,12 +276,10 @@ public class MachineSelector : MonoBehaviour
 
         int next = ((currentIndex + direction) % count + count) % count;
 
-        // Always rotates the way the arrow points, even when it wraps around the ring.
         float target = direction > 0
             ? tableAngle + Mathf.Repeat(SeatAngle(next) - tableAngle, 360f)
             : tableAngle - Mathf.Repeat(tableAngle - SeatAngle(next), 360f);
 
-        // The machine leaving the front finishes its spin while it slides away.
         slots[currentIndex].SettleToFront();
 
         currentIndex = next;
@@ -305,7 +312,6 @@ public class MachineSelector : MonoBehaviour
             slot.Image.color = tint;
         }
 
-        // The farthest ones are drawn first, so the closest ends up on top.
         for (int i = 0; i < count; i++)
         {
             int rank = 0;
@@ -331,7 +337,6 @@ public class MachineSelector : MonoBehaviour
         selectLabel1.text = actionWord;
         selectLabel2.text = actionWord;
 
-        // The price only shows while there is something to buy.
         priceText.gameObject.SetActive(!unlocked);
         if (!unlocked) priceText.text = machine.Price.ToString();
 
@@ -392,12 +397,10 @@ public class MachineSelector : MonoBehaviour
 
     private void LoadMachine(MachineData machine)
     {
-        // The zoom in goes here later, right before the scene loads.
         SceneManager.LoadScene(machine.SceneName);
     }
 
 #if UNITY_EDITOR
-    // Testing helpers: the three dots menu of this component, Editor only.
     [ContextMenu("Add 100 Tickets")]
     private void AddTestTickets()
     {

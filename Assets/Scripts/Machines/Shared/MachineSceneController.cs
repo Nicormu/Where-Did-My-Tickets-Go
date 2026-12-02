@@ -17,6 +17,7 @@ public class MachineSceneController : MonoBehaviour
 
     [Header("Buttons")]
     [SerializeField] private Button playButton;
+    [SerializeField] private Button continueButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button returnButton;
 
@@ -32,8 +33,9 @@ public class MachineSceneController : MonoBehaviour
     public State CurrentState => state;
     public MachineData Machine => machine;
 
-    // The machine's own script listens to this to start its run.
+    // The machine's own script listens to these to start or resume its run.
     public event System.Action RunStarted;
+    public event System.Action RunContinued;
 
     private void OnValidate()
     {
@@ -45,9 +47,11 @@ public class MachineSceneController : MonoBehaviour
         playButton.onClick.AddListener(OnPlayClicked);
         settingsButton.onClick.AddListener(OnSettingsClicked);
         returnButton.onClick.AddListener(OnReturnClicked);
+        if (continueButton != null) continueButton.onClick.AddListener(OnContinueClicked);
 
         SaveData.Saved += RefreshTickets;
         RefreshTickets();
+        RefreshContinue();
     }
 
     private void OnDestroy()
@@ -55,6 +59,7 @@ public class MachineSceneController : MonoBehaviour
         playButton.onClick.RemoveListener(OnPlayClicked);
         settingsButton.onClick.RemoveListener(OnSettingsClicked);
         returnButton.onClick.RemoveListener(OnReturnClicked);
+        if (continueButton != null) continueButton.onClick.RemoveListener(OnContinueClicked);
 
         SaveData.Saved -= RefreshTickets;
     }
@@ -91,12 +96,13 @@ public class MachineSceneController : MonoBehaviour
         shopNavigator.SetActive(true);
     }
 
-    // The machine's own script calls this when the run is over, and the shop comes back.
+    // The machine's own script calls this when the run is over or left, and the shop comes back.
     public void EndRun()
     {
         if (state != State.Playing) return;
 
         shopPanel.SetActive(true);
+        RefreshContinue();
         ReturnToShop();
     }
 
@@ -141,6 +147,14 @@ public class MachineSceneController : MonoBehaviour
         ticketsText.text = SaveData.Tickets.ToString();
     }
 
+    // Continue stays hidden until there is a saved run, so the cursor can't land on it.
+    private void RefreshContinue()
+    {
+        if (continueButton == null) return;
+
+        continueButton.gameObject.SetActive(machine != null && RunSave.Has(machine.Id));
+    }
+
     private void OnPlayClicked()
     {
         if (!CanClick(State.Shop)) return;
@@ -148,6 +162,15 @@ public class MachineSceneController : MonoBehaviour
         LeaveShop(State.Playing);
         shopPanel.SetActive(false);
         if (RunStarted != null) RunStarted();
+    }
+
+    private void OnContinueClicked()
+    {
+        if (!CanClick(State.Shop)) return;
+
+        LeaveShop(State.Playing);
+        shopPanel.SetActive(false);
+        if (RunContinued != null) RunContinued();
     }
 
     private void OnSettingsClicked()
