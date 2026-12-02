@@ -137,9 +137,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 34
-        y: 25
-        width: 58
-        height: 81
+        y: 84
+        width: 59
+        height: 22
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,13 +155,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PinballTutorial_1
+      name: PinballTutorial_3
       rect:
         serializedVersion: 2
         x: 162
-        y: 25
+        y: 82
         width: 57
-        height: 79
+        height: 22
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,13 +177,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PinballTutorial_2
+      name: PinballTutorial_6
       rect:
         serializedVersion: 2
-        x: 278
-        y: 12
-        width: 85
-        height: 100
+        x: 306
+        y: 70
+        width: 33
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,6 +194,138 @@ TextureImporter:
       bones: []
       spriteID: e0e356059e0907fb0800000000000000
       internalID: -4652059083323130354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 53
+        width: 57
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db90599e7e15feb77914e627ea9eb526
+      internalID: 458235283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_2
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 23
+        width: 57
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad1ec7aa374796699a613fe9cf678777
+      internalID: 1006268424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_4
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 52
+        width: 55
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c78988e2243df07b9363ae8574519f
+      internalID: 158238240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 23
+        width: 57
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d429a98ceef0e501bbe7a1eeab2013b
+      internalID: -318434529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_7
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 47
+        width: 90
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eca6274103430933488a31efb598d39f
+      internalID: 1061349849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PinballTutorial_8
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 11
+        width: 90
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d1f91130d7263410895cd4e96f8fc01
+      internalID: -69759017
       vertices: []
       indices: 
       edges: []
@@ -215,9 +347,14 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       PinballTutorial_0: 7142331716502466261
-      PinballTutorial_1: -4819704523769018650
-      PinballTutorial_2: -4652059083323130354
-      PinballTutorial_3: 1867456069
+      PinballTutorial_1: 458235283
+      PinballTutorial_2: 1006268424
+      PinballTutorial_3: -4819704523769018650
+      PinballTutorial_4: 158238240
+      PinballTutorial_5: -318434529
+      PinballTutorial_6: -4652059083323130354
+      PinballTutorial_7: 1061349849
+      PinballTutorial_8: -69759017
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

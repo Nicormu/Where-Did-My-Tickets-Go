@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4210b6920de545085fd112e2390520, type: 3}
   m_Name: HowDidYouGetHere
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
-  id: how_did_you_get_here
-  nameKey: pinball.achievements.howdidyougethere
-  descriptionKey: pinball.achievements.itwasntthathardrightdescription
+  id: why_ur_here
+  nameKey: pinball.achievements.whyurhere
+  descriptionKey: pinball.achievements.whyurheredescription
   icon: {fileID: 0}
   secret: 1
   trigger: 12

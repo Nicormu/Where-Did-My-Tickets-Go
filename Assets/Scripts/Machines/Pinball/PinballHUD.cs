@@ -25,6 +25,7 @@ public class PinballHud : MonoBehaviour
     [Header("Retire hint")]
     [SerializeField] private TMP_Text retireHint;
     [SerializeField] private string retireTextKey = "hud.retire";
+    [SerializeField] private string retireMobileTextKey = "hud.retire.mobile";
 
     [Header("Stuck hint")]
     [SerializeField] private TMP_Text stuckHint;
@@ -539,7 +540,15 @@ public class PinballHud : MonoBehaviour
     {
         if (retireHint == null) return;
 
-        retireHint.text = Localization.Get(retireTextKey).Replace("{key}", run.RetireKeyName);
+        if (DeviceSpriteSwitcher.IsMobile)
+        {
+            retireHint.text = Localization.Get(retireMobileTextKey);
+        }
+        else
+        {
+            retireHint.text = Localization.Get(retireTextKey).Replace("{key}", run.RetireKeyName);
+        }
+
         retireHint.gameObject.SetActive(true);
     }
 

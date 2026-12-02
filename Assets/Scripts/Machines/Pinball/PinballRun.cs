@@ -25,6 +25,7 @@ public class PinballRun : MonoBehaviour
     [SerializeField] private PinballGame game;
     [SerializeField] private ComboMeter combo;
     [SerializeField] private PinballHud hud;
+    [SerializeField] private ShakeDetector shakeDetector;
 
     [Header("Upgrades")]
     [SerializeField] private UpgradeData[] upgrades;
@@ -123,6 +124,7 @@ public class PinballRun : MonoBehaviour
         if (controller == null) controller = GetComponent<MachineSceneController>();
         if (game == null) game = GetComponent<PinballGame>();
         if (combo == null) combo = GetComponent<ComboMeter>();
+        if (shakeDetector == null) shakeDetector = GetComponent<ShakeDetector>();
     }
 
     private void Start()
@@ -132,6 +134,8 @@ public class PinballRun : MonoBehaviour
         game.ScoreAdded += OnScoreAdded;
         game.TicketsAdded += OnTicketsAdded;
         game.BallLost += OnBallLost;
+
+        if (shakeDetector != null) shakeDetector.Shaken += OnShakeRetire;
     }
 
     private void OnDestroy()
@@ -148,6 +152,8 @@ public class PinballRun : MonoBehaviour
             game.TicketsAdded -= OnTicketsAdded;
             game.BallLost -= OnBallLost;
         }
+
+        if (shakeDetector != null) shakeDetector.Shaken -= OnShakeRetire;
     }
 
     private void Update()
@@ -192,6 +198,13 @@ public class PinballRun : MonoBehaviour
         if (kb == null || !targetReached) return;
 
         if (kb[retireKey].wasPressedThisFrame) Retire();
+    }
+
+    private void OnShakeRetire()
+    {
+        if (state != State.Playing || !targetReached) return;
+
+        Retire();
     }
 
     private void WaitBallSettle()
@@ -256,14 +269,12 @@ public class PinballRun : MonoBehaviour
     {
         if (state != State.Idle) return;
 
-        // Play always starts a new run, so a saved one is dropped without asking.
         RunSave.Clear(MachineId);
 
         if (tutorial != null) tutorial.ShowIfNeeded(BeginRun);
         else BeginRun();
     }
 
-    // Continue puts the run back in the shop it was saved from.
     private void OnRunContinued()
     {
         if (state != State.Idle) return;
@@ -334,7 +345,6 @@ public class PinballRun : MonoBehaviour
         StartRound();
     }
 
-    // Leaves the run from the shop. The save is already there, Continue brings it back.
     public void LeaveRun()
     {
         if (state != State.Shop) return;
@@ -498,7 +508,6 @@ public class PinballRun : MonoBehaviour
         if (total > 0) SaveData.AddTickets(total);
         ticketsEarned += total;
 
-        // The tickets are paid now, so the shop save can't be used to collect them again.
         RunSave.Clear(MachineId);
 
         result = new RunResult

@@ -85,6 +85,8 @@ MonoBehaviour:
     text: Play Again
   - key: hud.retire
     text: Press {key} to retire
+  - key: hud.retire.mobile
+    text: Shake to retire!
   - key: hud.score
     text: 'Score:'
   - key: hud.balls
@@ -128,7 +130,7 @@ MonoBehaviour:
   - key: pinball.achievements.ahhalmostalmostdescription
     text: Lose in round 7
   - key: pinball.achievements.ditto
-    text: Ditto
+    text: Ditto, get it?
   - key: pinball.achievements.dittodescription
     text: Reach a combo multiplier of x2
   - key: pinball.achievements.firstblood
@@ -167,10 +169,10 @@ MonoBehaviour:
     text: First of Many
   - key: pinball.achievements.firstofmanydescription
     text: Lose all your balls for the first time
-  - key: pinball.achievements.howdidyougethere
-    text: How did you get here?
-  - key: pinball.achievements.howdidyougetheredescriptionhtdescription
-    text: Return the ball to the plunger
+  - key: pinball.achievements.whyurhere
+    text: Why you are here?
+  - key: pinball.achievements.whyurheredescription
+    text: Make the ball stuck (maybe at the plunger)
   - key: pinball.achievements.handyman
     text: Handyman
   - key: pinball.achievements.handymandescription

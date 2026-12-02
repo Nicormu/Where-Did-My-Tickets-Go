@@ -85,6 +85,8 @@ MonoBehaviour:
     text: Jugar Otra Vez
   - key: hud.retire
     text: Presiona {key} para retirarte
+  - key: hud.retire.mobile
+    text: "\xA1Agita para retirarte!"
   - key: hud.score
     text: 'Puntaje:'
   - key: hud.balls
@@ -128,7 +130,7 @@ MonoBehaviour:
   - key: pinball.achievements.ahhalmostalmostdescription
     text: Pierde en la ronda 7
   - key: pinball.achievements.ditto
-    text: Binomio de Oro
+    text: "Ditto, \xBFsi se entiende?"
   - key: pinball.achievements.dittodescription
     text: Alcanza un multiplicador de x2
   - key: pinball.achievements.firstblood
