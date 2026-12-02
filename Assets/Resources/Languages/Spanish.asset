@@ -15,129 +15,147 @@ MonoBehaviour:
   code: es
   displayName: "Espa\xF1ol"
   entries:
-  - key: ClickStart
-    text: Click para Comenzar
-  - key: Autosave
-    text: Guardando tu progreso...
-  - key: Play
-    text: Jugar
-  - key: Settings
-    text: Ajustes
-  - key: Exit
-    text: Salir
-  - key: Save
-    text: Guardar
-  - key: Language
-    text: Lenguaje
-  - key: Volume
-    text: Volumen
-  - key: Music
-    text: '- Musica'
-  - key: Return
-    text: Volver
-  - key: ExitVerification
-    text: "\xBFEstas seguro que quieres salir?"
-  - key: Yes
-    text: Si
-  - key: Thanks
-    text: Gracias por Jugar
-  - key: Right
-    text: Derecha
-  - key: Left
-    text: Izquierda
-  - key: Select
-    text: Elegir
-  - key: Buy
-    text: Comprar
-  - key: HeadphoneRecommendation
-    text: Usa audifonos para una mejor experiencia
-  - key: Shop
-    text: Tienda
-  - key: Start
-    text: Empezar
-  - key: ClickContinue
-    text: Click para continuar
-  - key: Score
-    text: 'Puntaje:'
-  - key: Balls
-    text: 'Bolas:'
-  - key: Target
-    text: 'Objetivo:'
-  - key: Round
-    text: 'Ronda:'
-  - key: Retire
-    text: Pulsa {key} para retirarte
-  - key: Won
-    text: Ganaste :D
-  - key: Lost
-    text: Perdiste :(
-  - key: RoundsCleared
-    text: 'Rondas Despejadas:'
-  - key: EndlessEnd
-    text: Infinito finito :0
-  - key: Endless
-    text: Infinito
-  - key: PlayAgain
-    text: Jugar otra vez
-  - key: TotalScore
-    text: 'Puntaje Total:'
-  - key: TicketsWon
-    text: 'Tickets Ganados:'
-  - key: ExtraBall
-    text: Bola Extra
-  - key: ExtraBallDescription
-    text: "\xBFTe estas quedando sin bolas?"
-  - key: SoldOut
-    text: Vendido
-  - key: ScoreMultiplier
-    text: Multiplicador de Puntaje
-  - key: ScoreMultiplierDescription
-    text: "M\xE1s puntos..."
-  - key: Welcome
-    text: Bienvenido al
-  - key: Reroll
-    text: Cambiar
-  - key: Continue
-    text: Continuar
-  - key: Wallet
-    text: 'Monedero:'
-  - key: BallSpeed
-    text: Rapi-Dash
-  - key: BallSpeedDescription
-    text: "\xBFAceite en una bola?"
-  - key: SlowFall
-    text: "\xBFPlumas?"
-  - key: SlowFallDescription
-    text: A eso llamo caer con estilo
-  - key: Stuck
-    text: "\xA1Bola estancada! Se reiniciara en {n}"
-  - key: Combo
-    text: x{n}
-  - key: Window
+  - key: common.play
+    text: Play
+  - key: common.settings
+    text: Settings
+  - key: common.exit
+    text: Exit
+  - key: common.yes
+    text: Yes
+  - key: common.return
+    text: Return
+  - key: common.welcome
+    text: Welcome to
+  - key: common.continue
+    text: Continue
+  - key: common.start
+    text: Start
+  - key: common.shop
+    text: Shop
+  - key: common.wallet
+    text: Wallet
+  - key: intro.clickstart
+    text: Click to Start
+  - key: intro.headphones
+    text: Use headphones for a better experience
+  - key: settings.volume
+    text: Volume
+  - key: settings.music
+    text: '- Music'
+  - key: settings.language
+    text: Language
+  - key: settings.resetdata
+    text: Reset Data
+  - key: settings.save
+    text: Save
+  - key: selector.select
+    text: Select
+  - key: selector.buy
+    text: Buy
+  - key: selector.right
+    text: Right
+  - key: selector.left
+    text: Left
+  - key: autosave.save
+    text: Saving your progress...
+  - key: exit.verification
+    text: Are you sure you want to exit?
+  - key: reset.verification
+    text: Are you sure you want to reset your progress?
+  - key: menu.thanks
+    text: Thanks for Playing
+  - key: summary.roundscleared
+    text: 'Rounds Cleared:'
+  - key: summary.totalscore
+    text: 'Total Score:'
+  - key: summary.ticketswon
+    text: 'Tickets Won:'
+  - key: summary.won
+    text: You won :D
+  - key: summary.lost
+    text: You lost :(
+  - key: summary.endlessover
+    text: Endless is Over :0
+  - key: summary.endless
+    text: Enter Endless
+  - key: summary.playagain
+    text: Play Again
+  - key: hud.retire
+    text: Press {key} to retire
+  - key: hud.score
+    text: 'Score:'
+  - key: hud.balls
+    text: Balls
+  - key: hud.target
+    text: Target
+  - key: hud.round
+    text: Round
+  - key: hud.ballstuck
+    text: Ball is stuck! Restarting in {n}
+  - key: hud.combo
     text: '{n}'
-  - key: ResetVerification
-    text: "\xBFEstas seguro de reiniciar tu progreso?"
-  - key: ResetData
-    text: Borrar Datos
-  - key: ComboMax
+  - key: hud.window
+    text: x{n}
+  - key: shop.reroll
+    text: Reroll
+  - key: shop.soldout
+    text: Sold Out
+  - key: pinball.upgrade.extraball
+    text: Extra Ball
+  - key: pinball.upgrade.extraballdescription
+    text: Running out of balls?
+  - key: pinball.upgrade.scoremultiplier
+    text: Score Multiplier
+  - key: pinball.upgrade.scoremultiplierdescription
+    text: Increase bumpers and spinners points
+  - key: pinball.upgrade.ballspeed
+    text: Speedier
+  - key: pinball.upgrade.ballspeeddescription
+    text: Slippy ball
+  - key: pinball.upgrade.slowfall
+    text: Feathers?
+  - key: pinball.upgrade.slowfalldescription
+    text: Why would you add feathers to a ball?
+  - key: pinball.upgrade.combomax
     text: Combo Max
-  - key: ComboMaxDescription
-    text: "Incrementa el multiplicador m\xE1ximo de los combos"
-  - key: Continue
-    text: Continuar
-  - key: Soon1.1
-    text: No deberias estar aqui...
-  - key: Soon1.2
-    text: Como recompensa por tu codicia...
-  - key: Soon1.3
-    text: Podras ser pedir un huevo de pascua personal...
-  - key: Soon1.4
-    text: Se el primero en mandar captura de esta pantalla a nicorojasm10@gmail.com
-  - key: Soon2.1
-    text: "Pareces ser el m\xE1s codicioso..."
-  - key: Soon2.2
-    text: Nunca habia conocido a alguien como tu...
-  - key: Soon2.3
-    text: "Ahora tienes el poder de elegir cualquier m\xE1quina que deba tener el arcade"
-  - key: Soon2.4
-    text: + tu huevo de pascua :D
+  - key: pinball.upgrade.combomaxdescription
+    text: Increase combo maximum multiplier
+  - key: pinball.achievements.ahhalmostalmost
+    text: Ahh Almost Almost
+  - key: pinball.achievements.ahhalmostalmostdescription
+    text: Lose in round 7
+  - key: pinball.achievements.ditto
+    text: Ditto
+  - key: pinball.achievements.dittodescription
+    text: Reach a combo multiplier of x2
+  - key: pinball.achievements.firstblood
+    text: First Blood
+  - key: pinball.achievements.firstblooddescription
+    text: Die for the first time
+  - key: pinball.achievements.itwasntthathardright
+    text: It wasn't that hard, right?
+  - key: pinball.achievements.itwasntthathardrightdescription
+    text: Reach 100.000 score in one round
+  - key: pinball.achievements.left#dead
+    text: Leaft # Dead
+  - key: pinball.achievements.left#deaddescription
+    text: Reach a combo multiplier of x4
+  - key: pinball.achievements.sonimveryproud
+    text: Son, I'm very proud
+  - key: pinball.achievements.sonimveryproud
+    text: Win a run
+  - key: pinball.achievements.thatsimpresive
+    text: That's Impresive
+  - key: pinball.achievements.thatsimpresivedescription
+    text: Reach round 12
+  - key: pinball.achievements.threemusketeers
+    text: Three Musketeers
+  - key: pinball.achievements.threemusketeersdescription
+    text: Reach a combo multiplier of x3
+  - key: pinball.achievements.wow
+    text: Wow
+  - key: pinball.achievements.wowdescription
+    text: Reach 100.000 total score in one run
+  - key: tutorial.clicktocontinue
+    text: Click to Continue

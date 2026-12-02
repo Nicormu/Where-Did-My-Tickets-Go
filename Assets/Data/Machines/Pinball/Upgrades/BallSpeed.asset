@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BallSpeed
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   id: ball_speed
-  nameKey: BallSpeed
-  descriptionKey: BallSpeedDescription
+  nameKey: pinball.upgrade.ballspeed
+  descriptionKey: pinball.upgrade.ballspeeddescription
   price: 400
   maxLevel: 8
   effect: 2

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ComboMax
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   id: combo_max
-  nameKey: ComboMax
-  descriptionKey: ComboMaxDescription
+  nameKey: pinball.upgrade.combomax
+  descriptionKey: pinball.upgrade.combomaxdescription
   price: 800
   maxLevel: 3
   effect: 4

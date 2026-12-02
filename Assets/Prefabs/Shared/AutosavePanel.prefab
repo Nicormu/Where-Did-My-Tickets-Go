@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 4250316614731334900}
-  key: Autosave
+  key: autosave.save
 --- !u!1 &6336797650209745036
 GameObject:
   m_ObjectHideFlags: 0

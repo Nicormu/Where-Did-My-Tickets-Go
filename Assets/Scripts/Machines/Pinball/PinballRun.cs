@@ -82,6 +82,7 @@ public class PinballRun : MonoBehaviour
     public bool IsTargetReached => targetReached;
     public int RoundStartWallet => roundStartWallet;
     public int AmountRounds => roundTargets.Length;
+    public int TotalScore => totalScore;
 
     public string RetireKeyName
     {

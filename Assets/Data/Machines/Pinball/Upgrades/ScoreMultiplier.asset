@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ScoreMultiplier
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   id: score_multiplier
-  nameKey: ScoreMultiplier
-  descriptionKey: ScoreMultiplierDescription
+  nameKey: pinball.upgrade.scoremultiplier
+  descriptionKey: pinball.upgrade.scoremultiplierdescription
   price: 750
   maxLevel: 8
   effect: 1

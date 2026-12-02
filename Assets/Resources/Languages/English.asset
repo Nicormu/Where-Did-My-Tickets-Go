@@ -15,129 +15,147 @@ MonoBehaviour:
   code: en
   displayName: English
   entries:
-  - key: ClickStart
-    text: Click to Start
-  - key: Autosave
-    text: Saving your progress...
-  - key: Play
+  - key: common.play
     text: Play
-  - key: Settings
+  - key: common.settings
     text: Settings
-  - key: Exit
+  - key: common.exit
     text: Exit
-  - key: Save
-    text: Save
-  - key: Language
-    text: Language
-  - key: Volume
-    text: Volume
-  - key: Music
-    text: '- Music'
-  - key: Return
-    text: Return
-  - key: ExitVerification
-    text: Are you sure you want to exit?
-  - key: Yes
+  - key: common.yes
     text: Yes
-  - key: Thanks
-    text: Thanks for Playing
-  - key: Right
-    text: Right
-  - key: Left
-    text: Left
-  - key: Select
-    text: Select
-  - key: Buy
-    text: Buy
-  - key: HeadphoneRecommendation
-    text: Use headphones for a better experience
-  - key: Shop
-    text: Shop
-  - key: Start
-    text: Start
-  - key: ClickContinue
-    text: Click to continue
-  - key: Score
-    text: 'Score:'
-  - key: Balls
-    text: 'Balls:'
-  - key: Target
-    text: 'Target:'
-  - key: Round
-    text: 'Round:'
-  - key: Retire
-    text: Press {key} to retire
-  - key: Won
-    text: You Won :D
-  - key: Lost
-    text: You Lost :(
-  - key: RoundsCleared
-    text: 'Rounds Cleared:'
-  - key: EndlessEnd
-    text: Endless End :0
-  - key: Endless
-    text: Endless
-  - key: PlayAgain
-    text: Play Again
-  - key: TotalScore
-    text: 'Total Score:'
-  - key: TicketsWon
-    text: 'Tickets Won:'
-  - key: ExtraBall
-    text: Extra Ball
-  - key: ExtraBallDescription
-    text: Running out of balls?
-  - key: SoldOut
-    text: Sold Out
-  - key: ScoreMultiplier
-    text: Score Multiplier
-  - key: ScoreMultiplierDescription
-    text: More points...
-  - key: Welcome
+  - key: common.return
+    text: Return
+  - key: common.welcome
     text: Welcome to
-  - key: Reroll
-    text: Reroll
-  - key: Continue
+  - key: common.continue
     text: Continue
-  - key: Wallet
-    text: 'Wallet:'
-  - key: BallSpeed
-    text: Speedier
-  - key: BallSpeedDescription
-    text: How put oil on the ball?
-  - key: SlowFall
-    text: Feathers?
-  - key: SlowFallDescription
-    text: That's falling with style
-  - key: Stuck
-    text: Ball stuck! Reset in {n}
-  - key: Combo
-    text: x{n}
-  - key: Window
-    text: '{n}'
-  - key: ResetVerification
-    text: Are you sure you want to reset your progress?
-  - key: ResetData
+  - key: common.start
+    text: Start
+  - key: common.shop
+    text: Shop
+  - key: common.wallet
+    text: Wallet
+  - key: intro.clickstart
+    text: Click to Start
+  - key: intro.headphones
+    text: Use headphones for a better experience
+  - key: settings.volume
+    text: Volume
+  - key: settings.music
+    text: '- Music'
+  - key: settings.language
+    text: Language
+  - key: settings.resetdata
     text: Reset Data
-  - key: ComboMax
+  - key: settings.save
+    text: Save
+  - key: selector.select
+    text: Select
+  - key: selector.buy
+    text: Buy
+  - key: selector.right
+    text: Right
+  - key: selector.left
+    text: Left
+  - key: autosave.save
+    text: Saving your progress...
+  - key: exit.verification
+    text: Are you sure you want to exit?
+  - key: reset.verification
+    text: Are you sure you want to reset your progress?
+  - key: menu.thanks
+    text: Thanks for Playing
+  - key: summary.roundscleared
+    text: 'Rounds Cleared:'
+  - key: summary.totalscore
+    text: 'Total Score:'
+  - key: summary.ticketswon
+    text: 'Tickets Won:'
+  - key: summary.won
+    text: You won :D
+  - key: summary.lost
+    text: You lost :(
+  - key: summary.endlessover
+    text: Endless is Over :0
+  - key: summary.endless
+    text: Enter Endless
+  - key: summary.playagain
+    text: Play Again
+  - key: hud.retire
+    text: Press {key} to retire
+  - key: hud.score
+    text: 'Score:'
+  - key: hud.balls
+    text: Balls
+  - key: hud.target
+    text: Target
+  - key: hud.round
+    text: Round
+  - key: hud.ballstuck
+    text: Ball is stuck! Restarting in {n}
+  - key: hud.combo
+    text: '{n}'
+  - key: hud.window
+    text: x{n}
+  - key: shop.reroll
+    text: Reroll
+  - key: shop.soldout
+    text: Sold Out
+  - key: pinball.upgrade.extraball
+    text: Extra Ball
+  - key: pinball.upgrade.extraballdescription
+    text: Running out of balls?
+  - key: pinball.upgrade.scoremultiplier
+    text: Score Multiplier
+  - key: pinball.upgrade.scoremultiplierdescription
+    text: Increase bumpers and spinners points
+  - key: pinball.upgrade.ballspeed
+    text: Speedier
+  - key: pinball.upgrade.ballspeeddescription
+    text: Slippy ball
+  - key: pinball.upgrade.slowfall
+    text: Feathers?
+  - key: pinball.upgrade.slowfalldescription
+    text: Why would you add feathers to a ball?
+  - key: pinball.upgrade.combomax
     text: Combo Max
-  - key: ComboMaxDescription
+  - key: pinball.upgrade.combomaxdescription
     text: Increase combo maximum multiplier
-  - key: Continue
-    text: Continue
-  - key: Soon1.1
-    text: You should not be here...
-  - key: Soon1.2
-    text: As a reward of your greed...
-  - key: Soon1.3
-    text: 'You''ll be able to ask for a personal easter egg... '
-  - key: Soon1.4
-    text: Be the first one to send a screenshot of this scene to nicorojasm10@gmail.com
-  - key: Soon2.1
-    text: You seem to be the greediest...
-  - key: Soon2.2
-    text: I had never seen someone as you before...
-  - key: Soon2.3
-    text: Now, you have the power to choose whichever machine the arcade should have
-  - key: Soon2.4
-    text: + your easter egg :D
+  - key: pinball.achievements.ahhalmostalmost
+    text: Ahh Almost Almost
+  - key: pinball.achievements.ahhalmostalmostdescription
+    text: Lose in round 7
+  - key: pinball.achievements.ditto
+    text: Ditto
+  - key: pinball.achievements.dittodescription
+    text: Reach a combo multiplier of x2
+  - key: pinball.achievements.firstblood
+    text: First Blood
+  - key: pinball.achievements.firstblooddescription
+    text: Die for the first time
+  - key: pinball.achievements.itwasntthathardright
+    text: It wasn't that hard, right?
+  - key: pinball.achievements.itwasntthathardrightdescription
+    text: Reach 100.000 score in one round
+  - key: pinball.achievements.left#dead
+    text: Leaft # Dead
+  - key: pinball.achievements.left#deaddescription
+    text: Reach a combo multiplier of x4
+  - key: pinball.achievements.sonimveryproud
+    text: Son, I'm very proud
+  - key: pinball.achievements.sonimveryprouddescription
+    text: Win a run
+  - key: pinball.achievements.thatsimpresive
+    text: That's Impresive
+  - key: pinball.achievements.thatsimpresivedescription
+    text: Reach round 12
+  - key: pinball.achievements.threemusketeers
+    text: Three Musketeers
+  - key: pinball.achievements.threemusketeersdescription
+    text: Reach a combo multiplier of x3
+  - key: pinball.achievements.wow
+    text: Wow
+  - key: pinball.achievements.wowdescription
+    text: Reach 100.000 total score in one run
+  - key: tutorial.clicktocontinue
+    text: Click to Continue
