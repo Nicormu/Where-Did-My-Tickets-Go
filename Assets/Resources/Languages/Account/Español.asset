@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: "Espa\xF1ol"
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: es
+  displayName: "Espa\xF1ol"
+  entries:
+  - key: account.connecting
+    text: Conecting...
+  - key: account.unavailable
+    text: Accounts are not available here
+  - key: account.choose_username
+    text: Pick a username
+  - key: account.signed_in
+    text: Signed in as {name}
+  - key: account.welcomeback
+    text: Welcome Back!
+  - key: account.signinsubtitle
+    text: Sign in to syncronize your data
+  - key: account.signingoogle
+    text: Sign in with Google
+  - key: account.signinuser
+    text: User or Email
+  - key: account.signinpassword
+    text: Password
+  - key: account.signin
+    text: Log In
+  - key: account.signinnew
+    text: Are you new? No problem
+  - key: account.signinregister
+    text: Click Here to Register
+  - key: account.createyouraccount
+    text: Create your account
+  - key: account.registersubtitle
+    text: Save your data without fear of losing your progress
+  - key: account.registeruser
+    text: User
+  - key: account.registeruserhint
+    text: Between 3 and 16 characters. Only letters, numbers, and underscores
+  - key: account.registerpassword
+    text: Password
+  - key: account.registerpasswordhint
+    text: Minimum of 6 characters. Avoid passwords that are easy to guess
+  - key: account.createaccount
+    text: Create Account
+  - key: account.alreadyhaveaccount
+    text: Already have an account?
+  - key: account.clicktosignin
+    text: Click Here to Sign In
+  - key: account.registergoogle
+    text: Register with Google
+  - key: account.almostdone
+    text: Almost Done!
+  - key: account.usernamesubtitle
+    text: Choose an unique username!
+  - key: account.claimusername
+    text: Claim username
+  - key: account.or
+    text: Or
+  - key: account.signout
+    text: Sign Out
+  - key: account.error.invalid_username
+    text: 'Username: 3 to 16 letters, numbers or _'
+  - key: account.error.weak_password
+    text: Password needs at least 6 characters
+  - key: account.error.username_taken
+    text: That username is taken
+  - key: account.error.wrong_credentials
+    text: Wrong username or password
+  - key: account.error.popup_blocked
+    text: The browser blocked the Google window
+  - key: account.error.cancelled
+    text: Sign in cancelled
+  - key: account.error.network
+    text: Can't reach the server, try again
+  - key: account.error.unknown
+    text: Something went wrong
+  - key: account.error.unavailable
+    text: Accounts are not available here

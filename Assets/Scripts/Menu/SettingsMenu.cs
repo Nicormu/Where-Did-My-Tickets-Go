@@ -7,7 +7,6 @@ public class SettingsMenu : MonoBehaviour
 {
     [Header("Pieces")]
     [SerializeField] private MenuController controller;
-    [SerializeField] private ResetMenu resetMenu;
     [SerializeField] private MenuNavigator settingsNavigator;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private PanelFade panelFade;
@@ -15,7 +14,6 @@ public class SettingsMenu : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button languageButton;
     [SerializeField] private Button saveButton;
-    [SerializeField] private Button resetButton;
     [SerializeField] private Button backButton;
 
     [Header("Texts")]
@@ -27,7 +25,6 @@ public class SettingsMenu : MonoBehaviour
     private void OnValidate()
     {
         if (controller == null) controller = GetComponent<MenuController>();
-        if (resetMenu == null) resetMenu = GetComponent<ResetMenu>();
         if (panelFade == null && settingsPanel != null) panelFade = settingsPanel.GetComponent<PanelFade>();
         if (settingsNavigator == null && settingsPanel != null) settingsNavigator = settingsPanel.GetComponentInChildren<MenuNavigator>(true);
     }
@@ -39,7 +36,6 @@ public class SettingsMenu : MonoBehaviour
         backButton.onClick.AddListener(OnBackClicked);
         languageButton.onClick.AddListener(OnLanguageClicked);
         saveButton.onClick.AddListener(OnSaveClicked);
-        resetButton.onClick.AddListener(OnResetClicked);
 
         Localization.LanguageChanged += RefreshLanguageName;
         RefreshLanguageName();
@@ -50,7 +46,6 @@ public class SettingsMenu : MonoBehaviour
         backButton.onClick.RemoveListener(OnBackClicked);
         languageButton.onClick.RemoveListener(OnLanguageClicked);
         saveButton.onClick.RemoveListener(OnSaveClicked);
-        resetButton.onClick.RemoveListener(OnResetClicked);
 
         Localization.LanguageChanged -= RefreshLanguageName;
     }
@@ -107,13 +102,6 @@ public class SettingsMenu : MonoBehaviour
         if (!CanAct()) return;
 
         SaveData.SaveNow();
-    }
-
-    private void OnResetClicked()
-    {
-        if (!CanAct()) return;
-
-        resetMenu.Open();
     }
 
     private void OnBackClicked()

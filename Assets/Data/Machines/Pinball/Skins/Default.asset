@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db0977332a832a4c2a917abcd85ff6d0, type: 3}
   m_Name: Default
   m_EditorClassIdentifier: Assembly-CSharp::SkinData
-  id: default
-  nameKey: pinball.skindata.default
+  id: beach_ball
+  nameKey: pinball.skindata.beachball
   map: {fileID: 0}
   unlockedByDefault: 1
   price: 100

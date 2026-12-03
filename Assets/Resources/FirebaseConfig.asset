@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d230e4ed4cd833f6a4e2aa50a49a05a, type: 3}
+  m_Name: FirebaseConfig
+  m_EditorClassIdentifier: Assembly-CSharp::FirebaseConfig
+  apiKey: AIzaSyDl_OcijLBr_Acpe5QRNdB521ImfzA-kfk
+  authDomain: nimj-studios.firebaseapp.com
+  projectId: nimj-studios
+  appId: 1:989109437636:web:b4872643235a808f627591

@@ -188,6 +188,14 @@ MonoBehaviour:
   - key: achievements.title
     text: Logros
   - key: skins.equip
-    text: Equip
+    text: Equipar
   - key: skins.equipped
-    text: Equipped
+    text: Equipado
+  - key: skins.buy
+    text: Comprar
+  - key: pinball.skindata.beachcall
+    text: Bola de Playa
+  - key: pinball.skindata.verity
+    text: Verity
+  - key: pinball.hint
+    text: 'Pista: Arrastra las bolas ;)'

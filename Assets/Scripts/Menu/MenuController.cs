@@ -4,14 +4,14 @@ using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
-    public enum State { Menu, Settings, Quit, ResetConfirm, Sliding, Selecting, TurningOff, Thanks, Loading }
+    public enum State { Menu, Settings, Quit, Account, Sliding, Selecting, TurningOff, Thanks, Loading }
 
     [Header("Pieces")]
     [SerializeField] private MenuNavigator mainNavigator;
     [SerializeField] private PlayTransition playTransition;
     [SerializeField] private MachineSelector machineSelector;
     [SerializeField] private SettingsMenu settingsMenu;
-    [SerializeField] private ResetMenu resetMenu;
+    [SerializeField] private AccountMenu accountMenu;
     [SerializeField] private QuitMenu quitMenu;
 
     [Header("Buttons")]
@@ -29,7 +29,7 @@ public class MenuController : MonoBehaviour
         if (playTransition == null) playTransition = GetComponent<PlayTransition>();
         if (machineSelector == null) machineSelector = GetComponent<MachineSelector>();
         if (settingsMenu == null) settingsMenu = GetComponent<SettingsMenu>();
-        if (resetMenu == null) resetMenu = GetComponent<ResetMenu>();
+        if (accountMenu == null) accountMenu = GetComponent<AccountMenu>();
         if (quitMenu == null) quitMenu = GetComponent<QuitMenu>();
     }
 
@@ -99,8 +99,8 @@ public class MenuController : MonoBehaviour
             case State.Settings:
                 settingsMenu.RestoreSelection();
                 break;
-            case State.ResetConfirm:
-                resetMenu.RestoreSelection();
+            case State.Account:
+                accountMenu.RestoreSelection();
                 break;
             case State.Selecting:
                 machineSelector.RestoreSelection();

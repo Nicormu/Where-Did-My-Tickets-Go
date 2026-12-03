@@ -191,3 +191,11 @@ MonoBehaviour:
     text: Equip
   - key: skins.equipped
     text: Equipped
+  - key: skins.buy
+    text: Buy
+  - key: pinball.skindata.beachball
+    text: Beach Ball
+  - key: pinball.skindata.verity
+    text: Verity
+  - key: pinball.hint
+    text: 'Hint: Try dragging the balls ;)'
