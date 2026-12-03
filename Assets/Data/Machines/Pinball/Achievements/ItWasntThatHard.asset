@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ItWasntThatHard
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: it_wasnt_that_hard_right
-  nameKey: pinball.achievements.itwasntthathardright
-  descriptionKey: pinball.achievements.itwasntthathardrightdescription
+  nameKey: pinball.achievements.it_wasnt_that_hard_right
+  descriptionKey: pinball.achievements.it_wasnt_that_hard_right_description
   icon: {fileID: 0}
-  secret: 1
+  secret: 0
   trigger: 2
   value: 100000

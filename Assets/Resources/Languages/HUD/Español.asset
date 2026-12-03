@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: "Espa\xF1ol"
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: es
+  displayName: "Espa\xF1ol"
+  entries:
+  - key: hud.score
+    text: 'Puntaje:'
+  - key: hud.target
+    text: 'Objetivo:'
+  - key: hud.balls
+    text: 'Bolas:'
+  - key: hud.round
+    text: 'Ronda:'
+  - key: hud.retire
+    text: "\xA1Oprime {key} para retirarte!"
+  - key: hud.retire.mobile
+    text: "\xA1Agita para retirarte!"
+  - key: hud.ball_stuck
+    text: "\xA1Bola estancada! Se reiniciar\xE1 en {n}"
+  - key: hud.window
+    text: '{n}'
+  - key: hud.combo
+    text: x{n}

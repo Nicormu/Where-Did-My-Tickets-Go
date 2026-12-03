@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ExtraBall
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   id: extra_ball
-  nameKey: pinball.upgrade.extraball
-  descriptionKey: pinball.upgrade.extraballdescription
+  nameKey: pinball.upgrade.extra_ball
+  descriptionKey: pinball.upgrade.extra_ball_description
   price: 600
   maxLevel: 5
   priceGrowth: 0.25

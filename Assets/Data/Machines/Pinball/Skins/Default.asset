@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Default
   m_EditorClassIdentifier: Assembly-CSharp::SkinData
   id: beach_ball
-  nameKey: pinball.skindata.beachball
+  nameKey: pinball.skindata.beach_ball
   map: {fileID: 0}
   unlockedByDefault: 1
   price: 100

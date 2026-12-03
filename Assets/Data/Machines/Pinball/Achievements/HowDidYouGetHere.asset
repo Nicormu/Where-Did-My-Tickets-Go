@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: HowDidYouGetHere
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: why_ur_here
-  nameKey: pinball.achievements.whyurhere
-  descriptionKey: pinball.achievements.whyurheredescription
+  nameKey: pinball.achievements.why_ur_here
+  descriptionKey: pinball.achievements.why_ur_here_description
   icon: {fileID: 0}
   secret: 1
   trigger: 12

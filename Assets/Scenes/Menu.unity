@@ -25233,7 +25233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 2061922665}
-  key: menu.thanks
+  key: menu.thanks_playing
 --- !u!1 &2066571246
 GameObject:
   m_ObjectHideFlags: 0

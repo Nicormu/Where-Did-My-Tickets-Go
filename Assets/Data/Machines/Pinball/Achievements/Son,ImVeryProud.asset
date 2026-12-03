@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Son,ImVeryProud
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: son_im_very_proud
-  nameKey: pinball.achievements.sonimveryproud
-  descriptionKey: pinball.achievements.sonimveryprouddescription
+  nameKey: pinball.achievements.son_im_very_proud
+  descriptionKey: pinball.achievements.son_im_very_proud_description
   icon: {fileID: 6658701557034754128, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 0
   trigger: 4

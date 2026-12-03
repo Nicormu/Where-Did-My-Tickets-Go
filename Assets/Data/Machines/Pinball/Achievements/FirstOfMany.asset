@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FirstOfMany
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: first_of_many
-  nameKey: pinball.achievements.firstofmany
-  descriptionKey: pinball.achievements.firstofmanydescription
+  nameKey: pinball.achievements.first_of_many
+  descriptionKey: pinball.achievements.first_of_many_description
   icon: {fileID: 0}
   secret: 0
   trigger: 8

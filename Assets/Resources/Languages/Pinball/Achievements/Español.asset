@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: "Espa\xF1ol"
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: es
+  displayName: "Espa\xF1ol"
+  entries:
+  - key: pinball.achievements.ahh_almost_almost
+    text: Ahh Casi Casi
+  - key: pinball.achievements.ahh_almost_almost_description
+    text: Pierde en la ronda 7
+  - key: pinball.achievements.u_serious
+    text: U Serious? (J.J. Referencia)
+  - key: pinball.achievements.u_serious_description
+    text: Pierde una bola sin haber obtenido puntaje o multiplicador
+  - key: pinball.achievements.ditto
+    text: Ditto, lo pillas?
+  - key: pinball.achievements.ditto_description
+    text: Alcanza un multiplicador de x2
+  - key: pinball.achievements.first_blood
+    text: Primera Sangre
+  - key: pinball.achievements.first_blood_description
+    text: Pierde una bola por primera vez
+  - key: pinball.achievements.first_of_many
+    text: Primera de Muchas
+  - key: pinball.achievements.first_of_many_description
+    text: Pierde una partida
+  - key: pinball.achievements.handyman
+    text: El Manitas
+  - key: pinball.achievements.handyman_description
+    text: Compra una mejora
+  - key: pinball.achievements.high_five
+    text: Choca los Cinco
+  - key: pinball.achievements.high_five_description
+    text: Alcanza un multiplicador de x5
+  - key: pinball.achievements.why_ur_here
+    text: "\xBFPor qu\xE9 estas aqui?"
+  - key: pinball.achievements.why_ur_here_description
+    text: Deja tu bola atascada (tal vez en el tirador)
+  - key: pinball.achievements.it_wasnt_that_hard_right
+    text: "No era tan dificil, \xBFverdad?"
+  - key: pinball.achievements.it_wasnt_that_hard_right_description
+    text: Consigue 100.000 puntos en una sola ronda
+  - key: pinball.achievements.left_#_dead
+    text: Left # Dead
+  - key: pinball.achievements.left_#_dead_description
+    text: Alcanza un multiplicador de x4
+  - key: pinball.achievements.mastery
+    text: Maestria
+  - key: pinball.achievements.mastery_description
+    text: Compra todas las mejoras de un solo tipo
+  - key: pinball.achievements.son_im_very_proud
+    text: Hijo, estoy muy orgulloso
+  - key: pinball.achievements.son_im_very_proud_description
+    text: Gana una partida
+  - key: pinball.achievements.it_was_worthy
+    text: "Vali\xF3 la pena"
+  - key: pinball.achievements.it_was_worthy_description
+    text: Compra todas las mejoras
+  - key: pinball.achievements.thats_impresive
+    text: Eso es Impresionante
+  - key: pinball.achievements.thats_impresive_description
+    text: Alcanza la ronda 12
+  - key: pinball.achievements.three_musketeers
+    text: Los Tress Mosqueteros
+  - key: pinball.achievements.three_musketeers_description
+    text: Alcanza un multiplicador de x3
+  - key: pinball.achievements.wow
+    text: Wow
+  - key: pinball.achievements.wow_description
+    text: Consigue 100.000 puntos en una sola partida

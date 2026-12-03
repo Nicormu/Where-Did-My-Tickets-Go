@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: wow
   nameKey: pinball.achievements.wow
-  descriptionKey: pinball.achievements.wowdescription
+  descriptionKey: pinball.achievements.wow_description
   icon: {fileID: 0}
+  secret: 0
   trigger: 3
   value: 100000

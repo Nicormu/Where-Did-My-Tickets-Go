@@ -45,6 +45,7 @@ public static class SaveData
     public static void SaveNow()
     {
         Commit();
+        Localization.Reload();
     }
 
     public static void ClearAll()

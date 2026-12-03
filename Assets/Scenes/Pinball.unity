@@ -17660,7 +17660,7 @@ MonoBehaviour:
   retireTextKey: hud.retire
   retireMobileTextKey: hud.retire.mobile
   stuckHint: {fileID: 1449987074}
-  stuckTextKey: hud.ballstuck
+  stuckTextKey: hud.ball_stuck
   comboText: {fileID: 2039563478}
   comboBar: {fileID: 508610289}
   comboEffect: {fileID: 2039563477}
@@ -17955,6 +17955,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9158f5b8e3341bca79ebfc40ae0011eb, type: 2}
   - {fileID: 11400000, guid: e97980ec5ee03a28cbd7c067d3425e3c, type: 2}
   - {fileID: 11400000, guid: a616ee5ad91a281b3985c1683e6105ae, type: 2}
+  - {fileID: 11400000, guid: 0a46dab2bd8774f7186cff1f3e3b3ae8, type: 2}
 --- !u!114 &1305969995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18064,6 +18065,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3932a06719c67814e9c220b742ed8da6, type: 2}
   - {fileID: 11400000, guid: 3845e5c88f1dcc8eaa70c889574345a9, type: 2}
   - {fileID: 11400000, guid: 2148e37bebd673a9a8462b760db29caf, type: 2}
+  - {fileID: 11400000, guid: 0a46dab2bd8774f7186cff1f3e3b3ae8, type: 2}
   - {fileID: 11400000, guid: ffd69aca60d93b7348cdb577aaaf0f37, type: 2}
   - {fileID: 11400000, guid: 4dbb8a6bb97a76c329f92f3f6e480c5a, type: 2}
   - {fileID: 11400000, guid: f8ba5a085a9715f5999ea652d1e33659, type: 2}
@@ -18099,12 +18101,12 @@ MonoBehaviour:
   priceText: {fileID: 519289646}
   actionLabel1: {fileID: 747001373}
   actionLabel2: {fileID: 0}
-  buyKey: skins.buy
-  equipKey: skins.equip
-  equippedKey: skins.equipped
+  buyKey: selector.buy
+  equipKey: selector.equip
+  equippedKey: selector.equipped
   actionKey: 20
   invertScrollWheel: 0
-  turnTime: 0.3
+  turnTime: 0.15
   turnClip: {fileID: 0}
   confirmClip: {fileID: 0}
 --- !u!1 &1309812603
@@ -20903,7 +20905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 1477442067}
-  key: pinball.hint
+  key: pinball.skindata.hint
 --- !u!1 &1519682725
 GameObject:
   m_ObjectHideFlags: 0

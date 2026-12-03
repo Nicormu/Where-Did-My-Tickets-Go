@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: English
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: en
+  displayName: English
+  entries:
+  - key: pinball.upgrade.ball_speed
+    text: Ball Speed
+  - key: pinball.upgrade.ball_speed_description
+    text: Increase ball speed
+  - key: pinball.upgrade.combo_max
+    text: Combo max
+  - key: pinball.upgrade.combo_max_description
+    text: 2x -> 3x -> 4x -> x5
+  - key: pinball.upgrade.extra_ball
+    text: Extra Ball
+  - key: pinball.upgrade.extra_ball_description
+    text: Running out of balls? No problem
+  - key: pinball.upgrade.score_multiplier
+    text: Score Multiplier
+  - key: pinball.upgrade.score_multiplier_description
+    text: Increase score given by the bumpers and spinners
+  - key: pinball.upgrade.slow_fall
+    text: Slow Fall
+  - key: pinball.upgrade.slow_fall_description
+    text: Why did you put feathers on it?

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Left#Dead
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: left_4_dead
-  nameKey: pinball.achievements.left#dead
-  descriptionKey: pinball.achievements.left#deaddescription
+  nameKey: pinball.achievements.left_#_dead
+  descriptionKey: pinball.achievements.left_#_dead_description
   icon: {fileID: 1046814048, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
-  secret: 0
+  secret: 1
   trigger: 1
   value: 4

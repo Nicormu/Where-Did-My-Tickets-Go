@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: FirstBlood
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: first_blood
-  nameKey: pinball.achievements.firstblood
-  descriptionKey: pinball.achievements.firstblooddescription
+  nameKey: pinball.achievements.first_blood
+  descriptionKey: pinball.achievements.first_blood_description
   icon: {fileID: 0}
+  secret: 0
   trigger: 0
   value: 1

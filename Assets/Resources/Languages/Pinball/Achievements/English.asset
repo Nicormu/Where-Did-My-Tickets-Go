@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: English
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: en
+  displayName: English
+  entries:
+  - key: pinball.achievements.ahh_almost_almost
+    text: Ahh Almost Almost
+  - key: pinball.achievements.ahh_almost_almost_description
+    text: Lose at round 7
+  - key: pinball.achievements.u_serious
+    text: U Serious?
+  - key: pinball.achievements.u_serious_description
+    text: Lose a ball without any score or multiplier
+  - key: pinball.achievements.ditto
+    text: Ditto, get it?
+  - key: pinball.achievements.ditto_description
+    text: Reach a x2 multiplier
+  - key: pinball.achievements.first_blood
+    text: First Blood
+  - key: pinball.achievements.first_blood_description
+    text: Loose a ball for the first time
+  - key: pinball.achievements.first_of_many
+    text: First of Many
+  - key: pinball.achievements.first_of_many_description
+    text: Loose a run
+  - key: pinball.achievements.handyman
+    text: Handyman
+  - key: pinball.achievements.handyman_description
+    text: Buy an upgrade
+  - key: pinball.achievements.high_five
+    text: High Five
+  - key: pinball.achievements.high_five_description
+    text: Reach a x5 multiplier
+  - key: pinball.achievements.why_ur_here
+    text: Why you are here?
+  - key: pinball.achievements.why_ur_here_description
+    text: Get the ball stuck (maybe at the plunger)
+  - key: pinball.achievements.it_wasnt_that_hard_right
+    text: It wasn't that hard, right?
+  - key: pinball.achievements.it_wasnt_that_hard_right_description
+    text: Get 100.000 points in a single round
+  - key: pinball.achievements.left_#_dead
+    text: Left # Dead
+  - key: pinball.achievements.left_#_dead_description
+    text: Reach a x4 multiplier
+  - key: pinball.achievements.mastery
+    text: Mastery
+  - key: pinball.achievements.mastery_description
+    text: Buy all upgrades of a kind
+  - key: pinball.achievements.son_im_very_proud
+    text: Son, I'm very proud
+  - key: pinball.achievements.son_im_very_proud_description
+    text: Win a run
+  - key: pinball.achievements.it_was_worthy
+    text: It was worthy
+  - key: pinball.achievements.it_was_worthy_description
+    text: Buy all upgrades
+  - key: pinball.achievements.thats_impresive
+    text: That's Impresive
+  - key: pinball.achievements.thats_impresive_description
+    text: Reach round 12
+  - key: pinball.achievements.three_musketeers
+    text: The Three Musketeers
+  - key: pinball.achievements.three_musketeers_description
+    text: Reach a x3 multiplier
+  - key: pinball.achievements.wow
+    text: Wow
+  - key: pinball.achievements.wow_description
+    text: Get 100.000 points in a single run

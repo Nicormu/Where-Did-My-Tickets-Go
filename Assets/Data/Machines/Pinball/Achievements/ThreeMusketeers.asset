@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: ThreeMusketeers
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: three_musketeers
-  nameKey: pinball.achievements.threemusketeers
-  descriptionKey: pinball.achievements.threemusketeersdescription
+  nameKey: pinball.achievements.three_musketeers
+  descriptionKey: pinball.achievements.three_musketeers_description
   icon: {fileID: 0}
+  secret: 1
   trigger: 1
   value: 3

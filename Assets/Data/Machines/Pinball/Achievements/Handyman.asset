@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: handyman
   nameKey: pinball.achievements.handyman
-  descriptionKey: pinball.achievements.handymandescription
+  descriptionKey: pinball.achievements.handyman_description
   icon: {fileID: 0}
   secret: 0
   trigger: 9
