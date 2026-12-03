@@ -30,6 +30,15 @@ public static class SaveData
         return true;
     }
 
+    public static bool TrySpend(int amount)
+    {
+        if (amount < 0 || Tickets < amount) return false;
+
+        PlayerPrefs.SetInt(TicketsKey, Tickets - amount);
+        Commit();
+        return true;
+    }
+
     public static void SaveNow()
     {
         Commit();

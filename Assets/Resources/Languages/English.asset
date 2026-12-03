@@ -67,6 +67,8 @@ MonoBehaviour:
     text: Thanks for Playing
   - key: tutorial.clicktocontinue
     text: Click to Continue
+  - key: achievements.title
+    text: Achievements
   - key: summary.roundscleared
     text: 'Rounds Cleared:'
   - key: summary.totalscore
@@ -150,9 +152,9 @@ MonoBehaviour:
   - key: pinball.achievements.sonimveryprouddescription
     text: Gana una partida
   - key: pinball.achievements.thatsimpresive
-    text: Eso es impresionante
+    text: Thats impresive!!!
   - key: pinball.achievements.thatsimpresivedescription
-    text: Alcanza la ronda 12
+    text: Reach round 12
   - key: pinball.achievements.threemusketeers
     text: Three Musketeers
   - key: pinball.achievements.threemusketeersdescription
@@ -185,3 +187,7 @@ MonoBehaviour:
     text: It was worthy?
   - key: pinball.achievements.itwasworthydescription
     text: Buy all upgrades
+  - key: skins.equip
+    text: Equip
+  - key: skins.equipped
+    text: Equipped

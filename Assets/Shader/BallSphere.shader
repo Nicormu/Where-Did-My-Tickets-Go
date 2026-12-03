@@ -2,12 +2,12 @@ Shader "NIMJ/BallSphere"
 {
     Properties
     {
-        _MainTex("Sprite", 2D) = "white" {}
+        [PerRendererData] _MainTex("Sprite", 2D) = "white" {}
         _MapTex("Map", 2D) = "white" {}
         _ShadeStrength("Shade Strength", Range(0, 1)) = 0.5
         _Highlight("Highlight", Range(0, 1)) = 0.25
 
-        // BallSpin fills these every frame.
+        // BallSpin / SkinSlot fill these every frame.
         [HideInInspector] _Rotation("Rotation", Vector) = (0,0,0,1)
         [HideInInspector] _Sphere("Sphere", Vector) = (0,0,0.5,0)
         [HideInInspector] _LightDir("Light Direction", Vector) = (-0.4,0.6,-0.7,0)
@@ -18,6 +18,14 @@ Shader "NIMJ/BallSphere"
         [HideInInspector] _Flip("Flip", Vector) = (1,1,1,1)
         [HideInInspector] _AlphaTex("External Alpha", 2D) = "white" {}
         [HideInInspector] _EnableExternalAlpha("Enable External Alpha", Float) = 0
+
+        // UI Mask support
+        [HideInInspector] _StencilComp("Stencil Comparison", Float) = 8
+        [HideInInspector] _Stencil("Stencil ID", Float) = 0
+        [HideInInspector] _StencilOp("Stencil Operation", Float) = 0
+        [HideInInspector] _StencilWriteMask("Stencil Write Mask", Float) = 255
+        [HideInInspector] _StencilReadMask("Stencil Read Mask", Float) = 255
+        [HideInInspector] _ColorMask("Color Mask", Float) = 15
     }
 
     SubShader
@@ -29,11 +37,22 @@ Shader "NIMJ/BallSphere"
             "RenderPipeline" = "UniversalPipeline"
             "IgnoreProjector" = "True"
             "PreviewType" = "Plane"
+            "CanUseSpriteAtlas" = "True"
+        }
+
+        Stencil
+        {
+            Ref [_Stencil]
+            Comp [_StencilComp]
+            Pass [_StencilOp]
+            ReadMask [_StencilReadMask]
+            WriteMask [_StencilWriteMask]
         }
 
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         Cull Off
         ZWrite Off
+        ColorMask [_ColorMask]
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -64,8 +83,6 @@ Shader "NIMJ/BallSphere"
         float4 _Sphere;
         float4 _LightDir;
 
-        // Unlit on purpose, like SpriteFlash: the light is made here, so the 2D lights don't change it.
-        // The sprite only gives the round silhouette. Flip X and Flip Y of the SpriteRenderer are not supported.
         Varyings Vert(Attributes input)
         {
             Varyings output;
@@ -80,8 +97,11 @@ Shader "NIMJ/BallSphere"
         {
             half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
 
-            // The ball is looked at from -z, so the visible side of the sphere points to -z.
-            float2 p = (input.local - _Sphere.xy) / max(_Sphere.z, 0.0001);
+            // In UI (_Sphere.w > 0.5), Canvas batching shifts positionOS into canvas space, so we use UVs (-1 to 1).
+            float2 p = (_Sphere.w > 0.5)
+                ? (input.uv - _Sphere.xy) / max(_Sphere.z, 0.0001)
+                : (input.local - _Sphere.xy) / max(_Sphere.z, 0.0001);
+
             float depth = sqrt(saturate(1.0 - dot(p, p)));
             float3 n = normalize(float3(p, -depth));
 
@@ -103,7 +123,7 @@ Shader "NIMJ/BallSphere"
             float3 halfway = normalize(light + float3(0, 0, -1));
             half spec = pow(saturate(dot(n, halfway)), 24.0) * _Highlight;
 
-            half3 rgb = map * shade * input.color.rgb + spec;
+            half3 rgb = (map * shade + spec) * input.color.rgb;
             return half4(rgb, sprite.a * input.color.a);
         }
         ENDHLSL

@@ -45,6 +45,9 @@ public class BallSpin : MonoBehaviour
 
         block = new MaterialPropertyBlock();
 
+        SkinData skin = SkinSave.Equipped;
+        if (skin != null && skin.Map != null) mapTexture = skin.Map;
+
         if (mapTexture == null)
         {
             generatedMap = BuildPlaceholderMap();
@@ -52,11 +55,8 @@ public class BallSpin : MonoBehaviour
         }
 
         Bounds bounds = targetRenderer.sprite.bounds;
-
-        // The real radius of the ball in the world, to know how far one turn rolls.
         radius = Mathf.Max(0.0001f, bounds.extents.x * Mathf.Abs(transform.lossyScale.x));
 
-        // Where the sphere sits inside the sprite (its own units, before the scale).
         targetRenderer.GetPropertyBlock(block);
         block.SetVector(SphereId, new Vector4(bounds.center.x, bounds.center.y, bounds.extents.x, 0f));
         targetRenderer.SetPropertyBlock(block);
@@ -71,13 +71,8 @@ public class BallSpin : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Clamped so a browser hiccup doesn't make the ball jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-
-        // The physics already turns the transform, so the speed is read in the ball's own frame.
         Vector3 velocity = Quaternion.Inverse(transform.rotation) * (Vector3)body.linearVelocity;
-
-        // Rolling seen from above: the axis is perpendicular to the movement. The camera looks toward +z.
         Vector3 axis = new Vector3(velocity.y, -velocity.x, 0f);
         float distance = axis.magnitude * dt * spinMultiplier;
 
@@ -93,7 +88,6 @@ public class BallSpin : MonoBehaviour
 
     private void Apply()
     {
-        // The light stays still on the screen even when the ball turns, so it goes in the ball's own frame.
         Vector3 light = Quaternion.Inverse(transform.rotation) * lightDirection;
 
         targetRenderer.GetPropertyBlock(block);
@@ -103,7 +97,6 @@ public class BallSpin : MonoBehaviour
         targetRenderer.SetPropertyBlock(block);
     }
 
-    // Placeholder map, used only when no mapTexture is assigned.
     private static Texture2D BuildPlaceholderMap()
     {
         const int width = 64;

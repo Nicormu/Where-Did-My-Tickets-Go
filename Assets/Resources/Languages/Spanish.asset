@@ -185,3 +185,9 @@ MonoBehaviour:
     text: "\xBFValio la pena?"
   - key: pinball.achievements.itwasworthydescription
     text: Compra todas las mejoras
+  - key: achievements.title
+    text: Logros
+  - key: skins.equip
+    text: Equip
+  - key: skins.equipped
+    text: Equipped

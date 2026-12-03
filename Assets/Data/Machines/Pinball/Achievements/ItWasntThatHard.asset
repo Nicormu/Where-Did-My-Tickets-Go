@@ -16,5 +16,6 @@ MonoBehaviour:
   nameKey: pinball.achievements.itwasntthathardright
   descriptionKey: pinball.achievements.itwasntthathardrightdescription
   icon: {fileID: 0}
+  secret: 1
   trigger: 2
   value: 100000

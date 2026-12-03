@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0977332a832a4c2a917abcd85ff6d0, type: 3}
+  m_Name: Verity
+  m_EditorClassIdentifier: Assembly-CSharp::SkinData
+  id: verity
+  nameKey: pinball.skindata.Verity
+  map: {fileID: 2800000, guid: e9a7b45b4dfec6a05afdab80e65c3742, type: 3}
+  unlockedByDefault: 1
+  price: 100
+  order: 1

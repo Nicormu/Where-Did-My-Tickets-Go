@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: ThatsImpresive...
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: thats_impresive
-  nameKey: pinball.achievements.
-  descriptionKey: pinball.achievements.
+  nameKey: pinball.achievements.thatsimpresive
+  descriptionKey: pinball.achievements.thatsimpresivedescription
   icon: {fileID: 0}
+  secret: 0
   trigger: 5
   value: 12
