@@ -5,9 +5,12 @@ public static class SaveData
     private const string TicketsKey = "tickets";
     private const string UnlockedKey = "unlocked_";
 
+    // What a player has before earning anything.
+    private const int StartingTickets = 50;
+
     public static event System.Action Saved;
 
-    public static int Tickets => PlayerPrefs.GetInt(TicketsKey, 0);
+    public static int Tickets => PlayerPrefs.GetInt(TicketsKey, StartingTickets);
 
     public static bool IsUnlocked(MachineData machine)
     {

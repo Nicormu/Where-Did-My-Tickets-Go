@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.upgrade.scoremultiplierdescription
   price: 750
   maxLevel: 8
+  priceGrowth: 0.25
   effect: 1
   valuePerLevel: 0.5

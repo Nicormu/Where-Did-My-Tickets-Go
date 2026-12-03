@@ -14,6 +14,7 @@ public class SettingsMenu : MonoBehaviour
 
     [Header("Buttons")]
     [SerializeField] private Button languageButton;
+    [SerializeField] private Button applyButton;
     [SerializeField] private Button saveButton;
     [SerializeField] private Button backButton;
 
@@ -25,9 +26,11 @@ public class SettingsMenu : MonoBehaviour
     [Header("Localization keys")]
     [SerializeField] private string saveSuccessKey = "settings.save_success";
     [SerializeField] private string saveDeniedKey = "settings.need_account";
+    [SerializeField] private string saveFailedKey = "settings.save_failed";
 
     private int lastActionFrame = -1;
     private Coroutine messageCoroutine;
+    private bool applyShown;
 
     private void OnValidate()
     {
@@ -43,9 +46,13 @@ public class SettingsMenu : MonoBehaviour
         backButton.onClick.AddListener(OnBackClicked);
         languageButton.onClick.AddListener(OnLanguageClicked);
         saveButton.onClick.AddListener(OnSaveClicked);
+        if (applyButton != null) applyButton.onClick.AddListener(OnApplyClicked);
 
         Localization.LanguageChanged += RefreshUI;
+        Localization.PendingChanged += RefreshUI;
+        SettingsData.PendingChanged += RefreshUI;
         AccountService.Changed += RefreshUI;
+        AccountService.CloudSaved += OnCloudSaved;
         RefreshUI();
     }
 
@@ -54,14 +61,19 @@ public class SettingsMenu : MonoBehaviour
         backButton.onClick.RemoveListener(OnBackClicked);
         languageButton.onClick.RemoveListener(OnLanguageClicked);
         saveButton.onClick.RemoveListener(OnSaveClicked);
+        if (applyButton != null) applyButton.onClick.RemoveListener(OnApplyClicked);
 
         Localization.LanguageChanged -= RefreshUI;
+        Localization.PendingChanged -= RefreshUI;
+        SettingsData.PendingChanged -= RefreshUI;
         AccountService.Changed -= RefreshUI;
+        AccountService.CloudSaved -= OnCloudSaved;
     }
 
     public void Open()
     {
         controller.LeaveMenu(MenuController.State.Settings);
+        DiscardChanges();
         settingsPanel.SetActive(true);
         if (saveInfoText != null) saveInfoText.text = "";
         RefreshUI();
@@ -94,8 +106,27 @@ public class SettingsMenu : MonoBehaviour
 
     private void RefreshUI()
     {
-        if (languageText1 != null) languageText1.text = Localization.CurrentName;
-        if (languageText2 != null) languageText2.text = Localization.CurrentName;
+        string language = Localization.ShownName;
+        if (languageText1 != null) languageText1.text = language;
+        if (languageText2 != null) languageText2.text = language;
+
+        // Apply only exists while there is something to apply.
+        bool pending = Localization.HasPendingLanguage || SettingsData.HasPendingVolume;
+        if (applyButton != null) applyButton.gameObject.SetActive(pending);
+
+        // The cursor can't stay on a button that just disappeared.
+        if (applyShown && !pending && settingsPanel.activeInHierarchy && settingsNavigator != null)
+        {
+            settingsNavigator.SetActive(true);
+        }
+
+        applyShown = pending;
+    }
+
+    private void DiscardChanges()
+    {
+        SettingsData.DiscardVolumes();
+        Localization.Discard();
     }
 
     private void OnLanguageClicked()
@@ -105,24 +136,34 @@ public class SettingsMenu : MonoBehaviour
         Localization.Next();
     }
 
+    private void OnApplyClicked()
+    {
+        if (!CanAct()) return;
+
+        SettingsData.ApplyVolumes();
+        Localization.Apply();
+        SaveData.SaveNow();
+    }
+
     private void OnSaveClicked()
     {
         if (!CanAct()) return;
 
         bool isSignedIn = AccountService.SignedIn && !AccountService.NeedsUsername;
-        string messageKey;
-
-        if (isSignedIn)
+        if (!isSignedIn)
         {
-            SaveData.SaveNow();
-            messageKey = saveSuccessKey;
-        }
-        else
-        {
-            messageKey = saveDeniedKey;
+            ShowTemporaryMessage(Localization.Get(saveDeniedKey));
+            return;
         }
 
-        ShowTemporaryMessage(Localization.Get(messageKey));
+        // The local copy is written now, the message waits for the cloud to answer.
+        SaveData.SaveNow();
+        AccountService.SaveToCloud();
+    }
+
+    private void OnCloudSaved(bool success)
+    {
+        ShowTemporaryMessage(Localization.Get(success ? saveSuccessKey : saveFailedKey));
     }
 
     private void ShowTemporaryMessage(string message)
@@ -143,6 +184,9 @@ public class SettingsMenu : MonoBehaviour
     private void OnBackClicked()
     {
         if (!controller.CanClick(MenuController.State.Settings)) return;
+
+        // Leaving without applying drops the change.
+        DiscardChanges();
 
         if (panelFade == null)
         {

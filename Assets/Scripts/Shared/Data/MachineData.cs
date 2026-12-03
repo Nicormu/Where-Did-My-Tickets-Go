@@ -16,6 +16,9 @@ public class MachineData : ScriptableObject
     [SerializeField] private bool unlockedByDefault = false;
     [SerializeField] private int price = 100;
 
+    [Header("Achievements")]
+    [SerializeField] private AchievementData[] achievements;
+
     public string Id => string.IsNullOrWhiteSpace(id) ? name : id;
     public string DisplayName => displayName;
     public string SceneName => sceneName;
@@ -23,6 +26,7 @@ public class MachineData : ScriptableObject
     public Sprite FrontFrame => frontFrame;
     public bool UnlockedByDefault => unlockedByDefault;
     public int Price => price;
+    public AchievementData[] Achievements => achievements;
 
     private void OnValidate()
     {

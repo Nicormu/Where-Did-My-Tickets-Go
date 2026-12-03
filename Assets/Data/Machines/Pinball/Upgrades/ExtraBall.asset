@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.upgrade.extraballdescription
   price: 600
   maxLevel: 5
+  priceGrowth: 0.25
   effect: 0
   valuePerLevel: 1

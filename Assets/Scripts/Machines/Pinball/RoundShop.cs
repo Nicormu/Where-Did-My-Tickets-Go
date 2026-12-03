@@ -139,9 +139,15 @@ public class RoundShop : MonoBehaviour
     {
         open = true;
         locked = true;
-        rerollCount = 0;
 
-        RollOffers();
+        // Coming back to a saved shop shows the same offers, so leaving can't be used to reroll for free.
+        if (!TryRestoreOffers())
+        {
+            rerollCount = 0;
+            RollOffers();
+            SaveOffers();
+        }
+
         Refresh();
 
         int start = run.RoundStartWallet;
@@ -190,6 +196,50 @@ public class RoundShop : MonoBehaviour
         }
     }
 
+    // Puts back what the run had saved. If anything doesn't match, it gives up and the shop rolls.
+    private bool TryRestoreOffers()
+    {
+        if (!run.TryGetShopState(out string[] ids, out int rerolls)) return false;
+        if (ids.Length != offers.Length) return false;
+
+        UpgradeData[] restored = new UpgradeData[offers.Length];
+        for (int i = 0; i < ids.Length; i++)
+        {
+            if (string.IsNullOrEmpty(ids[i])) continue;
+
+            restored[i] = FindUpgrade(ids[i]);
+            if (restored[i] == null) return false;
+        }
+
+        for (int i = 0; i < offers.Length; i++) offers[i].Upgrade = restored[i];
+        rerollCount = Mathf.Max(0, rerolls);
+        return true;
+    }
+
+    private UpgradeData FindUpgrade(string id)
+    {
+        if (upgrades == null) return null;
+
+        foreach (UpgradeData upgrade in upgrades)
+        {
+            if (upgrade != null && upgrade.Id == id) return upgrade;
+        }
+
+        return null;
+    }
+
+    // An empty id marks a slot that was bought.
+    private void SaveOffers()
+    {
+        string[] ids = new string[offers.Length];
+        for (int i = 0; i < offers.Length; i++)
+        {
+            ids[i] = offers[i].Upgrade != null ? offers[i].Upgrade.Id : "";
+        }
+
+        run.SaveShop(ids, rerollCount);
+    }
+
     private void Refresh()
     {
         int wallet = run.Wallet;
@@ -208,6 +258,8 @@ public class RoundShop : MonoBehaviour
                 continue;
             }
 
+            int price = RunUpgrades.PriceOf(upgrade);
+
             SetText(slot.NameText1, Localization.Get(upgrade.NameKey));
             SetText(slot.NameText2, Localization.Get(upgrade.NameKey));
             SetText(slot.DescriptionText1, Localization.Get(upgrade.DescriptionKey));
@@ -215,9 +267,9 @@ public class RoundShop : MonoBehaviour
             if (slot.PriceText != null)
             {
                 slot.PriceText.gameObject.SetActive(true);
-                slot.PriceText.text = upgrade.Price.ToString();
+                slot.PriceText.text = price.ToString();
             }
-            slot.Button.interactable = wallet >= upgrade.Price;
+            slot.Button.interactable = wallet >= price;
         }
 
         SetText(rerollPriceText, RerollPrice.ToString());
@@ -264,6 +316,7 @@ public class RoundShop : MonoBehaviour
 
         SfxPlayer.Play(buyClip);
         offers[index].Upgrade = null;
+        SaveOffers();
         RefreshWallet();
         Refresh();
     }
@@ -277,6 +330,7 @@ public class RoundShop : MonoBehaviour
         rerollCount++;
         SfxPlayer.Play(buyClip);
         RollOffers();
+        SaveOffers();
         RefreshWallet();
         Refresh();
     }

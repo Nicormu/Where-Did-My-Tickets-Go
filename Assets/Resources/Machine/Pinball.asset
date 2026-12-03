@@ -25,5 +25,21 @@ MonoBehaviour:
   - {fileID: -2380142557695235329, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
   - {fileID: -3972678822552557826, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
   frontFrame: {fileID: -6887033682988834132, guid: 0fdc8f5f2328bd9379e4a22d0fd09380, type: 3}
-  unlockedByDefault: 1
-  price: 100
+  unlockedByDefault: 0
+  price: 50
+  achievements:
+  - {fileID: 11400000, guid: b64eba474463d048785c4ad0a0305c5c, type: 2}
+  - {fileID: 11400000, guid: f12ede54be2f5f8e1811b4d13f0d8611, type: 2}
+  - {fileID: 11400000, guid: 3932a06719c67814e9c220b742ed8da6, type: 2}
+  - {fileID: 11400000, guid: 0d3783bf2e2b37b35b32a3283751c07c, type: 2}
+  - {fileID: 11400000, guid: 46a948239c6c4dd379af747199e7e185, type: 2}
+  - {fileID: 11400000, guid: 9158f5b8e3341bca79ebfc40ae0011eb, type: 2}
+  - {fileID: 11400000, guid: f8ba5a085a9715f5999ea652d1e33659, type: 2}
+  - {fileID: 11400000, guid: 4dbb8a6bb97a76c329f92f3f6e480c5a, type: 2}
+  - {fileID: 11400000, guid: a616ee5ad91a281b3985c1683e6105ae, type: 2}
+  - {fileID: 11400000, guid: 2148e37bebd673a9a8462b760db29caf, type: 2}
+  - {fileID: 11400000, guid: e97980ec5ee03a28cbd7c067d3425e3c, type: 2}
+  - {fileID: 11400000, guid: 9e243e721a2d75f00844519fbc3e588a, type: 2}
+  - {fileID: 11400000, guid: 9f204bff2c99d39ab9e7b85f2d44c416, type: 2}
+  - {fileID: 11400000, guid: 3845e5c88f1dcc8eaa70c889574345a9, type: 2}
+  - {fileID: 11400000, guid: ffd69aca60d93b7348cdb577aaaf0f37, type: 2}

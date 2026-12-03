@@ -15,6 +15,9 @@ public class UpgradeData : ScriptableObject
     [SerializeField] private int price = 100;
     [SerializeField] private int maxLevel = 1;
 
+    // Each level bought adds this share of the base price: 0.5 makes level 1 cost x1.5. At 0 the price never changes.
+    [SerializeField] private float priceGrowth = 0f;
+
     [Header("Effect")]
     [SerializeField] private Effect effect = Effect.ExtraBalls;
     [SerializeField] private float valuePerLevel = 1f;
@@ -24,6 +27,7 @@ public class UpgradeData : ScriptableObject
     public string NameKey => nameKey;
     public string DescriptionKey => descriptionKey;
     public int Price => price;
+    public float PriceGrowth => priceGrowth;
     public int MaxLevel => maxLevel;
     public Effect Kind => effect;
     public float ValuePerLevel => valuePerLevel;
@@ -31,6 +35,7 @@ public class UpgradeData : ScriptableObject
     private void OnValidate()
     {
         price = Mathf.Max(0, price);
+        priceGrowth = Mathf.Max(0f, priceGrowth);
         maxLevel = Mathf.Max(1, maxLevel);
     }
 }

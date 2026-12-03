@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.upgrade.slowfalldescription
   price: 500
   maxLevel: 8
+  priceGrowth: 0.25
   effect: 3
   valuePerLevel: 0.1

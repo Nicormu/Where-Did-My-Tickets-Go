@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.upgrade.combomaxdescription
   price: 800
   maxLevel: 3
+  priceGrowth: 0.25
   effect: 4
   valuePerLevel: 1

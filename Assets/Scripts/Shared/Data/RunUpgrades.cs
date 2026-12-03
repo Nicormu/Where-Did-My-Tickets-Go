@@ -27,6 +27,13 @@ public static class RunUpgrades
         return GetLevel(upgrade) >= upgrade.MaxLevel;
     }
 
+    // The next level costs more the more levels were already bought.
+    public static int PriceOf(UpgradeData upgrade)
+    {
+        float factor = 1f + upgrade.PriceGrowth * GetLevel(upgrade);
+        return Mathf.RoundToInt(upgrade.Price * factor);
+    }
+
     public static void Add(UpgradeData upgrade)
     {
         if (upgrade == null || IsMaxed(upgrade)) return;

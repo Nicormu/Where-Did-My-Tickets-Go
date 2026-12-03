@@ -9,6 +9,9 @@ public static class Localization
     // Fires after the language changes, so every LocalizedText can refresh.
     public static event System.Action LanguageChanged;
 
+    // Fires when a language is picked but not applied yet, and when that pick is applied or dropped.
+    public static event System.Action PendingChanged;
+
     // All the files that share one code are a single language.
     private class Group
     {
@@ -18,6 +21,7 @@ public static class Localization
 
     private static List<Group> languages;
     private static Group current;
+    private static Group pending;
     private static readonly HashSet<string> warnedKeys = new HashSet<string>();
 
     public static string CurrentName
@@ -28,6 +32,19 @@ public static class Localization
             return current != null && current.Files.Count > 0 ? current.Files[0].DisplayName : "";
         }
     }
+
+    // The language picked in settings, even if it isn't applied yet.
+    public static string ShownName
+    {
+        get
+        {
+            EnsureLoaded();
+            Group shown = pending ?? current;
+            return shown != null && shown.Files.Count > 0 ? shown.Files[0].DisplayName : "";
+        }
+    }
+
+    public static bool HasPendingLanguage => pending != null;
 
     // A missing key shows itself, so it is easy to spot on screen.
     public static string Get(string key)
@@ -58,13 +75,39 @@ public static class Localization
         return found ?? key;
     }
 
+    // Picks the next language but doesn't change the game yet. Apply does that.
     public static void Next()
     {
         EnsureLoaded();
         if (languages.Count < 2) return;
 
-        int index = languages.IndexOf(current);
-        Set(languages[(index + 1) % languages.Count]);
+        Group from = pending ?? current;
+        int index = languages.IndexOf(from);
+        Group next = languages[(index + 1) % languages.Count];
+
+        pending = next == current ? null : next;
+        if (PendingChanged != null) PendingChanged();
+    }
+
+    // Makes the picked language the real one and saves its code.
+    public static void Apply()
+    {
+        if (pending == null) return;
+
+        Group chosen = pending;
+        pending = null;
+
+        Set(chosen);
+        if (PendingChanged != null) PendingChanged();
+    }
+
+    // Drops the pick, the game keeps the language it had.
+    public static void Discard()
+    {
+        if (pending == null) return;
+
+        pending = null;
+        if (PendingChanged != null) PendingChanged();
     }
 
     // Forgets the loaded language, so the next read starts again from what is saved.
@@ -73,6 +116,7 @@ public static class Localization
     {
         languages = null;
         current = null;
+        pending = null;
         warnedKeys.Clear();
     }
 

@@ -1,10 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(AudioSource))]
 public class MusicPlayer : MonoBehaviour
 {
     public enum Mood { Calm, Energetic }
+
+    private struct Resume
+    {
+        public AudioClip Clip;
+        public int Samples;
+    }
 
     [Header("Pieces")]
     [SerializeField] private AudioSource source;
@@ -17,8 +24,15 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private float fadeTime = 1.5f;
     [SerializeField] private float switchFadeTime = 0.8f;
 
+    // A track this close to its end isn't worth resuming.
+    private const float EndMarginSeconds = 1f;
+    private const float RetryDelay = 0.5f;
+
     // The player of the scene that was playing before this one.
     private static MusicPlayer current;
+
+    // Where each scene's music was when it was left, so coming back continues from there.
+    private static readonly Dictionary<string, Resume> resumes = new Dictionary<string, Resume>();
 
     private AudioClip[] playlist;
     private int[] order;
@@ -34,6 +48,18 @@ public class MusicPlayer : MonoBehaviour
     private Mood mood = Mood.Calm;
     private Mood requestedMood = Mood.Calm;
     private bool switching;
+
+    private string sceneName = "";
+    private int lastSamples;
+    private float retryTimer;
+    private bool canResume;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        current = null;
+        resumes.Clear();
+    }
 
     private void OnValidate()
     {
@@ -54,7 +80,9 @@ public class MusicPlayer : MonoBehaviour
 
     private void Start()
     {
+        sceneName = SceneManager.GetActiveScene().name;
         BuildPlaylist();
+        canResume = true;
 
         // The old player survives the scene change, so it can fade out while this one fades in.
         MusicPlayer previous = current;
@@ -92,6 +120,8 @@ public class MusicPlayer : MonoBehaviour
         // Clamped so a browser hiccup doesn't make the fade jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
+        if (source.isPlaying) lastSamples = source.timeSamples;
+
         if (!Mathf.Approximately(fade, fadeTarget))
         {
             fade = Mathf.MoveTowards(fade, fadeTarget, dt / fadeDuration);
@@ -114,15 +144,76 @@ public class MusicPlayer : MonoBehaviour
         if (playlist == null || playlist.Length == 0 || source.isPlaying) return;
         if (source.clip != null && source.clip.loadState == AudioDataLoadState.Loading) return;
 
+        if (ContinueInterrupted(dt)) return;
+
+        if (canResume)
+        {
+            canResume = false;
+            if (TryPlayResume()) return;
+        }
+
         PlayNext();
+    }
+
+    // The browser can stop the audio when the page loses focus, like with a login popup.
+    // That isn't the end of the track, so it goes on from where it was.
+    private bool ContinueInterrupted(float dt)
+    {
+        AudioClip clip = source.clip;
+        if (clip == null || lastSamples <= 0) return false;
+        if (lastSamples >= clip.samples - clip.frequency * EndMarginSeconds) return false;
+
+        retryTimer -= dt;
+        if (retryTimer > 0f) return true;
+        retryTimer = RetryDelay;
+
+        source.Play();
+        source.timeSamples = Mathf.Clamp(lastSamples, 0, clip.samples - 1);
+        return true;
     }
 
     private void Leave(float duration)
     {
+        RememberPosition();
+
         leaving = true;
         switching = false;
         fadeTarget = 0f;
         fadeDuration = Mathf.Max(0.01f, duration);
+    }
+
+    private string ResumeKey(Mood forMood)
+    {
+        return sceneName + "/" + forMood;
+    }
+
+    // Saves the track and the second it was on, for this scene and this list.
+    private void RememberPosition()
+    {
+        if (source.isPlaying) lastSamples = source.timeSamples;
+
+        string key = ResumeKey(mood);
+        resumes.Remove(key);
+
+        AudioClip clip = source.clip;
+        if (clip == null || lastSamples <= 0) return;
+        if (lastSamples >= clip.samples - clip.frequency * EndMarginSeconds) return;
+
+        resumes[key] = new Resume { Clip = clip, Samples = lastSamples };
+    }
+
+    private bool TryPlayResume()
+    {
+        string key = ResumeKey(mood);
+        if (!resumes.TryGetValue(key, out Resume saved)) return false;
+
+        resumes.Remove(key);
+
+        int track = System.Array.IndexOf(playlist, saved.Clip);
+        if (track < 0) return false;
+
+        PlayFrom(track, saved.Samples);
+        return true;
     }
 
     private bool HasTracks(Mood target)
@@ -147,6 +238,8 @@ public class MusicPlayer : MonoBehaviour
             return;
         }
 
+        RememberPosition();
+
         requestedMood = newMood;
         switching = true;
         fadeTarget = 0f;
@@ -159,11 +252,13 @@ public class MusicPlayer : MonoBehaviour
         mood = requestedMood;
 
         source.Stop();
+        lastSamples = 0;
         BuildPlaylist();
 
         order = null;
         orderIndex = 0;
         lastTrack = -1;
+        canResume = true;
 
         fadeTarget = 1f;
         fadeDuration = switchFadeTime;
@@ -200,6 +295,23 @@ public class MusicPlayer : MonoBehaviour
 
         source.clip = playlist[track];
         source.Play();
+        lastSamples = 0;
+    }
+
+    // Plays that track first and from that second, and the rest of the round follows in random order.
+    private void PlayFrom(int track, int samples)
+    {
+        Shuffle();
+        Swap(0, System.Array.IndexOf(order, track));
+        orderIndex = 1;
+        lastTrack = track;
+
+        source.clip = playlist[track];
+        source.Play();
+
+        int start = Mathf.Clamp(samples, 0, source.clip.samples - 1);
+        source.timeSamples = start;
+        lastSamples = start;
     }
 
     // Every track plays once per round, in a new random order each time.

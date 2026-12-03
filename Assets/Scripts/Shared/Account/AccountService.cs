@@ -1,10 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
 public static class AccountService
 {
     public enum Failure { Unavailable, InvalidUsername, WeakPassword, UsernameTaken, WrongCredentials, PopupBlocked, Cancelled, Network, Unknown }
+
+    // What the service is waiting for. A sign in action turns into a cloud step once the account state arrives.
+    private enum Step { None, Register, Login, Google, Claim, Download, UploadNew, UploadManual, UploadLogout, Logout }
 
     public const int MinUsername = 3;
     public const int MaxUsername = 16;
@@ -22,14 +26,21 @@ public static class AccountService
         public string username;
         public bool needsUsername;
         public string code;
+        public bool exists;
+        public string data;
     }
 
     private delegate void MessageCallback(IntPtr message);
 
     private static readonly MessageCallback callback = OnMessage;
 
+    private static Step step = Step.None;
+
     public static event Action Changed;
     public static event Action<Failure> Failed;
+
+    // Fires when a manual save to the cloud ends. True if it worked.
+    public static event Action<bool> CloudSaved;
 
     public static bool Available { get; private set; }
     public static bool IsReady { get; private set; }
@@ -38,6 +49,9 @@ public static class AccountService
     public static bool NeedsUsername { get; private set; }
     public static string Username { get; private set; } = "";
     public static string Uid { get; private set; } = "";
+
+    private static bool InCloudStep =>
+        step == Step.Download || step == Step.UploadNew || step == Step.UploadManual || step == Step.UploadLogout;
 
     public static void Init()
     {
@@ -85,12 +99,10 @@ public static class AccountService
         if (!IsValidUsername(username)) { Failed?.Invoke(Failure.InvalidUsername); return; }
         if (password == null || password.Length < MinPassword) { Failed?.Invoke(Failure.WeakPassword); return; }
 
+        step = Step.Register;
+
 #if UNITY_EDITOR
-        SignedIn = true;
-        NeedsUsername = false;
-        Username = username;
-        Uid = "editor-uid";
-        Changed?.Invoke();
+        Handle(State(true, EditorUid(username), username, false));
 #else
         Begin();
         Bridge.FirebaseRegister(username, password);
@@ -104,12 +116,11 @@ public static class AccountService
         if (!IsValidLoginIdentifier(usernameOrEmail)) { Failed?.Invoke(Failure.InvalidUsername); return; }
         if (string.IsNullOrEmpty(password)) { Failed?.Invoke(Failure.WrongCredentials); return; }
 
+        step = Step.Login;
+
 #if UNITY_EDITOR
-        SignedIn = true;
-        NeedsUsername = false;
-        Username = usernameOrEmail.Contains("@") ? usernameOrEmail.Split('@')[0] : usernameOrEmail;
-        Uid = "editor-uid";
-        Changed?.Invoke();
+        string name = usernameOrEmail.Contains("@") ? usernameOrEmail.Split('@')[0] : usernameOrEmail;
+        Handle(State(true, EditorUid(name), name, false));
 #else
         Begin();
         Bridge.FirebaseLogin(usernameOrEmail, password);
@@ -120,12 +131,10 @@ public static class AccountService
     {
         if (!CanStart() || SignedIn) return;
 
+        step = Step.Google;
+
 #if UNITY_EDITOR
-        SignedIn = true;
-        NeedsUsername = true;
-        Username = "";
-        Uid = "editor-google-uid";
-        Changed?.Invoke();
+        Handle(State(true, "editor-google-uid", "", true));
 #else
         Begin();
         Bridge.FirebaseGoogle();
@@ -138,10 +147,10 @@ public static class AccountService
 
         if (!IsValidUsername(username)) { Failed?.Invoke(Failure.InvalidUsername); return; }
 
+        step = Step.Claim;
+
 #if UNITY_EDITOR
-        NeedsUsername = false;
-        Username = username;
-        Changed?.Invoke();
+        Handle(State(true, Uid, username, false));
 #else
         Begin();
         Bridge.FirebaseClaim(username);
@@ -152,16 +161,17 @@ public static class AccountService
     {
         if (!CanStart() || !SignedIn) return;
 
-#if UNITY_EDITOR
-        SignedIn = false;
-        NeedsUsername = false;
-        Username = "";
-        Uid = "";
-        Changed?.Invoke();
-#else
-        Begin();
-        Bridge.FirebaseLogout();
-#endif
+        // The progress goes up first, because logging out wipes it from the device.
+        StartCloud(Step.UploadLogout);
+    }
+
+    // Uploads the device progress to the account. The result comes through CloudSaved.
+    public static bool SaveToCloud()
+    {
+        if (!CanStart() || !SignedIn || NeedsUsername) return false;
+
+        StartCloud(Step.UploadManual);
+        return true;
     }
 
     private static bool CanStart()
@@ -175,6 +185,15 @@ public static class AccountService
         Changed?.Invoke();
     }
 
+    private static void StartCloud(Step next)
+    {
+        step = next;
+        Begin();
+
+        if (next == Step.Download) Bridge.FirebaseSaveGet();
+        else Bridge.FirebaseSaveSet(CloudSave.Build());
+    }
+
     [AOT.MonoPInvokeCallback(typeof(MessageCallback))]
     private static void OnMessage(IntPtr message)
     {
@@ -186,21 +205,124 @@ public static class AccountService
         Message message = JsonUtility.FromJson<Message>(json);
         if (message == null) return;
 
-        Busy = false;
-
-        if (message.type == "state")
+        switch (message.type)
         {
-            IsReady = true;
-            SignedIn = message.signedIn;
-            Uid = message.uid ?? "";
-            Username = message.username ?? "";
-            NeedsUsername = message.signedIn && message.needsUsername;
+            case "state": HandleState(message); break;
+            case "save": HandleLoaded(message); break;
+            case "saved": HandleSaved(); break;
+            default: HandleError(ParseFailure(message.code)); break;
+        }
+    }
+
+    private static void HandleState(Message message)
+    {
+        IsReady = true;
+        SignedIn = message.signedIn;
+        Uid = message.uid ?? "";
+        Username = message.username ?? "";
+        NeedsUsername = message.signedIn && message.needsUsername;
+
+        // A repeated state while the cloud is working: that work isn't over yet.
+        if (InCloudStep)
+        {
             Changed?.Invoke();
             return;
         }
 
-        Failed?.Invoke(ParseFailure(message.code));
+        Busy = false;
+        Step current = step;
+        bool ready = SignedIn && !NeedsUsername;
+
+        if (ready && (current == Step.Register || current == Step.Claim))
+        {
+            // New account: what the device has becomes its first save.
+            StartCloud(Step.UploadNew);
+            return;
+        }
+
+        if (ready && (current == Step.Login || current == Step.Google))
+        {
+            // Existing account: its save replaces whatever the device has.
+            StartCloud(Step.Download);
+            return;
+        }
+
+        if (!SignedIn && current == Step.Logout)
+        {
+            step = Step.None;
+            CloudSave.ResetLocal();
+        }
+        else if (current == Step.Google && NeedsUsername)
+        {
+            // New Google account, it waits for the username.
+            step = Step.None;
+        }
+
         Changed?.Invoke();
+    }
+
+    private static void HandleLoaded(Message message)
+    {
+        if (step != Step.Download) return;
+
+        step = Step.None;
+
+        string data = message.exists ? message.data : "";
+        if (CloudSave.Apply(data))
+        {
+            Busy = false;
+            Changed?.Invoke();
+            return;
+        }
+
+        AbortSignIn(Failure.Unknown);
+    }
+
+    private static void HandleSaved()
+    {
+        Step done = step;
+        if (done != Step.UploadNew && done != Step.UploadManual && done != Step.UploadLogout) return;
+
+        if (done == Step.UploadLogout)
+        {
+            step = Step.Logout;
+            Begin();
+            Bridge.FirebaseLogout();
+            return;
+        }
+
+        step = Step.None;
+        Busy = false;
+
+        if (done == Step.UploadManual) CloudSaved?.Invoke(true);
+        Changed?.Invoke();
+    }
+
+    private static void HandleError(Failure failure)
+    {
+        Step failed = step;
+        step = Step.None;
+        Busy = false;
+
+        if (failed == Step.Download)
+        {
+            AbortSignIn(failure);
+            return;
+        }
+
+        if (failed == Step.UploadManual) CloudSaved?.Invoke(false);
+        else Failed?.Invoke(failure);
+
+        Changed?.Invoke();
+    }
+
+    // The account can't give its data, so it signs out instead of leaving the device with a mix.
+    private static void AbortSignIn(Failure failure)
+    {
+        step = Step.None;
+        Failed?.Invoke(failure);
+        Begin();
+        Bridge.FirebaseLogout();
     }
 
     private static Failure ParseFailure(string code)
@@ -217,6 +339,28 @@ public static class AccountService
         }
     }
 
+#if UNITY_EDITOR
+    // In the Editor every username gets its own fake account and its own fake cloud.
+    private static readonly Dictionary<string, string> editorCloud = new Dictionary<string, string>();
+
+    private static string EditorUid(string username)
+    {
+        return "editor-" + username.ToLowerInvariant();
+    }
+
+    private static string State(bool signedIn, string uid, string username, bool needsUsername)
+    {
+        return JsonUtility.ToJson(new Message
+        {
+            type = "state",
+            signedIn = signedIn,
+            uid = uid,
+            username = username,
+            needsUsername = needsUsername
+        });
+    }
+#endif
+
     private static class Bridge
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -226,6 +370,31 @@ public static class AccountService
         [DllImport("__Internal")] public static extern void FirebaseGoogle();
         [DllImport("__Internal")] public static extern void FirebaseClaim(string username);
         [DllImport("__Internal")] public static extern void FirebaseLogout();
+        [DllImport("__Internal")] public static extern void FirebaseSaveGet();
+        [DllImport("__Internal")] public static extern void FirebaseSaveSet(string json);
+#elif UNITY_EDITOR
+        public static void FirebaseInit(string configJson, MessageCallback onMessage) { }
+        public static void FirebaseRegister(string username, string password) { }
+        public static void FirebaseLogin(string username, string password) { }
+        public static void FirebaseGoogle() { }
+        public static void FirebaseClaim(string username) { }
+
+        public static void FirebaseLogout()
+        {
+            Handle(State(false, "", "", false));
+        }
+
+        public static void FirebaseSaveGet()
+        {
+            bool has = editorCloud.TryGetValue(Uid, out string data);
+            Handle(JsonUtility.ToJson(new Message { type = "save", exists = has, data = data ?? "" }));
+        }
+
+        public static void FirebaseSaveSet(string json)
+        {
+            editorCloud[Uid] = json;
+            Handle(JsonUtility.ToJson(new Message { type = "saved" }));
+        }
 #else
         public static void FirebaseInit(string configJson, MessageCallback onMessage) { }
         public static void FirebaseRegister(string username, string password) { }
@@ -233,6 +402,8 @@ public static class AccountService
         public static void FirebaseGoogle() { }
         public static void FirebaseClaim(string username) { }
         public static void FirebaseLogout() { }
+        public static void FirebaseSaveGet() { }
+        public static void FirebaseSaveSet(string json) { }
 #endif
     }
 }

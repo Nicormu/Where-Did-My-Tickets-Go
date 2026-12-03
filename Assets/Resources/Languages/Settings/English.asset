@@ -23,9 +23,13 @@ MonoBehaviour:
     text: '- Music'
   - key: settings.language
     text: Language
+  - key: settings.apply
+    text: Apply
   - key: settings.save
     text: Save
   - key: settings.save_success
     text: 'Saving to the cloud... '
   - key: settings.need_account
+    text: You need an acount for this
+  - key: settings.save_failed
     text: You need an acount for this

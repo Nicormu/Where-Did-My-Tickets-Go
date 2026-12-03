@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.upgrade.ballspeeddescription
   price: 400
   maxLevel: 8
+  priceGrowth: 0.25
   effect: 2
   valuePerLevel: 0.1

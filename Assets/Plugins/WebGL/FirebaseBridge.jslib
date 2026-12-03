@@ -180,5 +180,33 @@ mergeInto(LibraryManager.library, {
   FirebaseLogout__deps: ['$FB'],
   FirebaseLogout: function () {
     FB.auth.signOut().catch(FB.fail);
+  },
+
+  // The whole save is one JSON text inside the document saves/{uid}.
+  FirebaseSaveGet__deps: ['$FB'],
+  FirebaseSaveGet: function () {
+    var user = FB.auth.currentUser;
+
+    if (!user) { FB.fail({ code: 'unknown' }); return; }
+
+    FB.db.collection('saves').doc(user.uid).get().then(function (snap) {
+      var data = snap.exists && snap.data().data ? snap.data().data : '';
+      FB.send({ type: 'save', exists: snap.exists, data: data });
+    }).catch(FB.fail);
+  },
+
+  FirebaseSaveSet__deps: ['$FB'],
+  FirebaseSaveSet: function (jsonPtr) {
+    var json = UTF8ToString(jsonPtr);
+    var user = FB.auth.currentUser;
+
+    if (!user) { FB.fail({ code: 'unknown' }); return; }
+
+    FB.db.collection('saves').doc(user.uid).set({
+      data: json,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () {
+      FB.send({ type: 'saved' });
+    }).catch(FB.fail);
   }
 });

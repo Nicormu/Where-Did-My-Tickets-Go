@@ -67,6 +67,10 @@ public class PinballRun : MonoBehaviour
     private float delayTimer;
     private RunResult result;
 
+    // What the shop of this round is offering, so leaving and coming back doesn't roll it again.
+    private string[] shopOfferIds;
+    private int shopRerollCount;
+
     public event Action<int> RoundChanged;
     public event Action<int> TargetChanged;
     public event Action<int> WalletChanged;
@@ -295,6 +299,10 @@ public class PinballRun : MonoBehaviour
         runOver = false;
         targetReached = true;
 
+        // The shop comes back with the same offers it had when the player left.
+        shopOfferIds = data.OfferIds;
+        shopRerollCount = data.RerollCount;
+
         RunUpgrades.Restore(upgrades, data.UpgradeIds, data.UpgradeLevels);
         game.BeginRun();
         game.SetBalls(data.BallsLeft);
@@ -316,6 +324,7 @@ public class PinballRun : MonoBehaviour
         totalScore = 0;
         ticketsEarned = 0;
         runOver = false;
+        ClearShopState();
 
         RunUpgrades.Reset();
         game.BeginRun();
@@ -329,12 +338,19 @@ public class PinballRun : MonoBehaviour
         retiredByPlayer = false;
         roundStartWallet = wallet;
         state = State.Playing;
+        ClearShopState();
 
         RoundChanged?.Invoke(Round);
         TargetChanged?.Invoke(Target);
         RoundBegan?.Invoke();
 
         game.BeginRound();
+    }
+
+    private void ClearShopState()
+    {
+        shopOfferIds = null;
+        shopRerollCount = 0;
     }
 
     public void ContinueFromShop()
@@ -352,6 +368,24 @@ public class PinballRun : MonoBehaviour
         state = State.Idle;
         RunLeft?.Invoke();
         if (controller != null) controller.EndRun();
+    }
+
+    // The shop asks for what it was offering, to show the same thing again. False when it has to roll.
+    public bool TryGetShopState(out string[] offerIds, out int rerollCount)
+    {
+        offerIds = shopOfferIds;
+        rerollCount = shopRerollCount;
+        return offerIds != null && offerIds.Length > 0;
+    }
+
+    // The shop tells what it is offering now, and the run saves it.
+    public void SaveShop(string[] offerIds, int rerollCount)
+    {
+        if (state != State.Shop) return;
+
+        shopOfferIds = offerIds;
+        shopRerollCount = rerollCount;
+        SaveRun();
     }
 
     private bool Spend(int amount)
@@ -374,7 +408,7 @@ public class PinballRun : MonoBehaviour
     public bool TryBuy(UpgradeData upgrade)
     {
         if (upgrade == null || RunUpgrades.IsMaxed(upgrade)) return false;
-        if (!Spend(upgrade.Price)) return false;
+        if (!Spend(RunUpgrades.PriceOf(upgrade))) return false;
 
         RunUpgrades.Add(upgrade);
 
@@ -430,7 +464,9 @@ public class PinballRun : MonoBehaviour
             TicketsEarned = ticketsEarned,
             BallsLeft = game.BallsLeft,
             UpgradeIds = ids,
-            UpgradeLevels = amounts
+            UpgradeLevels = amounts,
+            OfferIds = shopOfferIds ?? new string[0],
+            RerollCount = shopRerollCount
         });
     }
 

@@ -29,7 +29,7 @@ public class VolumeSlider : MonoBehaviour
         slider.wholeNumbers = false;
     }
 
-    // Every time the panel opens the slider shows the saved value.
+    // Every time the panel opens the slider shows the volume in use.
     private void OnEnable()
     {
         float value = SettingsData.GetVolume(channel);
@@ -40,16 +40,27 @@ public class VolumeSlider : MonoBehaviour
     private void Start()
     {
         slider.onValueChanged.AddListener(OnValueChanged);
+        SettingsData.VolumeChanged += OnVolumeChanged;
     }
 
     private void OnDestroy()
     {
         slider.onValueChanged.RemoveListener(OnValueChanged);
+        SettingsData.VolumeChanged -= OnVolumeChanged;
     }
 
     private void OnValueChanged(float value)
     {
         SettingsData.SetVolume(channel, value);
+        ShowPercent(value);
+    }
+
+    // Discarding a change moves the slider back to the saved volume.
+    private void OnVolumeChanged(SettingsData.Channel changed, float value)
+    {
+        if (changed != channel) return;
+
+        slider.SetValueWithoutNotify(value);
         ShowPercent(value);
     }
 

@@ -16,6 +16,10 @@ public static class RunSave
         public int BallsLeft;
         public string[] UpgradeIds;
         public int[] UpgradeLevels;
+
+        // What the shop was offering. An empty id is a slot already bought.
+        public string[] OfferIds;
+        public int RerollCount;
     }
 
     public static bool Has(string machineId)
