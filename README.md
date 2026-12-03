@@ -8,13 +8,13 @@ Hi everyone!
 
 [PLAY THE GAME HERE](https://nicormu.itch.io/where-did-my-tickets-go)
 
-![Gameplay Screenshot](docs/Images/imgMenu01)
+![Gameplay Screenshot](docs/Images/imgMenu01.png)
 
 ## Score, Upgrade, Repeat
 
 Spend your score on temporary upgrades that last for the current run. Earn tickets to purchase permanent upgrades unique to each machine.
 
-![Upgrade Screenshot](docs/Images/imgShop01)
+![Upgrade Screenshot](docs/Images/imgShop01.png)
 
 ## Push Your Luck
 
@@ -32,7 +32,7 @@ Beat the final round to unlock Endless Mode, where targets keep increasing. Reti
 
 Use your tickets to unlock new machines and discover different ways to play.
 
-![Machine Selection](docs/Images/imgMenu02)
+![Machine Selection](docs/Images/imgMenu02.png)
 
 **Currently, only ONE machine is available. More are coming in future updates!**
 
@@ -53,7 +53,7 @@ Use your tickets to unlock new machines and discover different ways to play.
 | Plunger | Space | Hold both sides |
 | Retire | R | Shake device |
 
-![Pinball Gameplay](docs/Images/imgGame02)
+![Pinball Gameplay](docs/Images/imgGame02.png)
 
 ---
 
