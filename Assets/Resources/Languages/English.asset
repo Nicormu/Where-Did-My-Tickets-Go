@@ -23,8 +23,6 @@ MonoBehaviour:
     text: Exit
   - key: common.yes
     text: Yes
-  - key: common.return
-    text: Return
   - key: common.welcome
     text: Welcome to
   - key: common.continue
@@ -35,20 +33,6 @@ MonoBehaviour:
     text: Shop
   - key: common.wallet
     text: 'Wallet:'
-  - key: intro.clickstart
-    text: Click to Start
-  - key: intro.headphones
-    text: Use headphones for a better experience
-  - key: settings.volume
-    text: Volume
-  - key: settings.music
-    text: '- Music'
-  - key: settings.language
-    text: Language
-  - key: settings.resetdata
-    text: Reset Data
-  - key: settings.save
-    text: Save
   - key: selector.select
     text: Select
   - key: selector.buy
@@ -199,3 +183,5 @@ MonoBehaviour:
     text: Verity
   - key: pinball.hint
     text: 'Hint: Try dragging the balls ;)'
+  - key: common.return
+    text: Return

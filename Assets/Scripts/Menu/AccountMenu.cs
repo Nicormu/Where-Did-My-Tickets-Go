@@ -183,7 +183,7 @@ public class AccountMenu : MonoBehaviour
 
         string status;
         if (!AccountService.Available) status = Localization.Get(unavailableKey);
-        else if (!AccountService.IsReady) status = Localization.Get(connectingKey);
+        else if (!AccountService.IsReady || AccountService.Busy) status = Localization.Get(connectingKey);
         else if (!string.IsNullOrEmpty(errorKey)) status = Localization.Get(errorKey);
         else if (needsName) status = Localization.Get(chooseUsernameKey);
         else status = "";
@@ -232,6 +232,7 @@ public class AccountMenu : MonoBehaviour
 
         errorKey = "";
         AccountService.SignInWithGoogle();
+        Refresh();
     }
 
     private void OnGoToRegisterClicked()
@@ -260,6 +261,7 @@ public class AccountMenu : MonoBehaviour
         string user = loginUsernameInput != null ? loginUsernameInput.text.Trim() : "";
         string pass = loginPasswordInput != null ? loginPasswordInput.text : "";
         AccountService.Login(user, pass);
+        Refresh();
     }
 
     private void OnRegisterClicked()
@@ -270,6 +272,7 @@ public class AccountMenu : MonoBehaviour
         string user = registerUsernameInput != null ? registerUsernameInput.text.Trim() : "";
         string pass = registerPasswordInput != null ? registerPasswordInput.text : "";
         AccountService.Register(user, pass);
+        Refresh();
     }
 
     private void OnClaimClicked()
@@ -279,6 +282,7 @@ public class AccountMenu : MonoBehaviour
         errorKey = "";
         string claim = claimInput != null ? claimInput.text.Trim() : "";
         AccountService.ClaimUsername(claim);
+        Refresh();
     }
 
     private void OnLogoutClicked()
@@ -288,6 +292,7 @@ public class AccountMenu : MonoBehaviour
         errorKey = "";
         isRegistering = false;
         AccountService.Logout();
+        Refresh();
     }
 
     private void OnBackClicked()

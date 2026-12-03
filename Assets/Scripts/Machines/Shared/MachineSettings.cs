@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -19,8 +20,14 @@ public class MachineSettings : MonoBehaviour
     [Header("Texts")]
     [SerializeField] private TMP_Text languageText1;
     [SerializeField] private TMP_Text languageText2;
+    [SerializeField] private TMP_Text saveInfoText;
+
+    [Header("Localization keys")]
+    [SerializeField] private string saveSuccessKey = "settings.save_success";
+    [SerializeField] private string saveDeniedKey = "settings.need_account";
 
     private int lastActionFrame = -1;
+    private Coroutine messageCoroutine;
 
     private void OnValidate()
     {
@@ -37,8 +44,9 @@ public class MachineSettings : MonoBehaviour
         languageButton.onClick.AddListener(OnLanguageClicked);
         saveButton.onClick.AddListener(OnSaveClicked);
 
-        Localization.LanguageChanged += RefreshLanguageName;
-        RefreshLanguageName();
+        Localization.LanguageChanged += RefreshUI;
+        AccountService.Changed += RefreshUI;
+        RefreshUI();
     }
 
     private void OnDestroy()
@@ -47,17 +55,19 @@ public class MachineSettings : MonoBehaviour
         languageButton.onClick.RemoveListener(OnLanguageClicked);
         saveButton.onClick.RemoveListener(OnSaveClicked);
 
-        Localization.LanguageChanged -= RefreshLanguageName;
+        Localization.LanguageChanged -= RefreshUI;
+        AccountService.Changed -= RefreshUI;
     }
 
     public void Open()
     {
         controller.LeaveShop(MachineSceneController.State.Settings);
         settingsPanel.SetActive(true);
+        if (saveInfoText != null) saveInfoText.text = "";
+        RefreshUI();
         RestoreSelection();
     }
 
-    // So Enter or Space also work on the buttons.
     public void RestoreSelection()
     {
         if (settingsNavigator != null)
@@ -72,8 +82,6 @@ public class MachineSettings : MonoBehaviour
         }
     }
 
-    // Enter can reach a button twice in the same frame (MenuNavigator.Confirm and the EventSystem Submit).
-    // Language would flip twice and end up where it started, so only the first action of a frame counts.
     private bool CanAct()
     {
         if (!controller.CanClick(MachineSceneController.State.Settings)) return false;
@@ -84,7 +92,7 @@ public class MachineSettings : MonoBehaviour
         return true;
     }
 
-    private void RefreshLanguageName()
+    private void RefreshUI()
     {
         if (languageText1 != null) languageText1.text = Localization.CurrentName;
         if (languageText2 != null) languageText2.text = Localization.CurrentName;
@@ -101,7 +109,35 @@ public class MachineSettings : MonoBehaviour
     {
         if (!CanAct()) return;
 
-        SaveData.SaveNow();
+        bool isSignedIn = AccountService.SignedIn && !AccountService.NeedsUsername;
+        string messageKey;
+
+        if (isSignedIn)
+        {
+            SaveData.SaveNow();
+            messageKey = saveSuccessKey;
+        }
+        else
+        {
+            messageKey = saveDeniedKey;
+        }
+
+        ShowTemporaryMessage(Localization.Get(messageKey));
+    }
+
+    private void ShowTemporaryMessage(string message)
+    {
+        if (saveInfoText == null) return;
+
+        if (messageCoroutine != null) StopCoroutine(messageCoroutine);
+        messageCoroutine = StartCoroutine(MessageRoutine(message));
+    }
+
+    private IEnumerator MessageRoutine(string message)
+    {
+        saveInfoText.text = message;
+        yield return new WaitForSecondsRealtime(3f);
+        saveInfoText.text = "";
     }
 
     private void OnBackClicked()
