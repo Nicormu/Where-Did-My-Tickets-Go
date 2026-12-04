@@ -60,5 +60,3 @@ Use your tickets to unlock new machines and discover different ways to play.
 Made by **NIMJ Studios**.
 
 Your progress is automatically saved in your browser but you can create your own account. We hope you enjoy the game!
-
-[GitHub Repository](https://github.com/Nicormu/Where-Did-My-Tickets-Go)
