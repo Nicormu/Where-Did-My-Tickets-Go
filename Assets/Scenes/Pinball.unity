@@ -2643,9 +2643,9 @@ RectTransform:
   m_Father: {fileID: 434538358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -37, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &214659867
 MonoBehaviour:
@@ -18086,7 +18086,11 @@ MonoBehaviour:
   shopNavigator: {fileID: 286846728}
   skins:
   - {fileID: 11400000, guid: e577cf2bb259acb94b0fc661ebe1b588, type: 2}
+  - {fileID: 11400000, guid: 35a4bbc1f395e0ddfb49f232fa698663, type: 2}
   - {fileID: 11400000, guid: c80d5a36bface8be09a94eb65495831b, type: 2}
+  - {fileID: 11400000, guid: 8f473d481038b8903a652bf94e5db5cf, type: 2}
+  - {fileID: 11400000, guid: 60617b60fd36ce4ad8558b13353a3e0e, type: 2}
+  - {fileID: 11400000, guid: fbea7e97726a931c4bcea64d76f1028c, type: 2}
   table: {fileID: 444787433}
   slotPrefab: {fileID: 3478424839652226667, guid: 4d3ce8e20a55a50899b4b952a0aa36c3, type: 3}
   spacing: 220
@@ -19539,7 +19543,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1369637038
 RectTransform:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: three_musketeers
   nameKey: pinball.achievements.three_musketeers
   descriptionKey: pinball.achievements.three_musketeers_description
-  icon: {fileID: 0}
+  icon: {fileID: 1326857642, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 1
   trigger: 1
   value: 3

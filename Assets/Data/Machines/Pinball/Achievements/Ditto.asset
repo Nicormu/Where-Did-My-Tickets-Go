@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ditto
   nameKey: pinball.achievements.ditto
   descriptionKey: pinball.achievements.ditto_description
-  icon: {fileID: 671621141, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
+  icon: {fileID: 1046814048, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 1
   trigger: 1
   value: 2

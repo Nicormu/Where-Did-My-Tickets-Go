@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e9a7b45b4dfec6a05afdab80e65c3742
+guid: efa1cd4e7d6a0045a99e5f6d2ae104ba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7054923691638171983
-    second: VeritySkin_0
+      213: 8201834714640257026
+    second: Skins_0004_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: VeritySkin_0
+      name: Skins_0004_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f49a49d08bf18e160800000000000000
-      internalID: 7054923691638171983
+      spriteID: 2009990c735c2d170800000000000000
+      internalID: 8201834714640257026
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      VeritySkin_0: 7054923691638171983
+      Skins_0004_0: 8201834714640257026
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

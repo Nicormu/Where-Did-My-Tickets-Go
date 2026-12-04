@@ -66,6 +66,33 @@ mergeInto(LibraryManager.library, {
       next();
     },
 
+    // Firestore timestamp to unix milliseconds, 0 if it isn't one.
+    millis: function (stamp) {
+      return stamp && typeof stamp.toMillis === 'function' ? stamp.toMillis() : 0;
+    },
+
+    // When the account was made, from Firebase Auth.
+    authCreated: function (user) {
+      var time = user.metadata && user.metadata.creationTime ? Date.parse(user.metadata.creationTime) : NaN;
+      return isNaN(time) ? Date.now() : time;
+    },
+
+    // Keeps the public profile up to date. A failure here never blocks the sign in.
+    touch: function (user, data) {
+      var update = {
+        uid: user.uid,
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      if (!data.createdAt) {
+        update.createdAt = firebase.firestore.Timestamp.fromMillis(FB.authCreated(user));
+      }
+
+      return FB.db.collection('profiles').doc(user.uid).set(update, { merge: true }).catch(function (error) {
+        console.warn(error);
+      });
+    },
+
     push: function (user) {
       if (!user) {
         FB.lastState = FB.signedOut();
@@ -74,9 +101,23 @@ mergeInto(LibraryManager.library, {
       }
 
       return FB.db.collection('profiles').doc(user.uid).get().then(function (snap) {
-        var name = snap.exists && snap.data().username ? snap.data().username : '';
-        FB.lastState = { type: 'state', signedIn: true, uid: user.uid, username: name, needsUsername: name === '' };
+        var data = snap.exists ? snap.data() : {};
+        var name = data.username ? data.username : '';
+        var joined = FB.millis(data.createdAt) || FB.authCreated(user);
+
+        FB.lastState = {
+          type: 'state',
+          signedIn: true,
+          uid: user.uid,
+          username: name,
+          needsUsername: name === '',
+          joinedAt: joined,
+          lastSeen: Date.now()
+        };
         FB.send(FB.lastState);
+
+        // Only accounts with a username have a public profile.
+        if (name !== '') FB.touch(user, data);
       }, function (error) {
         FB.fail(error);
         FB.lastState = FB.signedOut();
@@ -92,7 +133,7 @@ mergeInto(LibraryManager.library, {
         return tx.get(nameRef).then(function (snap) {
           if (snap.exists) throw { code: 'wdmtg/username-taken' };
           tx.set(nameRef, { uid: user.uid });
-          tx.set(profileRef, { username: name }, { merge: true });
+          tx.set(profileRef, { uid: user.uid, username: name }, { merge: true });
         });
       });
     }

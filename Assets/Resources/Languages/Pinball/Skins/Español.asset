@@ -15,9 +15,17 @@ MonoBehaviour:
   code: es
   displayName: "Espa\xF1ol"
   entries:
+  - key: pinball.skindata.hint
+    text: 'Pista: Intenta agarrar las bolas ;)'
   - key: pinball.skindata.beach_ball
     text: Bola de Playa
   - key: pinball.skindata.verity
     text: Verity
-  - key: pinball.skindata.hint
-    text: 'Pista: Intenta agarrar las bolas ;)'
+  - key: pinball.skindata.spidey
+    text: Spidey
+  - key: pinball.skindata.dragon_ball
+    text: Bola del Dragon
+  - key: pinball.skindata.hito_hito_no_mi
+    text: Hito Hito no Mi
+  - key: pinball.skindata.heat_map
+    text: Mapa de Calor

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: maestry
   nameKey: pinball.achievements.mastery
   descriptionKey: pinball.achievements.mastery_description
-  icon: {fileID: 0}
+  icon: {fileID: -277603046, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 1
   trigger: 11
   value: 1

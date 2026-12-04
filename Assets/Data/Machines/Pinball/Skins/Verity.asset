@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkinData
   id: verity
   nameKey: pinball.skindata.verity
-  map: {fileID: 2800000, guid: e9a7b45b4dfec6a05afdab80e65c3742, type: 3}
+  map: {fileID: 2800000, guid: 6d4a43d4e52929bf699a8cf35d804afc, type: 3}
   unlockedByDefault: 0
-  price: 5
-  order: 1
+  price: 10
+  order: 2

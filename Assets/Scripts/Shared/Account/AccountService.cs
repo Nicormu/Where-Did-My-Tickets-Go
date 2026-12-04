@@ -25,6 +25,8 @@ public static class AccountService
         public string uid;
         public string username;
         public bool needsUsername;
+        public long joinedAt;
+        public long lastSeen;
         public string code;
         public bool exists;
         public string data;
@@ -49,6 +51,10 @@ public static class AccountService
     public static bool NeedsUsername { get; private set; }
     public static string Username { get; private set; } = "";
     public static string Uid { get; private set; } = "";
+
+    // Unix milliseconds, 0 while unknown or signed out.
+    public static long JoinedAt { get; private set; }
+    public static long LastSeenAt { get; private set; }
 
     private static bool InCloudStep =>
         step == Step.Download || step == Step.UploadNew || step == Step.UploadManual || step == Step.UploadLogout;
@@ -221,6 +227,8 @@ public static class AccountService
         Uid = message.uid ?? "";
         Username = message.username ?? "";
         NeedsUsername = message.signedIn && message.needsUsername;
+        JoinedAt = message.signedIn ? message.joinedAt : 0;
+        LastSeenAt = message.signedIn ? message.lastSeen : 0;
 
         // A repeated state while the cloud is working: that work isn't over yet.
         if (InCloudStep)
@@ -350,13 +358,17 @@ public static class AccountService
 
     private static string State(bool signedIn, string uid, string username, bool needsUsername)
     {
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
         return JsonUtility.ToJson(new Message
         {
             type = "state",
             signedIn = signedIn,
             uid = uid,
             username = username,
-            needsUsername = needsUsername
+            needsUsername = needsUsername,
+            joinedAt = signedIn ? now : 0,
+            lastSeen = signedIn ? now : 0
         });
     }
 #endif

@@ -15,9 +15,17 @@ MonoBehaviour:
   code: en
   displayName: English
   entries:
+  - key: pinball.skindata.hint
+    text: 'Hint: Try dragging the balls ;)'
   - key: pinball.skindata.beach_ball
     text: Beach Ball
   - key: pinball.skindata.verity
     text: Verity
-  - key: pinball.skindata.hint
-    text: 'Hint: Try dragging the balls ;)'
+  - key: pinball.skindata.spidey
+    text: Spidey
+  - key: pinball.skindata.dragon_ball
+    text: Dragon Ball
+  - key: pinball.skindata.hito_hito_no_mi
+    text: Hito Hito no Mi
+  - key: pinball.skindata.heat_map
+    text: Heat Map

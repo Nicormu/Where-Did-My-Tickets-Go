@@ -15,7 +15,7 @@ MonoBehaviour:
   id: why_ur_here
   nameKey: pinball.achievements.why_ur_here
   descriptionKey: pinball.achievements.why_ur_here_description
-  icon: {fileID: 0}
+  icon: {fileID: -405554266, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 1
   trigger: 12
   value: 1

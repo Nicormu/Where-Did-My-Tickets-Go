@@ -15,7 +15,7 @@ MonoBehaviour:
   id: first_of_many
   nameKey: pinball.achievements.first_of_many
   descriptionKey: pinball.achievements.first_of_many_description
-  icon: {fileID: 0}
+  icon: {fileID: -1596690504, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 0
   trigger: 8
   value: 1

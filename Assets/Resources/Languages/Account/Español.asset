@@ -22,7 +22,7 @@ MonoBehaviour:
   - key: account.choose_username
     text: Pick a username
   - key: account.signed_in
-    text: Signed in as {name}
+    text: Bienvenido
   - key: account.welcomeback
     text: Welcome Back!
   - key: account.signinsubtitle
@@ -87,3 +87,11 @@ MonoBehaviour:
     text: Something went wrong
   - key: account.error.unavailable
     text: Accounts are not available here
+  - key: account.username
+    text: 'Usuario:'
+  - key: account.joined
+    text: "Se uni\xF3 en:"
+  - key: account.last_seen
+    text: "\xDAltima vez visto:"
+  - key: account.tickets
+    text: 'Tickets:'

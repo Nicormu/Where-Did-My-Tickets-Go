@@ -35,3 +35,5 @@ MonoBehaviour:
     text: Equipar
   - key: selector.equipped
     text: Equipado
+  - key: achievements.title
+    text: Logros

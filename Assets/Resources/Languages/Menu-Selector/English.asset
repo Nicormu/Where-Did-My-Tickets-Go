@@ -35,3 +35,5 @@ MonoBehaviour:
     text: Equip
   - key: selector.equipped
     text: Equipped
+  - key: achievements.title
+    text: Achievements

@@ -76,6 +76,6 @@ MonoBehaviour:
   - key: pinball.achievements.three_musketeers_description
     text: Alcanza un multiplicador de x3
   - key: pinball.achievements.wow
-    text: Wow
+    text: Guau
   - key: pinball.achievements.wow_description
     text: Consigue 100.000 puntos en una sola partida

@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -119,7 +119,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 192
+        y: 256
         width: 64
         height: 64
       alignment: 0
@@ -141,7 +141,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 192
+        y: 256
         width: 64
         height: 64
       alignment: 0
@@ -163,7 +163,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 192
+        y: 256
         width: 64
         height: 64
       alignment: 0
@@ -185,7 +185,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 192
+        y: 256
         width: 64
         height: 64
       alignment: 0
@@ -206,7 +206,7 @@ TextureImporter:
       name: Achievements_4
       rect:
         serializedVersion: 2
-        x: 256
+        x: 0
         y: 192
         width: 64
         height: 64
@@ -228,8 +228,8 @@ TextureImporter:
       name: Achievements_5
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
+        x: 64
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -250,8 +250,8 @@ TextureImporter:
       name: Achievements_6
       rect:
         serializedVersion: 2
-        x: 64
-        y: 128
+        x: 128
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -272,8 +272,8 @@ TextureImporter:
       name: Achievements_7
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
+        x: 192
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -294,7 +294,7 @@ TextureImporter:
       name: Achievements_8
       rect:
         serializedVersion: 2
-        x: 192
+        x: 0
         y: 128
         width: 64
         height: 64
@@ -316,7 +316,7 @@ TextureImporter:
       name: Achievements_9
       rect:
         serializedVersion: 2
-        x: 256
+        x: 64
         y: 128
         width: 64
         height: 64
@@ -338,8 +338,8 @@ TextureImporter:
       name: Achievements_10
       rect:
         serializedVersion: 2
-        x: 0
-        y: 64
+        x: 128
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -360,8 +360,8 @@ TextureImporter:
       name: Achievements_11
       rect:
         serializedVersion: 2
-        x: 64
-        y: 64
+        x: 192
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -382,7 +382,7 @@ TextureImporter:
       name: Achievements_12
       rect:
         serializedVersion: 2
-        x: 128
+        x: 0
         y: 64
         width: 64
         height: 64
@@ -404,7 +404,7 @@ TextureImporter:
       name: Achievements_13
       rect:
         serializedVersion: 2
-        x: 192
+        x: 64
         y: 64
         width: 64
         height: 64
@@ -426,7 +426,7 @@ TextureImporter:
       name: Achievements_14
       rect:
         serializedVersion: 2
-        x: 256
+        x: 128
         y: 64
         width: 64
         height: 64
@@ -448,8 +448,8 @@ TextureImporter:
       name: Achievements_15
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 192
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -470,7 +470,7 @@ TextureImporter:
       name: Achievements_16
       rect:
         serializedVersion: 2
-        x: 64
+        x: 0
         y: 0
         width: 64
         height: 64
@@ -492,7 +492,7 @@ TextureImporter:
       name: Achievements_17
       rect:
         serializedVersion: 2
-        x: 128
+        x: 64
         y: 0
         width: 64
         height: 64
@@ -514,7 +514,7 @@ TextureImporter:
       name: Achievements_18
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 0
         width: 64
         height: 64
@@ -536,7 +536,7 @@ TextureImporter:
       name: Achievements_19
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 0
         width: 64
         height: 64
