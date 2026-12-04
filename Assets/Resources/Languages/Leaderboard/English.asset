@@ -15,7 +15,27 @@ MonoBehaviour:
   code: en
   displayName: English
   entries:
-  - key: intro.click_start
-    text: Click to Start
-  - key: intro.headphones
-    text: Use headphones for a better experience
+  - key: leaderboard.leaderboard
+    text: Leaderboard
+  - key: leaderboard.daily
+    text: Daily
+  - key: leaderboard.weekly
+    text: Weekly
+  - key: leaderboard.all_time
+    text: All Time
+  - key: leaderboard.loading
+    text: Loading...
+  - key: leaderboard.unavailable
+    text: Service unavailable
+  - key: leaderboard.failed
+    text: The service failed
+  - key: leaderboard.empty
+    text: Nothing to se here, be the first one ;)
+  - key: leaderboard.rank
+    text: Rank
+  - key: leaderboard.username
+    text: User
+  - key: leaderboard.tickets
+    text: 'Tickets:'
+  - key: leaderboard.top_10
+    text: Top 10

@@ -15,7 +15,27 @@ MonoBehaviour:
   code: es
   displayName: "Espa\xF1ol"
   entries:
-  - key: intro.click_start
-    text: Click para Comenzar
-  - key: intro.headphones
-    text: Usa audifonos para una mejor experiencia
+  - key: leaderboard.leaderboard
+    text: 'Tabla de posiciones '
+  - key: leaderboard.daily
+    text: Diario
+  - key: leaderboard.weekly
+    text: Semanal
+  - key: leaderboard.all_time
+    text: "Hist\xF3rico"
+  - key: leaderboard.loading
+    text: Cargando...
+  - key: leaderboard.unavailable
+    text: Servicio no disponible
+  - key: leaderboard.failed
+    text: "El servicio fall\xF3"
+  - key: leaderboard.empty
+    text: "Nada por aqui, nada por all\xE1, se el primero en aparecer aqui ;)"
+  - key: leaderboard.rank
+    text: Rango
+  - key: leaderboard.username
+    text: Usuario
+  - key: leaderboard.tickets
+    text: 'Tickets:'
+  - key: leaderboard.top_10
+    text: Top 10
