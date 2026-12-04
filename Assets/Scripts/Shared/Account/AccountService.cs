@@ -216,6 +216,8 @@ public static class AccountService
             case "state": HandleState(message); break;
             case "save": HandleLoaded(message); break;
             case "saved": HandleSaved(); break;
+            case "leaderboard": LeaderboardService.OnBoard(json); break;
+            case "profile": LeaderboardService.OnProfile(json); break;
             default: HandleError(ParseFailure(message.code)); break;
         }
     }

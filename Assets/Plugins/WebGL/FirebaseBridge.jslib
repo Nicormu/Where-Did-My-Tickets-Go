@@ -77,6 +77,39 @@ mergeInto(LibraryManager.library, {
       return isNaN(time) ? Date.now() : time;
     },
 
+    // The boards reset at UTC midnight, and the week starts on Monday.
+    dayKey: function (date) {
+      return date.toISOString().slice(0, 10);
+    },
+
+    weekKey: function (date) {
+      var monday = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+      monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+      return FB.dayKey(monday);
+    },
+
+    boardName: function (period) {
+      var now = new Date();
+      if (period === 'daily') return 'daily-' + FB.dayKey(now);
+      if (period === 'weekly') return 'weekly-' + FB.weekKey(now);
+      return 'alltime';
+    },
+
+    entries: function (period) {
+      return FB.db.collection('leaderboards').doc(FB.boardName(period)).collection('entries');
+    },
+
+    // Tickets and achievements go to the public profile. A failure here never breaks the save.
+    publish: function (user, snapshot) {
+      return FB.db.collection('profiles').doc(user.uid).set({
+        uid: user.uid,
+        tickets: snapshot.tickets || 0,
+        achievements: snapshot.achievements || []
+      }, { merge: true }).catch(function (error) {
+        console.warn(error);
+      });
+    },
+
     // Keeps the public profile up to date. A failure here never blocks the sign in.
     touch: function (user, data) {
       var update = {
@@ -243,11 +276,89 @@ mergeInto(LibraryManager.library, {
 
     if (!user) { FB.fail({ code: 'unknown' }); return; }
 
+    var snapshot = {};
+    try { snapshot = JSON.parse(json) || {}; } catch (error) { snapshot = {}; }
+
     FB.db.collection('saves').doc(user.uid).set({
       data: json,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(function () {
+      // The public part goes before the answer, because a logout right after would cut the session.
+      return FB.publish(user, snapshot);
+    }).then(function () {
       FB.send({ type: 'saved' });
     }).catch(FB.fail);
+  },
+
+  // Adds what was earned to the daily, weekly and all time boards of this player.
+  FirebaseLeaderboardAdd__deps: ['$FB'],
+  FirebaseLeaderboardAdd: function (namePtr, amount) {
+    var user = FB.auth ? FB.auth.currentUser : null;
+    if (!user || !FB.db) return;
+
+    var name = UTF8ToString(namePtr);
+    var batch = FB.db.batch();
+
+    ['daily', 'weekly', 'alltime'].forEach(function (period) {
+      batch.set(FB.entries(period).doc(user.uid), {
+        uid: user.uid,
+        username: name,
+        earned: firebase.firestore.FieldValue.increment(amount)
+      }, { merge: true });
+    });
+
+    batch.commit().catch(function (error) {
+      console.warn(error);
+    });
+  },
+
+  FirebaseLeaderboardGet__deps: ['$FB'],
+  FirebaseLeaderboardGet: function (periodPtr) {
+    var period = UTF8ToString(periodPtr);
+
+    if (!FB.db) {
+      FB.send({ type: 'leaderboard', period: period, failed: true, entries: [] });
+      return;
+    }
+
+    FB.entries(period).orderBy('earned', 'desc').limit(10).get().then(function (snap) {
+      var entries = [];
+      snap.forEach(function (doc) {
+        var data = doc.data();
+        entries.push({ uid: data.uid || doc.id, username: data.username || '', earned: data.earned || 0 });
+      });
+      FB.send({ type: 'leaderboard', period: period, failed: false, entries: entries });
+    }).catch(function (error) {
+      console.warn(error);
+      FB.send({ type: 'leaderboard', period: period, failed: true, entries: [] });
+    });
+  },
+
+  FirebaseProfileGet__deps: ['$FB'],
+  FirebaseProfileGet: function (uidPtr) {
+    var uid = UTF8ToString(uidPtr);
+
+    function answer(failed, exists, data) {
+      FB.send({
+        type: 'profile',
+        uid: uid,
+        failed: failed,
+        exists: exists,
+        username: data.username || '',
+        tickets: data.tickets || 0,
+        joinedAt: FB.millis(data.createdAt),
+        lastSeen: FB.millis(data.lastSeen),
+        achievements: data.achievements || []
+      });
+    }
+
+    if (!FB.db) { answer(true, false, {}); return; }
+
+    FB.db.collection('profiles').doc(uid).get().then(function (snap) {
+      answer(false, snap.exists, snap.exists ? snap.data() : {});
+    }).catch(function (error) {
+      console.warn(error);
+      answer(true, false, {});
+    });
   }
 });

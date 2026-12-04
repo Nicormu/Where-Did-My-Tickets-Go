@@ -37,3 +37,5 @@ MonoBehaviour:
     text: Equipado
   - key: achievements.title
     text: Logros
+  - key: shop.sold_out
+    text: Sold Out

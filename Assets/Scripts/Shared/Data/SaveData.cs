@@ -21,6 +21,9 @@ public static class SaveData
     {
         PlayerPrefs.SetInt(TicketsKey, Mathf.Max(0, Tickets + amount));
         Commit();
+
+        // The leaderboard counts what is earned, not the balance.
+        LeaderboardService.ReportEarned(amount);
     }
 
     public static bool TryBuy(MachineData machine)

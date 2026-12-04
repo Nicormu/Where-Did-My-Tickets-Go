@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
-    public enum State { Menu, Settings, Quit, Account, Sliding, Selecting, TurningOff, Thanks, Loading }
+    public enum State { Menu, Settings, Quit, Account, Sliding, Selecting, TurningOff, Thanks, Loading, Leaderboard, PublicProfile }
 
     [Header("Pieces")]
     [SerializeField] private MenuNavigator mainNavigator;
@@ -12,6 +12,8 @@ public class MenuController : MonoBehaviour
     [SerializeField] private MachineSelector machineSelector;
     [SerializeField] private SettingsMenu settingsMenu;
     [SerializeField] private AccountMenu accountMenu;
+    [SerializeField] private LeaderboardMenu leaderboardMenu;
+    [SerializeField] private PublicProfileMenu publicProfileMenu;
     [SerializeField] private QuitMenu quitMenu;
 
     [Header("Buttons")]
@@ -30,6 +32,8 @@ public class MenuController : MonoBehaviour
         if (machineSelector == null) machineSelector = GetComponent<MachineSelector>();
         if (settingsMenu == null) settingsMenu = GetComponent<SettingsMenu>();
         if (accountMenu == null) accountMenu = GetComponent<AccountMenu>();
+        if (leaderboardMenu == null) leaderboardMenu = GetComponent<LeaderboardMenu>();
+        if (publicProfileMenu == null) publicProfileMenu = GetComponent<PublicProfileMenu>();
         if (quitMenu == null) quitMenu = GetComponent<QuitMenu>();
     }
 
@@ -101,6 +105,12 @@ public class MenuController : MonoBehaviour
                 break;
             case State.Account:
                 accountMenu.RestoreSelection();
+                break;
+            case State.Leaderboard:
+                leaderboardMenu.RestoreSelection();
+                break;
+            case State.PublicProfile:
+                publicProfileMenu.RestoreSelection();
                 break;
             case State.Selecting:
                 machineSelector.RestoreSelection();

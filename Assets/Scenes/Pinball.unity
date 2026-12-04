@@ -718,7 +718,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
+  m_fontSize: 50
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2643,9 +2643,9 @@ RectTransform:
   m_Father: {fileID: 434538358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -37, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &214659867
 MonoBehaviour:
@@ -6722,7 +6722,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7181,9 +7181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Description
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
   m_sharedMaterial: {fileID: 4224762997455511670, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
@@ -8036,8 +8034,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -64, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -120, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &608221650
 MonoBehaviour:
@@ -8052,7 +8050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 608221651}
-  key: summary.roundscleared
+  key: summary.rounds_cleared
 --- !u!114 &608221651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8073,7 +8071,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Rounds cleared:'
+  m_text: 'Rounds Cleared:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d84e9d8ea4e92f425b7fb2f85e275c02, type: 2}
   m_sharedMaterial: {fileID: 1985682526696591591, guid: d84e9d8ea4e92f425b7fb2f85e275c02, type: 2}
@@ -8100,7 +8098,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 33.3
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -8409,8 +8407,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -64, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -120, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &621848063
 MonoBehaviour:
@@ -9055,9 +9053,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Description
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
   m_sharedMaterial: {fileID: 4224762997455511670, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
@@ -10099,7 +10095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 716076273}
-  key: summary.ticketswon
+  key: summary.tickets_won
 --- !u!114 &716076273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10327,8 +10323,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -64, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -120, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &736022975
 MonoBehaviour:
@@ -10343,7 +10339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 736022976}
-  key: summary.totalscore
+  key: summary.total_score
 --- !u!114 &736022976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10391,7 +10387,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
+  m_fontSize: 41.65
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -13453,8 +13449,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.999992, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -110, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &920733938
 MonoBehaviour:
@@ -14050,7 +14046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 990417614}
-  key: summary.ticketswon
+  key: summary.tickets_won
 --- !u!114 &990417614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15321,7 +15317,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
+  m_fontSize: 50
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -17805,9 +17801,9 @@ MonoBehaviour:
   walletText2: {fileID: 1458528803}
   wonTitleKey: summary.won
   lostTitleKey: summary.lost
-  endlessOverTitleKey: summary.endlessover
+  endlessOverTitleKey: summary.endless_over
   endlessButtonKey: summary.endless
-  playAgainKey: summary.playagain
+  playAgainKey: summary.play_again
 --- !u!114 &1305969989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17864,7 +17860,7 @@ MonoBehaviour:
   continueButton: {fileID: 682688166}
   exitButton: {fileID: 145858409}
   rerollPriceText: {fileID: 1630715245}
-  soldOutKey: shop.soldout
+  soldOutKey: shop.sold_out
   rerollBasePrice: 50
   rerollPriceStep: 50
   buyClip: {fileID: 8300000, guid: 5dd369f75dd5c2fc7888cc0e1a9ef499, type: 3}
@@ -19543,7 +19539,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1369637038
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23172,9 +23168,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Description
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
   m_sharedMaterial: {fileID: 4224762997455511670, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
@@ -25117,7 +25111,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
+  m_fontSize: 50
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -25526,7 +25520,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
+  m_fontSize: 50
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -26212,8 +26206,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.999992, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -110, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1921958408
 MonoBehaviour:
@@ -26228,7 +26222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 1921958409}
-  key: summary.totalscore
+  key: summary.total_score
 --- !u!114 &1921958409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26276,7 +26270,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
+  m_fontSize: 41.65
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -27016,7 +27010,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 50
   m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -27181,8 +27175,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.999992, y: 0}
-  m_SizeDelta: {x: 600, y: 50}
+  m_AnchoredPosition: {x: -115, y: 0}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2019186370
 MonoBehaviour:
@@ -27197,7 +27191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
   targetText: {fileID: 2019186371}
-  key: summary.roundscleared
+  key: summary.rounds_cleared
 --- !u!114 &2019186371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27245,7 +27239,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 33.3
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -28221,9 +28215,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Description
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}
   m_sharedMaterial: {fileID: 4224762997455511670, guid: 7bfc117676e59437197f1c54caecfc12, type: 2}

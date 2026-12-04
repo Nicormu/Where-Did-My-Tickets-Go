@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: English
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: en
+  displayName: English
+  entries:
+  - key: summary.won
+    text: You Won :D
+  - key: summary.lose
+    text: You Lost :(
+  - key: summary.endlessover
+    text: Enless is Over :o
+  - key: summary.endless
+    text: Enter Endless
+  - key: summary.play_again
+    text: Play Again
+  - key: summary.total_score
+    text: 'Total Score:'
+  - key: summary.rounds_cleared
+    text: 'Rounds Cleared:'
+  - key: summary.tickets_won
+    text: 'Tickets Won:'
