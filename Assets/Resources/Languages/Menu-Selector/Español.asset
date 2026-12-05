@@ -39,3 +39,5 @@ MonoBehaviour:
     text: Logros
   - key: shop.sold_out
     text: Sold Out
+  - key: tutorial.click_to_continue
+    text: Click para Continuar

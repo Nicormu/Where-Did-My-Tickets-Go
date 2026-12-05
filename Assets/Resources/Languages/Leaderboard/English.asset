@@ -30,7 +30,7 @@ MonoBehaviour:
   - key: leaderboard.failed
     text: The service failed
   - key: leaderboard.empty
-    text: Nothing to se here, be the first one ;)
+    text: Nothing to see here, be the first one ;)
   - key: leaderboard.rank
     text: Rank
   - key: leaderboard.username

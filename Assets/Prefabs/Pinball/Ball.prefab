@@ -173,8 +173,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PinballBall
   body: {fileID: 7227248680005103226}
   maxSpeed: 25
-  speedGrowthPerSecond: 0.05
-  maxExtraSpeed: 10
+  speedGrowthPerSecond: 0.1
+  maxExtraSpeed: 50
 --- !u!114 &6511432703388492011
 MonoBehaviour:
   m_ObjectHideFlags: 0

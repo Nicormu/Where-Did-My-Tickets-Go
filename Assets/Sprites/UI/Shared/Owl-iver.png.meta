@@ -1,13 +1,16 @@
 fileFormatVersion: 2
-guid: cb89df9a09b9b222491511572a3d16b7
+guid: 20247ed6bd98213d986585c077c403dd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 356201816021992497
-    second: Owlly_0
+      213: -3272391244767709963
+    second: Owl-iver_0
   - first:
-      213: -1313376907584289559
-    second: Owlly_1
+      213: -1364955111831594637
+    second: Owl-iver_1
+  - first:
+      213: -1968076786542920490
+    second: Owl-iver_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -118,7 +121,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Owlly_0
+      name: Owl-iver_0
       rect:
         serializedVersion: 2
         x: 62
@@ -126,37 +129,103 @@ TextureImporter:
         width: 118
         height: 148
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 13407581aab71f400800000000000000
-      internalID: 356201816021992497
+      spriteID: 5f4b58130812692d0800000000000000
+      internalID: -3272391244767709963
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Owlly_1
+      name: Owl-iver_1
       rect:
         serializedVersion: 2
-        x: 252
-        y: 0
-        width: 222
+        x: 312
+        y: 1
+        width: 118
         height: 148
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9e4cc3f39a2f5cde0800000000000000
-      internalID: -1313376907584289559
+      spriteID: 3799ce0ce84be0de0800000000000000
+      internalID: -1364955111831594637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Owl-iver_2
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 0
+        width: 222
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcba67079cffa4e0800000000000000
+      internalID: -1968076786542920490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Owl-iver_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1
+        width: 118
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd1215f626b93af9a47bcaa51c87c44
+      internalID: 2076811504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Owl-iver_4
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1
+        width: 118
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d47518e4f0573805a9767957c1f3624d
+      internalID: -1327082952
       vertices: []
       indices: 
       edges: []
@@ -165,7 +234,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fa1f6ecd34d5becd9b11f669d75b671d
     internalID: 0
     vertices: []
     indices: 
@@ -175,8 +244,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Owlly_0: 356201816021992497
-      Owlly_1: -1313376907584289559
+      Owl-iver_0: -3272391244767709963
+      Owl-iver_1: -1364955111831594637
+      Owl-iver_2: -1968076786542920490
+      Owl-iver_3: 2076811504
+      Owl-iver_4: -1327082952
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

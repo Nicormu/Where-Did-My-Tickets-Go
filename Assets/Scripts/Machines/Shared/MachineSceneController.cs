@@ -7,7 +7,7 @@ using TMPro;
 
 public class MachineSceneController : MonoBehaviour
 {
-    public enum State { Shop, Settings, Achievements, Playing, Loading }
+    public enum State { Shop, Settings, Achievements, Playing, Loading, Tutorial }
 
     [Header("Pieces")]
     [SerializeField] private MachineData machine;
@@ -35,7 +35,6 @@ public class MachineSceneController : MonoBehaviour
     public State CurrentState => state;
     public MachineData Machine => machine;
 
-    // The machine's own script listens to these to start or resume its run.
     public event System.Action RunStarted;
     public event System.Action RunContinued;
 
@@ -75,8 +74,6 @@ public class MachineSceneController : MonoBehaviour
         ReadKeyboard();
     }
 
-    // Enter or Space can reach a button twice in the same frame (MenuNavigator.Confirm and the EventSystem Submit).
-    // Ignoring clicks in the frame where the state just changed keeps that from opening or closing a panel twice.
     public bool CanClick(State expected)
     {
         return state == expected && Time.frameCount != lastChangeFrame;
@@ -88,7 +85,6 @@ public class MachineSceneController : MonoBehaviour
         lastChangeFrame = Time.frameCount;
     }
 
-    // Leaves the shop for another state and turns its cursor off.
     public void LeaveShop(State newState)
     {
         SetState(newState);
@@ -101,7 +97,6 @@ public class MachineSceneController : MonoBehaviour
         shopNavigator.SetActive(true);
     }
 
-    // The machine's own script calls this when the run is over or left, and the shop comes back.
     public void EndRun()
     {
         if (state != State.Playing) return;
@@ -111,7 +106,6 @@ public class MachineSceneController : MonoBehaviour
         ReturnToShop();
     }
 
-    // The Menu opens straight on the machine selection, on this machine.
     private void LoadMenu()
     {
         SetState(State.Loading);
@@ -122,8 +116,6 @@ public class MachineSceneController : MonoBehaviour
         SceneManager.LoadScene(menuSceneName);
     }
 
-    // Clicking on an empty spot clears the selection, so the buttons would stop highlighting.
-    // This gives it back to the button that belongs to the current state.
     private void KeepSelection()
     {
         if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject != null) return;
@@ -155,7 +147,6 @@ public class MachineSceneController : MonoBehaviour
         ticketsText.text = SaveData.Tickets.ToString();
     }
 
-    // Continue stays hidden until there is a saved run, so the cursor can't land on it.
     private void RefreshContinue()
     {
         if (continueButton == null) return;

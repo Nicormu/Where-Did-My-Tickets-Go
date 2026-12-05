@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
-    public enum State { Menu, Settings, Quit, Account, Sliding, Selecting, TurningOff, Thanks, Loading, Leaderboard, PublicProfile }
+    public enum State { Menu, Settings, Quit, Account, Sliding, Selecting, TurningOff, Thanks, Loading, Leaderboard, PublicProfile, Tutorial }
 
     [Header("Pieces")]
     [SerializeField] private MenuNavigator mainNavigator;
@@ -53,8 +53,6 @@ public class MenuController : MonoBehaviour
 
     private void Update()
     {
-        // Coming back from a machine scene lands on the selection.
-        // It waits for Update so every Start has already run.
         if (MenuEntry.Pending)
         {
             playTransition.JumpToSelection(MenuEntry.Consume());
@@ -63,8 +61,6 @@ public class MenuController : MonoBehaviour
         KeepSelection();
     }
 
-    // Enter or Space can reach a button twice in the same frame (MenuNavigator.Confirm and the EventSystem Submit).
-    // Ignoring clicks in the frame where the state just changed keeps that from opening or closing a panel twice.
     public bool CanClick(State expected)
     {
         return state == expected && Time.frameCount != lastChangeFrame;
@@ -76,7 +72,6 @@ public class MenuController : MonoBehaviour
         lastChangeFrame = Time.frameCount;
     }
 
-    // Leaves the main menu for another state and turns its cursor off.
     public void LeaveMenu(State newState)
     {
         SetState(newState);
@@ -89,8 +84,6 @@ public class MenuController : MonoBehaviour
         mainNavigator.SetActive(true);
     }
 
-    // Clicking on an empty spot clears the selection, so the buttons would stop highlighting and blinking.
-    // This gives it back to the button that belongs to the current state.
     private void KeepSelection()
     {
         if (EventSystem.current == null || EventSystem.current.currentSelectedGameObject != null) return;
