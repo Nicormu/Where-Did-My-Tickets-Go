@@ -1,16 +1,23 @@
 using UnityEngine;
 
-// Where the first-time tutorial is. It stays on this browser: CloudSave doesn't know these keys,
-// so logging in or out never touches it.
 public static class TutorialSave
 {
-    private const string StepKey = "guide_step";
-    private const string DoneKey = "guide_done";
+    private const string StepKeyBase = "guide_step";
+    private const string DoneKeyBase = "guide_done";
+
+    private static string userPrefix = "";
+
+    private static string StepKey => string.IsNullOrEmpty(userPrefix) ? StepKeyBase : userPrefix + "_" + StepKeyBase;
+    private static string DoneKey => string.IsNullOrEmpty(userPrefix) ? DoneKeyBase : userPrefix + "_" + DoneKeyBase;
 
     public static bool Done => PlayerPrefs.GetInt(DoneKey, 0) == 1;
     public static int Step => PlayerPrefs.GetInt(StepKey, 0);
 
-    // Saves right away but without SaveData.Saved, so the autosave icon doesn't show.
+    public static void SetUser(string userId)
+    {
+        userPrefix = userId ?? "";
+    }
+
     public static void SetStep(int step)
     {
         PlayerPrefs.SetInt(StepKey, step);

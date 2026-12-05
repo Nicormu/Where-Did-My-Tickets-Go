@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// The dark layer of the tutorial. The Image color is the darkness, and the shader cuts a glowing hole over the target.
 [RequireComponent(typeof(Image))]
 public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
 {
@@ -13,6 +12,7 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
     [SerializeField] private float fadeTime = 0.3f;
 
     [Header("Look")]
+    [SerializeField] private Color dimColor = new Color(0f, 0f, 0f, 0.85f);
     [SerializeField] private Vector2 padding = new Vector2(12f, 12f);
     [SerializeField] private float cornerRadius = 12f;
     [SerializeField] private float softness = 2f;
@@ -43,6 +43,8 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
     private float fadeTarget;
     private bool closing;
 
+    public RectTransform Target => target;
+
     private void OnValidate()
     {
         fadeTime = Mathf.Max(0.01f, fadeTime);
@@ -53,6 +55,7 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
         glowWidth = Mathf.Max(0.01f, glowWidth);
         pulseSpeed = Mathf.Max(0f, pulseSpeed);
         if (image == null) image = GetComponent<Image>();
+        if (image != null) image.color = dimColor;
     }
 
     private void Awake()
@@ -66,8 +69,8 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
         initialized = true;
 
         if (image == null) image = GetComponent<Image>();
+        image.color = dimColor;
 
-        // Fills the whole canvas, so the dark covers everything behind it.
         rect = (RectTransform)transform;
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
@@ -76,14 +79,15 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
 
         image.raycastTarget = true;
 
-        if (spotlightMaterial == null)
+        if (spotlightMaterial != null)
         {
-            Debug.LogWarning("TutorialSpotlight: assign the spotlight material.");
-            return;
+            instance = new Material(spotlightMaterial);
+            image.material = instance;
         }
-
-        instance = new Material(spotlightMaterial);
-        image.material = instance;
+        else
+        {
+            image.material = null;
+        }
     }
 
     private void OnDestroy()
@@ -93,7 +97,6 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
 
     private void LateUpdate()
     {
-        // Clamped so a browser hiccup doesn't make the fade or the glow jump.
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
         pulseTime += dt;
@@ -103,8 +106,6 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
         if (closing && fade <= 0f) Close();
     }
 
-    // With a target, the hole opens over it. Without one, the whole screen is dark.
-    // When clicksThrough is on, the hole lets the clicks reach what is under it. If not, everything is blocked.
     public void Show(RectTransform newTarget, bool letClicksThrough)
     {
         EnsureInitialized();
@@ -124,7 +125,6 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
         Apply();
     }
 
-    // Fades out and then turns itself off. While it fades it no longer blocks any click.
     public void Hide()
     {
         if (!gameObject.activeSelf) return;
@@ -141,9 +141,28 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
         gameObject.SetActive(false);
     }
 
+    public bool TryGetTargetNormalizedY(out float normalizedY)
+    {
+        if (target == null || rect == null)
+        {
+            normalizedY = 0.5f;
+            return false;
+        }
+
+        Rect area = rect.rect;
+        if (area.height <= 0.001f)
+        {
+            normalizedY = 0.5f;
+            return false;
+        }
+
+        normalizedY = (holeCenter.y - area.yMin) / area.height;
+        return true;
+    }
+
     private void Apply()
     {
-        if (target != null)
+        if (target != null && target.gameObject.activeInHierarchy)
         {
             target.GetWorldCorners(corners);
             Vector2 min = rect.InverseTransformPoint(corners[0]);
@@ -165,7 +184,15 @@ public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
             holeHalf = Vector2.zero;
         }
 
-        if (instance == null) return;
+        if (instance == null)
+        {
+            Color c = dimColor;
+            c.a *= fade;
+            image.color = c;
+            return;
+        }
+
+        image.color = dimColor;
 
         Rect area = rect.rect;
         Vector2 shaderCenter = holeCenter - area.min;
