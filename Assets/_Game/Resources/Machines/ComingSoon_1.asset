@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea41811e2aae545009b792e69255ac7c, type: 3}
+  m_Name: ComingSoon_1
+  m_EditorClassIdentifier: Assembly-CSharp::MachineData
+  id: Soon
+  displayName: Coming Soon...
+  sceneName: Soon
+  frames:
+  - {fileID: -1435556884503045513, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: 4169764231146702813, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -8790993419887027548, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2940192431585881525, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -6242895319472318694, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -7245289688309268289, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -2380142557695235329, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  - {fileID: -3972678822552557826, guid: a46dd9b391902bedeaabc6e5e1a6afe9, type: 3}
+  frontFrame: {fileID: -6887033682988834132, guid: 0fdc8f5f2328bd9379e4a22d0fd09380, type: 3}
+  unlockedByDefault: 0
+  price: 100
+  achievements: []

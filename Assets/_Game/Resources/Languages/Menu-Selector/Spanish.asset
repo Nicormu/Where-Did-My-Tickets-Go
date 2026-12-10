@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc63127132dffb353ad12a03b0fdeffe, type: 3}
+  m_Name: Spanish
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageData
+  code: es
+  displayName: "Espa\xF1ol"
+  entries:
+  - key: exit.verification
+    text: Estas seguro de querer salir?
+  - key: autosave.save
+    text: Guardando tu progreso...
+  - key: menu.thanks_playing
+    text: Gracias por Jugar
+  - key: shop.reroll
+    text: Cambiar
+  - key: selector.left
+    text: Izquierda
+  - key: selector.right
+    text: Derecha
+  - key: selector.select
+    text: Elegir
+  - key: selector.buy
+    text: Comprar
+  - key: selector.equip
+    text: Equipar
+  - key: selector.equipped
+    text: Equipado
+  - key: achievements.title
+    text: Logros
+  - key: shop.sold_out
+    text: Sold Out
+  - key: tutorial.click_to_continue
+    text: Click para Continuar

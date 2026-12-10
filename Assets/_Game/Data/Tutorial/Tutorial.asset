@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1dc613cc2695da69a21337bb7cfe792, type: 3}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialData
+  id: tutorial
+  saveProgress: 1
+  holdTime: 2
+  fadeOutTime: 1
+  steps:
+  - place: 0
+    finish: 0
+    portrait: {fileID: -3272391244767709963, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: ???
+    textKey: How's there?
+    targetId: 
+  - place: 0
+    finish: 0
+    portrait: {fileID: -3272391244767709963, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: ???
+    textKey: Ahh, a new gambler
+    targetId: 
+  - place: 0
+    finish: 0
+    portrait: {fileID: -3272391244767709963, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: ???
+    textKey: Don't worry, I don't bite
+    targetId: 
+  - place: 0
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Welcome to the Arcade, my name is Owliver
+    targetId: 
+  - place: 0
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: I will guide you in this place and show the main things you should know
+    targetId: 
+  - place: 0
+    finish: 0
+    portrait: {fileID: -1968076786542920490, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: To start with your journey, press the play button
+    targetId: play
+  - place: 0
+    finish: 1
+    portrait: {fileID: -1968076786542920490, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: 'Click it. This will take you to the Machine Selector Area '
+    targetId: play
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This is the Machine Selector Area
+    targetId: 
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: 'Here you can find different things '
+    targetId: 
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1968076786542920490, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This is where you can see your tickets
+    targetId: tickets
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This is an arcade machine
+    targetId: machine
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Since now, this is your new best friend
+    targetId: machine
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This is the name of this machine and...
+    targetId: machine_name
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This the price of this machine
+    targetId: price
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1968076786542920490, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: 'You buy machines by using your tickets '
+    targetId: tickets
+  - place: 1
+    finish: 2
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Buy your first machine
+    targetId: buy
+  - place: 1
+    finish: 0
+    portrait: {fileID: -1968076786542920490, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Excellent, now you can select this machine
+    targetId: 
+  - place: 1
+    finish: 3
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Enter the machine
+    targetId: buy
+  - place: 2
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: This is the Pinball menu, you will have to explore it
+    targetId: 
+  - place: 2
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Focus on the "Start" button
+    targetId: machine_play
+  - place: 2
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Here is where all your runs will start
+    targetId: machine_play
+  - place: 2
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Now, it's your turn to play at this old arcade
+    targetId: 
+  - place: 2
+    finish: 0
+    portrait: {fileID: -3272391244767709963, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: I will leave you alone
+    targetId: 
+  - place: 2
+    finish: 0
+    portrait: {fileID: -3272391244767709963, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: See you later!
+    targetId: 
+  - place: 2
+    finish: 0
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Sorry, I cannot wait
+    targetId: 
+  - place: 2
+    finish: 4
+    portrait: {fileID: -1364955111831594637, guid: 20247ed6bd98213d986585c077c403dd, type: 3}
+    nameKey: Owliver
+    textKey: Now, click that button!!!
+    targetId: machine_play
