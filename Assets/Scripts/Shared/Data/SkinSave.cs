@@ -8,6 +8,9 @@ public static class SkinSave
 
     private static SkinData[] all;
 
+    // Fires only when a skin was really bought with tickets.
+    public static event System.Action<SkinData> Bought;
+
     public static SkinData[] All
     {
         get
@@ -56,6 +59,7 @@ public static class SkinSave
         if (skin == null || IsUnlocked(skin) || SaveData.Tickets < skin.Price) return false;
         PlayerPrefs.SetInt(UnlockedKey + skin.Id, 1);
         SaveData.TrySpend(skin.Price);
+        Bought?.Invoke(skin);
         return true;
     }
 

@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.achievements.high_five_description
   icon: {fileID: -1264990104, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 1
+  special: 1
   trigger: 1
   value: 5

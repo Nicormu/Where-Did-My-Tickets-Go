@@ -15,6 +15,7 @@ public class MachineSceneController : MonoBehaviour
     [SerializeField] private MachineSettings machineSettings;
     [SerializeField] private AchievementsMenu achievementsMenu;
     [SerializeField] private GameObject shopPanel;
+    [SerializeField] private PanelFade shopFade;
 
     [Header("Buttons")]
     [SerializeField] private Button playButton;
@@ -42,6 +43,7 @@ public class MachineSceneController : MonoBehaviour
     {
         if (machineSettings == null) machineSettings = GetComponent<MachineSettings>();
         if (achievementsMenu == null) achievementsMenu = GetComponent<AchievementsMenu>();
+        if (shopFade == null && shopPanel != null) shopFade = shopPanel.GetComponent<PanelFade>();
     }
 
     private void Start()
@@ -101,7 +103,10 @@ public class MachineSceneController : MonoBehaviour
     {
         if (state != State.Playing) return;
 
+        // If it was still fading out, it starts over so it fades back in instead of closing.
+        if (shopFade != null && shopFade.IsClosing) shopPanel.SetActive(false);
         shopPanel.SetActive(true);
+
         RefreshContinue();
         ReturnToShop();
     }
@@ -168,8 +173,13 @@ public class MachineSceneController : MonoBehaviour
         if (!CanClick(State.Shop)) return;
 
         LeaveShop(State.Playing);
-        shopPanel.SetActive(false);
+
+        // The round shop starts fading in now, so this panel fades out at the same time
+        // and the empty table never shows on its own.
         if (RunContinued != null) RunContinued();
+
+        if (shopFade != null) shopFade.FadeOut();
+        else shopPanel.SetActive(false);
     }
 
     private void OnSettingsClicked()

@@ -11,6 +11,10 @@ public class AchievementRow : MonoBehaviour
     [SerializeField] private TMP_Text descriptionText1;
     [SerializeField] private TMP_Text descriptionText2;
 
+    // The glow behind the icon. It shows for special achievements, locked or not.
+    [Header("Special (optional)")]
+    [SerializeField] private GameObject shine;
+
     // Only Title Text 1 changes color, so Title Text 2 can stay as the border or shadow.
     [Header("Locked")]
     [SerializeField] private Color lockedIconColor = Color.black;
@@ -55,6 +59,8 @@ public class AchievementRow : MonoBehaviour
             iconImage.sprite = achievement.Icon;
             iconImage.color = unlocked ? unlockedIconColor : lockedIconColor;
         }
+
+        if (shine != null) shine.SetActive(achievement.IsSpecial);
     }
 
     private static void SetText(TMP_Text text, string value)

@@ -6581,8 +6581,8 @@ RectTransform:
   - {fileID: 184309766}
   - {fileID: 73959624}
   - {fileID: 2010319012}
-  - {fileID: 1862569498}
   - {fileID: 1235467512}
+  - {fileID: 1862569498}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -21466,6 +21466,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1235467512}
+  - component: {fileID: 1235467513}
   m_Layer: 5
   m_Name: DialogueBox
   m_TagString: Untagged
@@ -21498,6 +21499,38 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -330}
   m_SizeDelta: {x: 1800, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1235467513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235467511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de2d90b4a4e2886bb546473ed4b6b69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueBox
+  panel: {fileID: 1235467511}
+  panelRect: {fileID: 1235467512}
+  portraitImage: {fileID: 1317215183}
+  nameText1: {fileID: 629292162}
+  nameText2: {fileID: 0}
+  bodyText1: {fileID: 571979975}
+  bodyText2: {fileID: 0}
+  charsPerSecond: 45
+  audioSource: {fileID: 498792355}
+  typeSound: {fileID: 8300000, guid: d0eb82c2427570fc083f181f2614fccb, type: 3}
+  soundEveryNChars: 2
+  pitchVariation: {x: 0.95, y: 1.05}
+  placePanel: 1
+  panelBottomOffset: 180
+  panelTopOffset: 300
+  panelSmoothTime: 0.18
+  adaptHeight: 1
+  minPanelHeight: 280
+  maxPanelHeight: 280
+  heightPadding: 60
 --- !u!1 &1238075393
 GameObject:
   m_ObjectHideFlags: 0
@@ -37428,8 +37461,8 @@ Transform:
   m_GameObject: {fileID: 2143285222}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 458.90976, y: 381.00476, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 459.6655, y: 370.25436, z: 0}
+  m_LocalScale: {x: 0.9831388, y: 0.9831388, z: 0.9831388}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -37670,30 +37703,13 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 34a4a7faa57bc38a8acfab825fb1f5be, type: 2}
   spotlight: {fileID: 453895414}
   fadePanel: {fileID: 2010319013}
-  panel: {fileID: 1235467511}
-  portraitImage: {fileID: 1317215183}
-  panelRect: {fileID: 1235467512}
-  panelBottomOffset: 180
-  panelTopOffset: 300
-  minPanelHeight: 280
-  maxPanelHeight: 280
-  heightPadding: 60
-  panelSmoothTime: 0.18
-  charsPerSecond: 45
-  audioSource: {fileID: 498792355}
-  typeSound: {fileID: 8300000, guid: d0eb82c2427570fc083f181f2614fccb, type: 3}
-  soundEveryNChars: 2
-  pitchVariation: {x: 0.95, y: 1.05}
+  box: {fileID: 1235467513}
   menu: {fileID: 2143285223}
   selector: {fileID: 2143285228}
   machineScene: {fileID: 0}
   machine: {fileID: 11400000, guid: eabe6941afb2aa028814b5e43ed50751, type: 2}
   continueButton: {fileID: 82905692}
   skipButton: {fileID: 861395735}
-  nameText1: {fileID: 629292162}
-  nameText2: {fileID: 0}
-  bodyText1: {fileID: 571979975}
-  bodyText2: {fileID: 0}
 --- !u!114 &2143285235
 MonoBehaviour:
   m_ObjectHideFlags: 0

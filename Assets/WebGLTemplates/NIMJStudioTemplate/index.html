@@ -2,7 +2,7 @@
 <html lang="en-us">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>{{{ PRODUCT_NAME }}}</title>
   <style>
     :root {
@@ -10,6 +10,10 @@
       --bar: #fff;
       --glitch-1: #ff003c;
       --glitch-2: #00f0ff;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
     }
 
     html, body {
@@ -17,16 +21,20 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      /* dvh follows the visible height when Safari's bars show or hide */
+      height: 100dvh;
       overflow: hidden;
       background: var(--bg);
     }
 
     #unity-canvas {
       position: absolute;
-      inset: 0;
+      top: var(--safe-top);
+      left: var(--safe-left);
       z-index: 1;
-      width: 100%;
-      height: 100%;
+      /* keeps the game out of the notch and the home bar */
+      width: calc(100% - var(--safe-left) - var(--safe-right));
+      height: calc(100% - var(--safe-top) - var(--safe-bottom));
       display: block;
       background: var(--bg);
     }
@@ -135,8 +143,8 @@
     /* Botón de pantalla completa estilo retro */
     #fullscreen-btn {
       position: absolute;
-      right: 16px;
-      bottom: 16px;
+      right: calc(16px + var(--safe-right));
+      bottom: calc(16px + var(--safe-bottom));
       z-index: 5;
       display: none;
       background: rgba(0, 0, 0, 0.75);
@@ -199,6 +207,32 @@
     const errorBox = document.getElementById("error");
     const fullscreenBtn = document.getElementById("fullscreen-btn");
 
+    // iPhone Safari has no fullscreen for pages, so the button would do nothing there.
+    const canFullscreen = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    let gameReady = false;
+    let quitting = false;
+
+    function isFullscreen() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+
+      // Inside itch.io's iframe the element can come back null, so also compare with the screen size.
+      const winLong = Math.max(window.innerWidth, window.innerHeight);
+      const winShort = Math.min(window.innerWidth, window.innerHeight);
+      const screenLong = Math.max(screen.width, screen.height);
+      const screenShort = Math.min(screen.width, screen.height);
+      return winLong >= screenLong - 4 && winShort >= screenShort - 4;
+    }
+
+    function updateFullscreenButton() {
+      const show = gameReady && !quitting && canFullscreen && !isFullscreen();
+      fullscreenBtn.style.display = show ? "block" : "none";
+    }
+
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+    window.addEventListener("resize", updateFullscreenButton);
+    window.addEventListener("orientationchange", updateFullscreenButton);
+
     function hideLoader() {
       loader.classList.add("hidden");
       setTimeout(function () {
@@ -233,17 +267,17 @@
         barFill.style.width = (progress * 100) + "%";
       }).then(function (unityInstance) {
         hideLoader();
-        fullscreenBtn.style.display = "block";
+        gameReady = true;
+        updateFullscreenButton();
         fullscreenBtn.onclick = function () {
           unityInstance.SetFullscreen(1);
         };
 
         // Called from Unity (BrowserQuit.jslib) when the player confirms Exit.
-        let quitting = false;
         window.nimjQuit = function () {
           if (quitting) return;
           quitting = true;
-          fullscreenBtn.style.display = "none";
+          updateFullscreenButton();
 
           // Out of the Unity call stack first, then leave fullscreen, then shut Unity down.
           setTimeout(function () {

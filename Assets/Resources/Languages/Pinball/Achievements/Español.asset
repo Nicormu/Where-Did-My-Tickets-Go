@@ -79,3 +79,15 @@ MonoBehaviour:
     text: Guau
   - key: pinball.achievements.wow_description
     text: Consigue 100.000 puntos en una sola partida
+  - key: pinball.achievements.looking_fresh
+    text: Fresco como Pescado
+  - key: pinball.achievements.looking_fresh_description
+    text: Compra una skin
+  - key: pinball.achievements.closet_is_full
+    text: "\xA1El closet esta lleno!"
+  - key: pinball.achievements.closet_is_full_description
+    text: Compra todas las skins
+  - key: pinball.achievements.platinum
+    text: Star Platinum
+  - key: pinball.achievements.platinum_description
+    text: Consigue todos los logros

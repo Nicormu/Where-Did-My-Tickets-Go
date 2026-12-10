@@ -5562,6 +5562,112 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 75}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &429778200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 429778201}
+  - component: {fileID: 429778203}
+  - component: {fileID: 429778202}
+  - component: {fileID: 429778205}
+  - component: {fileID: 429778204}
+  m_Layer: 5
+  m_Name: ShopBackground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &429778201
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429778200}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 710360015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &429778202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429778200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1151905075149521417, guid: b236eab1346664c59a2de36020806866, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &429778203
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429778200}
+  m_CullTransparentMesh: 1
+--- !u!114 &429778204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429778200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1519542aee62d5e3907412fbe612682, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SharedBackground
+  group: {fileID: 429778205}
+  panels:
+  - {fileID: 1145470675}
+  - {fileID: 1736311159}
+  fadeTime: 0.25
+--- !u!225 &429778205
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429778200}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &434538357
 GameObject:
   m_ObjectHideFlags: 0
@@ -10496,6 +10602,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 429778201}
   - {fileID: 1145470672}
   - {fileID: 1736311156}
   - {fileID: 1635464038}
@@ -10507,8 +10614,8 @@ RectTransform:
   - {fileID: 1928682772}
   - {fileID: 1678945322}
   - {fileID: 885626626}
-  - {fileID: 674726194}
   - {fileID: 1583789552}
+  - {fileID: 674726194}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -16624,6 +16731,8 @@ GameObject:
   - component: {fileID: 1145470672}
   - component: {fileID: 1145470674}
   - component: {fileID: 1145470673}
+  - component: {fileID: 1145470676}
+  - component: {fileID: 1145470675}
   m_Layer: 5
   m_Name: ShopPanel
   m_TagString: Untagged
@@ -16670,14 +16779,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1151905075149521417, guid: b236eab1346664c59a2de36020806866, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -16695,6 +16804,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1145470671}
   m_CullTransparentMesh: 1
+--- !u!114 &1145470675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145470671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4cf261f174fe6b091876f31c82ffb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelFade
+  group: {fileID: 1145470676}
+  fadeTime: 0.25
+--- !u!225 &1145470676
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145470671}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1165022641
 GameObject:
   m_ObjectHideFlags: 0
@@ -18352,6 +18487,7 @@ MonoBehaviour:
   machineSettings: {fileID: 1305969982}
   achievementsMenu: {fileID: 1305969999}
   shopPanel: {fileID: 1145470671}
+  shopFade: {fileID: 1145470675}
   playButton: {fileID: 258671674}
   continueButton: {fileID: 1627384896}
   settingsButton: {fileID: 442526136}
@@ -18701,6 +18837,7 @@ MonoBehaviour:
   run: {fileID: 1305969987}
   game: {fileID: 1305969985}
   combo: {fileID: 1305969992}
+  controller: {fileID: 1305969983}
   achievements:
   - {fileID: 11400000, guid: 0d3783bf2e2b37b35b32a3283751c07c, type: 2}
   - {fileID: 11400000, guid: 9f204bff2c99d39ab9e7b85f2d44c416, type: 2}
@@ -18718,6 +18855,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e97980ec5ee03a28cbd7c067d3425e3c, type: 2}
   - {fileID: 11400000, guid: a616ee5ad91a281b3985c1683e6105ae, type: 2}
   - {fileID: 11400000, guid: 0a46dab2bd8774f7186cff1f3e3b3ae8, type: 2}
+  - {fileID: 11400000, guid: cc1b682bbe3497c88a71a555ebd7f825, type: 2}
+  - {fileID: 11400000, guid: 6194f52fc709374fd9ffdf2253a353a3, type: 2}
+  - {fileID: 11400000, guid: 6e6792340acbb9fe3b9f9f89226a966b, type: 2}
 --- !u!114 &1305969995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18815,6 +18955,7 @@ MonoBehaviour:
   list: {fileID: 2001887315}
   rowPrefab: {fileID: 1390264860153552865, guid: 21a6aa9f81c156332922bcfcd2421172, type: 3}
   achievements:
+  - {fileID: 11400000, guid: 6e6792340acbb9fe3b9f9f89226a966b, type: 2}
   - {fileID: 11400000, guid: 0d3783bf2e2b37b35b32a3283751c07c, type: 2}
   - {fileID: 11400000, guid: 46a948239c6c4dd379af747199e7e185, type: 2}
   - {fileID: 11400000, guid: f12ede54be2f5f8e1811b4d13f0d8611, type: 2}
@@ -18831,6 +18972,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ffd69aca60d93b7348cdb577aaaf0f37, type: 2}
   - {fileID: 11400000, guid: 4dbb8a6bb97a76c329f92f3f6e480c5a, type: 2}
   - {fileID: 11400000, guid: f8ba5a085a9715f5999ea652d1e33659, type: 2}
+  - {fileID: 11400000, guid: cc1b682bbe3497c88a71a555ebd7f825, type: 2}
+  - {fileID: 11400000, guid: 6194f52fc709374fd9ffdf2253a353a3, type: 2}
   backButton: {fileID: 543788600}
 --- !u!114 &1305970000
 MonoBehaviour:
@@ -18890,30 +19033,13 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 34a4a7faa57bc38a8acfab825fb1f5be, type: 2}
   spotlight: {fileID: 906840481}
   fadePanel: {fileID: 885626622}
-  panel: {fileID: 1583789551}
-  portraitImage: {fileID: 1738466867}
-  panelRect: {fileID: 1583789552}
-  panelBottomOffset: 180
-  panelTopOffset: 300
-  minPanelHeight: 280
-  maxPanelHeight: 280
-  heightPadding: 60
-  panelSmoothTime: 0.18
-  charsPerSecond: 45
-  audioSource: {fileID: 477520914}
-  typeSound: {fileID: 8300000, guid: d0eb82c2427570fc083f181f2614fccb, type: 3}
-  soundEveryNChars: 2
-  pitchVariation: {x: 0.95, y: 1.05}
+  box: {fileID: 1583789553}
   menu: {fileID: 0}
   selector: {fileID: 0}
   machineScene: {fileID: 1305969983}
   machine: {fileID: 11400000, guid: eabe6941afb2aa028814b5e43ed50751, type: 2}
   continueButton: {fileID: 878181990}
   skipButton: {fileID: 1938704269}
-  nameText1: {fileID: 558442842}
-  nameText2: {fileID: 0}
-  bodyText1: {fileID: 693043646}
-  bodyText2: {fileID: 0}
 --- !u!1 &1309812603
 GameObject:
   m_ObjectHideFlags: 0
@@ -22552,13 +22678,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1583789552}
+  - component: {fileID: 1583789553}
   m_Layer: 5
   m_Name: DialogueBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1583789552
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22584,6 +22711,38 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -330}
   m_SizeDelta: {x: 1800, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1583789553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583789551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de2d90b4a4e2886bb546473ed4b6b69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueBox
+  panel: {fileID: 1583789551}
+  panelRect: {fileID: 1583789552}
+  portraitImage: {fileID: 1738466867}
+  nameText1: {fileID: 558442842}
+  nameText2: {fileID: 0}
+  bodyText1: {fileID: 693043646}
+  bodyText2: {fileID: 0}
+  charsPerSecond: 45
+  audioSource: {fileID: 477520914}
+  typeSound: {fileID: 8300000, guid: d0eb82c2427570fc083f181f2614fccb, type: 3}
+  soundEveryNChars: 2
+  pitchVariation: {x: 0.95, y: 1.05}
+  placePanel: 1
+  panelBottomOffset: 180
+  panelTopOffset: 300
+  panelSmoothTime: 0.18
+  adaptHeight: 1
+  minPanelHeight: 280
+  maxPanelHeight: 280
+  heightPadding: 60
 --- !u!1 &1599955187
 GameObject:
   m_ObjectHideFlags: 0
@@ -24320,14 +24479,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1151905075149521417, guid: b236eab1346664c59a2de36020806866, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

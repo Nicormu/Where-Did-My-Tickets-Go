@@ -17,5 +17,6 @@ MonoBehaviour:
   descriptionKey: pinball.achievements.thats_impresive_description
   icon: {fileID: 394372879, guid: 7a5a73d06723a80beb0d95b28f21375b, type: 3}
   secret: 0
+  special: 1
   trigger: 5
   value: 12

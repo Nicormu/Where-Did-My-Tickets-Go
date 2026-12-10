@@ -3,11 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewAchievement", menuName = "Machines/Achievement Data")]
 public class AchievementData : ScriptableObject
 {
-    // New triggers go at the end, so the assets that already exist keep their value.
-    // FirstLoss, WinRun, FirstUpgrade, AllUpgrades, MaxedUpgrade and BallRestart ignore the value.
-    // ComboMultiplier: the multiplier (2, 3, 4). RoundScore and RunScore: the points.
-    // ReachRound and LoseInRound: the round number.
-    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious, FirstRunLoss,FirstUpgrade, AllUpgrades, MaxedUpgrade, BallRestart }
+    // Platinum unlocks by itself when every other achievement of the machine is unlocked.
+    public enum Trigger { FirstLoss, ComboMultiplier, RoundScore, RunScore, WinRun, ReachRound, LoseInRound, AreUSerious, FirstRunLoss,FirstUpgrade, AllUpgrades, MaxedUpgrade, BallRestart, FirstSkinPurchase, AllSkins, Platinum }
 
     [Header("Identity")]
     [SerializeField] private string id = "";
@@ -17,6 +14,7 @@ public class AchievementData : ScriptableObject
     [Header("Look")]
     [SerializeField] private Sprite icon;
     [SerializeField] private bool secret = false;
+    [SerializeField] private bool special = false;
 
     [Header("Unlock")]
     [SerializeField] private Trigger trigger = Trigger.FirstLoss;
@@ -28,6 +26,9 @@ public class AchievementData : ScriptableObject
     public string DescriptionKey => descriptionKey;
     public Sprite Icon => icon;
     public bool IsSecret => secret;
+
+    // Special ones shine in the list, locked or not. The Platinum is always special.
+    public bool IsSpecial => special || trigger == Trigger.Platinum;
     public Trigger Kind => trigger;
     public float Value => value;
 

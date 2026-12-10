@@ -365,6 +365,10 @@ public class RoundShop : MonoBehaviour
             return;
         }
 
-        panelFade.FadeOut(run.LeaveRun);
+        // The machine shop comes in while this one fades out, so the shared background never dips.
+        // The cursor goes off first so this navigator can't take the selection during the fade.
+        navigator.SetActive(false);
+        panelFade.FadeOut();
+        run.LeaveRun();
     }
 }

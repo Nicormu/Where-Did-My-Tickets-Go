@@ -79,3 +79,15 @@ MonoBehaviour:
     text: Guau
   - key: pinball.achievements.wow_description
     text: Get 100.000 points in a single run
+  - key: pinball.achievements.looking_fresh
+    text: Looking Fresh
+  - key: pinball.achievements.looking_fresh_description
+    text: Buy a skin
+  - key: pinball.achievements.closet_is_full
+    text: Closet is full!
+  - key: pinball.achievements.closet_is_full_description
+    text: Buy all the skins
+  - key: pinball.achievements.platinum
+    text: Star Platinum
+  - key: pinball.achievements.platinum_description
+    text: Get all the achievements

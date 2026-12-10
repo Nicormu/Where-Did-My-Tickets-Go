@@ -628,6 +628,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MachineProgressRow
   progressBar: {fileID: 3266743034428290943}
+  fillImage: {fileID: 6467305772848657604}
+  platinumMaterial: {fileID: 2100000, guid: 0e749a500c369ae20b87a8ad015de68a, type: 2}
   nameText1: {fileID: 5766223943254434136}
   nameText2: {fileID: 0}
   countText1: {fileID: 8005838499183783277}

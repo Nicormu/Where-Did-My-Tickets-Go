@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Goes on any UI element the tutorial can point at. The guide finds it by its id.
-public class TutorialTarget : MonoBehaviour
+// Goes on any UI element a dialogue can point at. The guide finds it by its id.
+public class DialogueTarget : MonoBehaviour
 {
     [Header("Pieces")]
     [SerializeField] private RectTransform targetTransform;
@@ -15,7 +15,7 @@ public class TutorialTarget : MonoBehaviour
     [SerializeField] private MenuNavigator navigator;
     [SerializeField] private int menuIndex;
 
-    private static readonly List<TutorialTarget> all = new List<TutorialTarget>();
+    private static readonly List<DialogueTarget> all = new List<DialogueTarget>();
 
     private Selectable control;
 
@@ -54,11 +54,11 @@ public class TutorialTarget : MonoBehaviour
     }
 
     // Only targets that are active right now can be found.
-    public static TutorialTarget Find(string targetId)
+    public static DialogueTarget Find(string targetId)
     {
         if (string.IsNullOrEmpty(targetId)) return null;
 
-        foreach (TutorialTarget target in all)
+        foreach (DialogueTarget target in all)
         {
             if (target.id == targetId) return target;
         }

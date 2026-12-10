@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
-public class TutorialSpotlight : MonoBehaviour, ICanvasRaycastFilter
+public class DialogueSpotlight : MonoBehaviour, ICanvasRaycastFilter
 {
     [Header("Pieces")]
     [SerializeField] private Image image;
