@@ -54,6 +54,11 @@ public class MachineSelector : MonoBehaviour
     [Header("Audio (optional)")]
     [SerializeField] private AudioClip turnClip;
     [SerializeField] private AudioClip confirmClip;
+    [SerializeField] private AudioClip buyClip;
+    [SerializeField] private AudioClip deniedClip;
+
+    [Header("Feedback (optional)")]
+    [SerializeField] private NoFundsPulse fundsPulse;
 
     private MachineSlot[] slots;
     private float[] depths;
@@ -413,8 +418,6 @@ public class MachineSelector : MonoBehaviour
         priceText.gameObject.SetActive(!unlocked);
         if (!unlocked) priceText.text = machine.Price.ToString();
 
-        selectButton.interactable = unlocked || tickets >= machine.Price;
-
         bool canTurn = machines.Length > 1;
         leftButton.interactable = canTurn;
         rightButton.interactable = canTurn;
@@ -440,9 +443,13 @@ public class MachineSelector : MonoBehaviour
 
         if (!SaveData.IsUnlocked(machine))
         {
-            if (!SaveData.TryBuy(machine)) return;
+            if (!SaveData.TryBuy(machine))
+            {
+                ShowDenied();
+                return;
+            }
 
-            SfxPlayer.Play(confirmClip);
+            SfxPlayer.Play(buyClip);
             ApplyLayout();
             RefreshUI();
             return;
@@ -474,6 +481,13 @@ public class MachineSelector : MonoBehaviour
                 SceneManager.LoadScene(machine.SceneName);
             }
         });
+    }
+
+    private void ShowDenied()
+    {
+        SfxPlayer.Play(deniedClip);
+        if (fundsPulse != null) fundsPulse.Play();
+        UIShake.PlayOn(selectButton);
     }
 
     private void OnReturnClicked()

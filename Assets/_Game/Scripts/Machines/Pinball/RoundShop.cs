@@ -57,6 +57,10 @@ public class RoundShop : MonoBehaviour
 
     [Header("Audio (optional)")]
     [SerializeField] private AudioClip buyClip;
+    [SerializeField] private AudioClip deniedClip;
+
+    [Header("Feedback (optional)")]
+    [SerializeField] private NoFundsPulse fundsPulse;
 
     private UnityAction[] offerActions;
     private int rerollCount;
@@ -242,8 +246,6 @@ public class RoundShop : MonoBehaviour
 
     private void Refresh()
     {
-        int wallet = run.Wallet;
-
         foreach (OfferSlot slot in offers)
         {
             UpgradeData upgrade = slot.Upgrade;
@@ -269,11 +271,13 @@ public class RoundShop : MonoBehaviour
                 slot.PriceText.gameObject.SetActive(true);
                 slot.PriceText.text = price.ToString();
             }
-            slot.Button.interactable = wallet >= price;
+
+            // Stays clickable without enough money, so it can answer that.
+            slot.Button.interactable = true;
         }
 
         SetText(rerollPriceText, RerollPrice.ToString());
-        rerollButton.interactable = wallet >= RerollPrice;
+        rerollButton.interactable = true;
     }
 
     // Shows the current wallet without counting.
@@ -312,7 +316,15 @@ public class RoundShop : MonoBehaviour
         if (!CanAct()) return;
 
         UpgradeData upgrade = offers[index].Upgrade;
-        if (upgrade == null || !run.TryBuy(upgrade)) return;
+        if (upgrade == null) return;
+
+        if (run.Wallet < RunUpgrades.PriceOf(upgrade))
+        {
+            ShowDenied(offers[index].Button);
+            return;
+        }
+
+        if (!run.TryBuy(upgrade)) return;
 
         SfxPlayer.Play(buyClip);
         offers[index].Upgrade = null;
@@ -325,6 +337,13 @@ public class RoundShop : MonoBehaviour
     private void OnRerollClicked()
     {
         if (!CanAct()) return;
+
+        if (run.Wallet < RerollPrice)
+        {
+            ShowDenied(rerollButton);
+            return;
+        }
+
         if (!run.TrySpend(RerollPrice)) return;
 
         rerollCount++;
@@ -333,6 +352,13 @@ public class RoundShop : MonoBehaviour
         SaveOffers();
         RefreshWallet();
         Refresh();
+    }
+
+    private void ShowDenied(Button button)
+    {
+        SfxPlayer.Play(deniedClip);
+        if (fundsPulse != null) fundsPulse.Play();
+        UIShake.PlayOn(button);
     }
 
     private void OnContinueClicked()

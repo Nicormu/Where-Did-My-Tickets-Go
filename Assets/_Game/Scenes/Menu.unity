@@ -934,6 +934,7 @@ GameObject:
   - component: {fileID: 71690010}
   - component: {fileID: 71690012}
   - component: {fileID: 71690014}
+  - component: {fileID: 71690015}
   m_Layer: 5
   m_Name: SelectButton
   m_TagString: Untagged
@@ -1083,6 +1084,22 @@ MonoBehaviour:
   id: buy
   navigator: {fileID: 1714775895}
   menuIndex: 0
+--- !u!114 &71690015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71690008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b25e7b33de53007aeb6973a76e978727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::UIShake
+  targetTransform: {fileID: 71690009}
+  duration: 0.35
+  strength: 12
+  shakesPerSecond: 18
 --- !u!1 &73959623
 GameObject:
   m_ObjectHideFlags: 0
@@ -3346,6 +3363,7 @@ GameObject:
   - component: {fileID: 261349979}
   - component: {fileID: 261349981}
   - component: {fileID: 261349980}
+  - component: {fileID: 261349982}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3472,6 +3490,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 261349978}
   m_CullTransparentMesh: 1
+--- !u!114 &261349982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261349978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc5666268d829ad5ab95f3c1f4d9008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::NoFundsPulse
+  targetText: {fileID: 261349980}
+  duration: 1.5
+  pulseTime: 0.5
+  pulseScale: 1.3
+  alertColor: {r: 1, g: 0, b: 0, a: 1}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &269902196
 GameObject:
   m_ObjectHideFlags: 0
@@ -37579,6 +37615,9 @@ MonoBehaviour:
   inputBlockerCanvasGroup: {fileID: 0}
   turnClip: {fileID: 0}
   confirmClip: {fileID: 0}
+  buyClip: {fileID: 0}
+  deniedClip: {fileID: 0}
+  fundsPulse: {fileID: 261349982}
 --- !u!114 &2143285230
 MonoBehaviour:
   m_ObjectHideFlags: 0

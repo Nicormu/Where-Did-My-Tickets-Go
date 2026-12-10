@@ -45,6 +45,11 @@ public class SkinSelector : MonoBehaviour
     [Header("Audio (optional)")]
     [SerializeField] private AudioClip turnClip;
     [SerializeField] private AudioClip confirmClip;
+    [SerializeField] private AudioClip buyClip;
+    [SerializeField] private AudioClip deniedClip;
+
+    [Header("Feedback (optional)")]
+    [SerializeField] private NoFundsPulse fundsPulse;
 
     private SkinSlot[] slots;
     private float[] depths;
@@ -226,20 +231,33 @@ public class SkinSelector : MonoBehaviour
         SkinData skin = skins[currentIndex];
         if (!SkinSave.IsUnlocked(skin))
         {
-            if (!SkinSave.TryBuy(skin)) return;
+            if (!SkinSave.TryBuy(skin))
+            {
+                ShowDenied();
+                return;
+            }
+
+            SfxPlayer.Play(buyClip);
         }
         else if (!SkinSave.IsEquipped(skin))
         {
             SkinSave.Equip(skin);
+            SfxPlayer.Play(confirmClip);
         }
         else
         {
             return;
         }
 
-        SfxPlayer.Play(confirmClip);
         ApplyLayout();
         RefreshUI();
+    }
+
+    private void ShowDenied()
+    {
+        SfxPlayer.Play(deniedClip);
+        if (fundsPulse != null) fundsPulse.Play();
+        UIShake.PlayOn(actionButton);
     }
 
     private void ApplyLayout()
@@ -306,7 +324,8 @@ public class SkinSelector : MonoBehaviour
             if (!unlocked) priceText.text = skin.Price.ToString();
         }
 
-        actionButton.interactable = unlocked ? !equipped : SaveData.Tickets >= skin.Price;
+        // A locked skin stays clickable without enough tickets, so it can answer that.
+        actionButton.interactable = !unlocked || !equipped;
 
         bool canTurn = skins.Length > 1;
         leftButton.interactable = canTurn;
