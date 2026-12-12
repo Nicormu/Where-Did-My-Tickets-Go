@@ -197,7 +197,7 @@ MonoBehaviour:
   descriptionText1: {fileID: 4736328905794315754}
   descriptionText2: {fileID: 0}
   shine: {fileID: 3849497322373310661}
-  lockedIconColor: {r: 0, g: 0, b: 0, a: 0.5882353}
+  lockedIconColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.8627451}
   lockedTitleColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
   unlockedIconColor: {r: 1, g: 1, b: 1, a: 1}
   unlockedTitleColor: {r: 1, g: 1, b: 1, a: 1}

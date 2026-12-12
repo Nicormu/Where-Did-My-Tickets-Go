@@ -289,7 +289,7 @@ public class DialogueGuide : MonoBehaviour
         }
 
         box.SetAtTop(TargetIsLow(step.targetId));
-        box.Show(step.portrait, step.nameKey, step.textKey);
+        box.Show(step.portrait, step.nameKey, step.textKey, step.iconOnRight, step.flipIcon);
         ShowSpotlight(step, !talking);
     }
 

@@ -37,6 +37,10 @@ public class DialogueBox : MonoBehaviour
     [SerializeField] private float maxPanelHeight = 280f;
     [SerializeField] private float heightPadding = 60f;
 
+    [Header("Portrait side")]
+    [SerializeField] private float sideSmoothTime = 0.25f;
+    [SerializeField] private float swappedTextOffset = 0f;
+
     private bool typing;
     private float elapsed;
     private int visible;
@@ -51,6 +55,22 @@ public class DialogueBox : MonoBehaviour
     private float targetHeight;
     private float heightVelocity;
 
+    // The layout as it is in the scene: portrait on the left, text on the right.
+    private bool layoutCached;
+    private float iconBaseX;
+    private float iconBaseScaleX = 1f;
+    private float bodyBaseX;
+    private RectTransform[] textRects;
+    private float[] textBaseX;
+
+    // 0 is the normal layout, 1 is the swapped one. The flip goes from 0 (normal) to 1 (mirrored).
+    private float sideValue;
+    private float sideTarget;
+    private float sideVelocity;
+    private float flipValue;
+    private float flipTarget;
+    private float flipVelocity;
+
     public GameObject Panel => panel;
     public RectTransform PanelParent => panelRect != null ? panelRect.parent as RectTransform : null;
     public bool IsTyping => typing;
@@ -62,6 +82,7 @@ public class DialogueBox : MonoBehaviour
         charsPerSecond = Mathf.Max(0f, charsPerSecond);
         soundEveryNChars = Mathf.Max(1, soundEveryNChars);
         panelSmoothTime = Mathf.Max(0.01f, panelSmoothTime);
+        sideSmoothTime = Mathf.Max(0.01f, sideSmoothTime);
         minPanelHeight = Mathf.Max(50f, minPanelHeight);
         maxPanelHeight = Mathf.Max(minPanelHeight, maxPanelHeight);
         heightPadding = Mathf.Max(0f, heightPadding);
@@ -96,10 +117,11 @@ public class DialogueBox : MonoBehaviour
     {
         if (panel == null || panelRect == null || !panel.activeInHierarchy) return;
 
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        UpdateSide(dt);
+
         RectTransform parent = PanelParent;
         if (parent == null) return;
-
-        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
         if (placePanel)
         {
@@ -124,10 +146,12 @@ public class DialogueBox : MonoBehaviour
         return kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame;
     }
 
-    public void Show(Sprite portrait, string nameKey, string textKey)
+    public void Show(Sprite portrait, string nameKey, string textKey, bool iconOnRight = false, bool flipIcon = false)
     {
         bool wasHidden = panel != null && !panel.activeSelf;
         if (wasHidden) panel.SetActive(true);
+
+        CacheLayout();
 
         if (alphaChanged) SetAlpha(1f);
 
@@ -145,11 +169,18 @@ public class DialogueBox : MonoBehaviour
             portraitImage.enabled = portrait != null;
         }
 
+        sideTarget = iconOnRight ? 1f : 0f;
+        flipTarget = flipIcon ? 1f : 0f;
+
         RecalculateHeight();
         StartTyping();
 
-        // A panel that just appeared goes straight to its place instead of sliding in.
-        if (wasHidden || !placed) SnapPlacement();
+        // A panel that just appeared goes straight to its place and side instead of sliding in.
+        if (wasHidden || !placed)
+        {
+            SnapPlacement();
+            SnapSide();
+        }
     }
 
     public void Hide()
@@ -184,6 +215,107 @@ public class DialogueBox : MonoBehaviour
     }
 
     private bool CanResize => Mathf.Approximately(panelRect.anchorMin.y, panelRect.anchorMax.y);
+
+    // Reads the layout once, the first time the box shows. It needs the portrait on its own
+    // left anchor and the texts on center anchors, both with the pivot in the middle.
+    private void CacheLayout()
+    {
+        if (layoutCached) return;
+        layoutCached = true;
+
+        if (portraitImage != null)
+        {
+            iconBaseX = portraitImage.rectTransform.anchoredPosition.x;
+            iconBaseScaleX = portraitImage.rectTransform.localScale.x;
+        }
+
+        textRects = new RectTransform[] { RectOf(nameText1), RectOf(nameText2), RectOf(bodyText1), RectOf(bodyText2) };
+        textBaseX = new float[textRects.Length];
+
+        for (int i = 0; i < textRects.Length; i++)
+        {
+            if (textRects[i] != null) textBaseX[i] = textRects[i].anchoredPosition.x;
+        }
+
+        TMP_Text body = Body;
+        if (body != null) bodyBaseX = body.rectTransform.anchoredPosition.x;
+    }
+
+    private static RectTransform RectOf(TMP_Text text)
+    {
+        return text != null ? text.rectTransform : null;
+    }
+
+    private void SnapSide()
+    {
+        sideValue = sideTarget;
+        flipValue = flipTarget;
+        sideVelocity = 0f;
+        flipVelocity = 0f;
+        ApplySide();
+    }
+
+    private void UpdateSide(float dt)
+    {
+        if (!layoutCached) return;
+        if (Mathf.Approximately(sideValue, sideTarget) && Mathf.Approximately(flipValue, flipTarget)) return;
+
+        sideValue = Mathf.SmoothDamp(sideValue, sideTarget, ref sideVelocity, sideSmoothTime, Mathf.Infinity, dt);
+        flipValue = Mathf.SmoothDamp(flipValue, flipTarget, ref flipVelocity, sideSmoothTime, Mathf.Infinity, dt);
+
+        if (Mathf.Abs(sideValue - sideTarget) < 0.001f)
+        {
+            sideValue = sideTarget;
+            sideVelocity = 0f;
+        }
+
+        if (Mathf.Abs(flipValue - flipTarget) < 0.001f)
+        {
+            flipValue = flipTarget;
+            flipVelocity = 0f;
+        }
+
+        ApplySide();
+    }
+
+    // The swapped layout is the normal one mirrored around the center of the panel,
+    // except the texts, which only move together so they keep reading left to right.
+    private void ApplySide()
+    {
+        float width = panelRect.rect.width;
+
+        if (portraitImage != null)
+        {
+            RectTransform icon = portraitImage.rectTransform;
+            float rightX = -iconBaseX - 2f * (icon.anchorMin.x - 0.5f) * width;
+
+            Vector2 position = icon.anchoredPosition;
+            position.x = Mathf.Lerp(iconBaseX, rightX, sideValue);
+            icon.anchoredPosition = position;
+
+            // The flip passes through zero width, so it turns around instead of popping.
+            Vector3 scale = icon.localScale;
+            scale.x = iconBaseScaleX * Mathf.Lerp(1f, -1f, flipValue);
+            icon.localScale = scale;
+        }
+
+        float shift = 0f;
+        TMP_Text body = Body;
+        if (body != null)
+        {
+            float bodyCenter = (body.rectTransform.anchorMin.x - 0.5f) * width + bodyBaseX;
+            shift = (-2f * bodyCenter + swappedTextOffset) * sideValue;
+        }
+
+        for (int i = 0; i < textRects.Length; i++)
+        {
+            if (textRects[i] == null) continue;
+
+            Vector2 position = textRects[i].anchoredPosition;
+            position.x = textBaseX[i] + shift;
+            textRects[i].anchoredPosition = position;
+        }
+    }
 
     private float TargetY(RectTransform parent)
     {

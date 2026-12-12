@@ -3,14 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewDialogue", menuName = "Dialogue/Dialogue Data")]
 public class DialogueData : ScriptableObject
 {
-    // New values go at the end, so the assets that already exist keep theirs.
-    // Place is where the step can show: the main menu, the machine selection, the machine shop, or anywhere.
     public enum Place { Menu, Selector, Machine, Any }
-
-    // Click: the player presses Continue. Timed: it moves on by itself once the text is typed and the hold time passed.
-    // The others wait for the player to do the real action:
-    // PlayPressed (Menu Play button), MachineBought (the machine assigned in the guide),
-    // MachineChosen (Select on the selector) and RunStarted (Play inside the machine).
     public enum Finish { Click, PlayPressed, MachineBought, MachineChosen, RunStarted, Timed }
 
     [System.Serializable]
@@ -24,10 +17,15 @@ public class DialogueData : ScriptableObject
 
         // The id of a DialogueTarget. Empty means the whole screen goes dark.
         public string targetId;
+
+        // The portrait goes to the right and the text to the left. Off keeps the normal layout.
+        public bool iconOnRight;
+
+        // Mirrors the portrait, for a character that ends up looking out of the box.
+        public bool flipIcon;
     }
 
     // Empty is the id of the tutorial, so it keeps the save keys it always had.
-    // Any other dialogue that saves progress needs its own id, and never change it after players have saves.
     [Header("Identity")]
     [SerializeField] private string id = "";
 
