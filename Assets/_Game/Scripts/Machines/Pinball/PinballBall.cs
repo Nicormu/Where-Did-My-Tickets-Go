@@ -41,7 +41,7 @@ public class PinballBall : MonoBehaviour
         if (!flying) return;
 
         // Clamped so a browser hiccup doesn't make the time jump.
-        flightTime += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        flightTime += Mathf.Min(Time.unscaledDeltaTime, 0.1f) * Time.timeScale;
     }
 
     // PinballGame calls this when the ball leaves the plunger, so the time counts from there.

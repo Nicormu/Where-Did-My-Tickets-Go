@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class BallSpin : MonoBehaviour
 {
     [Header("Pieces")]
@@ -23,6 +22,9 @@ public class BallSpin : MonoBehaviour
     private Texture2D generatedMap;
     private Quaternion spin = Quaternion.identity;
     private float radius;
+    private Vector3 lastPosition;
+    private bool isGhost;
+    private bool skipNextFrame;
 
     private void OnValidate()
     {
@@ -38,7 +40,6 @@ public class BallSpin : MonoBehaviour
 
         if (targetRenderer == null || targetRenderer.sprite == null)
         {
-            Debug.LogWarning("BallSpin: the ball needs a SpriteRenderer with a sprite.");
             enabled = false;
             return;
         }
@@ -61,6 +62,7 @@ public class BallSpin : MonoBehaviour
         block.SetVector(SphereId, new Vector4(bounds.center.x, bounds.center.y, bounds.extents.x, 0f));
         targetRenderer.SetPropertyBlock(block);
 
+        lastPosition = transform.position;
         Apply();
     }
 
@@ -69,17 +71,65 @@ public class BallSpin : MonoBehaviour
         if (generatedMap != null) Destroy(generatedMap);
     }
 
+    public void ResetSpin()
+    {
+        isGhost = true;
+        spin = Quaternion.identity;
+        skipNextFrame = true;
+        lastPosition = transform.position;
+        if (targetRenderer != null && block != null) Apply();
+    }
+
     private void LateUpdate()
     {
-        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (isGhost)
+        {
+            if (skipNextFrame)
+            {
+                skipNextFrame = false;
+                lastPosition = transform.position;
+                spin = Quaternion.identity;
+                Apply();
+                return;
+            }
+
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (dt > 0.00001f)
+            {
+                Vector3 delta = transform.position - lastPosition;
+                lastPosition = transform.position;
+
+                if (delta.sqrMagnitude < 1f)
+                {
+                    Vector3 worldVel = delta / dt;
+                    Vector3 localVel = Quaternion.Inverse(transform.rotation) * worldVel;
+                    Vector3 axis = new Vector3(localVel.y, -localVel.x, 0f);
+                    float dist = axis.magnitude * dt * spinMultiplier;
+
+                    if (dist > 0.00001f)
+                    {
+                        float deg = dist / radius * Mathf.Rad2Deg;
+                        spin = Quaternion.AngleAxis(deg, axis.normalized) * spin;
+                        spin = Quaternion.Normalize(spin);
+                    }
+                }
+            }
+
+            Apply();
+            return;
+        }
+
+        if (body == null) return;
+
+        float physDt = Mathf.Min(Time.unscaledDeltaTime, 0.1f) * Time.timeScale;
         Vector3 velocity = Quaternion.Inverse(transform.rotation) * (Vector3)body.linearVelocity;
-        Vector3 axis = new Vector3(velocity.y, -velocity.x, 0f);
-        float distance = axis.magnitude * dt * spinMultiplier;
+        Vector3 physAxis = new Vector3(velocity.y, -velocity.x, 0f);
+        float distance = physAxis.magnitude * physDt * spinMultiplier;
 
         if (distance > 0.00001f)
         {
             float degrees = distance / radius * Mathf.Rad2Deg;
-            spin = Quaternion.AngleAxis(degrees, axis.normalized) * spin;
+            spin = Quaternion.AngleAxis(degrees, physAxis.normalized) * spin;
             spin = Quaternion.Normalize(spin);
         }
 

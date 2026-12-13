@@ -44,6 +44,11 @@ public class Plunger : MonoBehaviour
     private float velocity;
     private bool rebounding;
 
+    public event System.Action Launched;
+
+    // A ball is ready and the player isn't pulling yet.
+    public bool IsWaiting => ball != null && !charging;
+
     private void OnValidate()
     {
         minSpeed = Mathf.Max(0f, minSpeed);
@@ -165,6 +170,7 @@ public class Plunger : MonoBehaviour
         // The ball goes up the direction the plunger object points to.
         launched.linearVelocity = transform.up * Mathf.Lerp(minSpeed, maxSpeed, power);
         if (callback != null) callback();
+        Launched?.Invoke();
     }
 
     // The ball isn't touching the plunger, so nothing is launched and the ball stays armed.

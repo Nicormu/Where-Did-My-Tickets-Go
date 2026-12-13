@@ -6,20 +6,18 @@ Shader "NIMJ/BallSphere"
         _MapTex("Map", 2D) = "white" {}
         _ShadeStrength("Shade Strength", Range(0, 1)) = 0.5
         _Highlight("Highlight", Range(0, 1)) = 0.25
+        _EdgeSmoothness("Edge Smoothness", Range(0, 0.2)) = 0.02
 
-        // BallSpin / SkinSlot fill these every frame.
         [HideInInspector] _Rotation("Rotation", Vector) = (0,0,0,1)
         [HideInInspector] _Sphere("Sphere", Vector) = (0,0,0.5,0)
         [HideInInspector] _LightDir("Light Direction", Vector) = (-0.4,0.6,-0.7,0)
 
-        // Unity's sprite renderer sends these, so they stay declared.
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor("RendererColor", Color) = (1,1,1,1)
         [HideInInspector] _Flip("Flip", Vector) = (1,1,1,1)
         [HideInInspector] _AlphaTex("External Alpha", 2D) = "white" {}
         [HideInInspector] _EnableExternalAlpha("Enable External Alpha", Float) = 0
 
-        // UI Mask support
         [HideInInspector] _StencilComp("Stencil Comparison", Float) = 8
         [HideInInspector] _Stencil("Stencil ID", Float) = 0
         [HideInInspector] _StencilOp("Stencil Operation", Float) = 0
@@ -79,6 +77,7 @@ Shader "NIMJ/BallSphere"
 
         half _ShadeStrength;
         half _Highlight;
+        half _EdgeSmoothness;
         float4 _Rotation;
         float4 _Sphere;
         float4 _LightDir;
@@ -95,17 +94,17 @@ Shader "NIMJ/BallSphere"
 
         half4 Frag(Varyings input) : SV_Target
         {
-            half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
-
-            // In UI (_Sphere.w > 0.5), Canvas batching shifts positionOS into canvas space, so we use UVs (-1 to 1).
             float2 p = (_Sphere.w > 0.5)
                 ? (input.uv - _Sphere.xy) / max(_Sphere.z, 0.0001)
                 : (input.local - _Sphere.xy) / max(_Sphere.z, 0.0001);
 
+            float dist = length(p);
+            float aa = max(fwidth(dist), _EdgeSmoothness);
+            half circleAlpha = 1.0 - smoothstep(1.0 - aa, 1.0, dist);
+
             float depth = sqrt(saturate(1.0 - dot(p, p)));
             float3 n = normalize(float3(p, -depth));
 
-            // Back to the ball's own space with the inverse rotation, so the map stays glued to the ball.
             float3 q = -_Rotation.xyz;
             float3 b = n + 2.0 * cross(q, cross(q, n) + _Rotation.w * n);
 
@@ -113,7 +112,6 @@ Shader "NIMJ/BallSphere"
             float latitude = asin(clamp(b.y, -1.0, 1.0));
             float2 mapUV = float2(longitude / 6.2831853 + 0.5, latitude / 3.1415927 + 0.5);
 
-            // Level 0 on purpose, so the seam of the map never shows a line.
             half3 map = SAMPLE_TEXTURE2D_LOD(_MapTex, sampler_MapTex, mapUV, 0).rgb;
 
             float3 light = normalize(_LightDir.xyz);
@@ -124,7 +122,7 @@ Shader "NIMJ/BallSphere"
             half spec = pow(saturate(dot(n, halfway)), 24.0) * _Highlight;
 
             half3 rgb = (map * shade + spec) * input.color.rgb;
-            return half4(rgb, sprite.a * input.color.a);
+            return half4(rgb, circleAlpha * input.color.a);
         }
         ENDHLSL
 

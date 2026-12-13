@@ -80,7 +80,8 @@ public class PinballGame : MonoBehaviour
             return;
         }
 
-        stuckTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        // Time.timeScale keeps the slow motion from counting as a stuck ball.
+        stuckTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f) * Time.timeScale;
         if (stuckTimer >= stuckTime)
         {
             ReturnBallToPlunger();

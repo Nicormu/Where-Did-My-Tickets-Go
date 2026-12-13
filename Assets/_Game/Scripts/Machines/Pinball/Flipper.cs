@@ -24,6 +24,11 @@ public class Flipper : MonoBehaviour
     private float raisedAngle;
     private float currentAngle;
 
+    public bool IsPressed => pressed;
+
+    // From the rest pose to the raised one, with its direction.
+    public float SwingOffset => raisedAngle - restAngle;
+
     private void OnValidate()
     {
         swingAngle = Mathf.Max(0f, swingAngle);

@@ -63,7 +63,8 @@ public class ComboMeter : MonoBehaviour
     {
         if (hits == 0) return;
 
-        timer -= Mathf.Min(Time.unscaledDeltaTime, 0.1f) * timeScale;
+        // Time.timeScale makes the combo wait during the flipper slow motion.
+        timer -= Mathf.Min(Time.unscaledDeltaTime, 0.1f) * timeScale * Time.timeScale;
         if (timer <= 0f) EndAndPay();
     }
 
