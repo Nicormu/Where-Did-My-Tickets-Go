@@ -1,12 +1,14 @@
 using UnityEngine;
 
 // Tells the player they can retire, every time a round target is reached.
+// It stays on screen until they do, or until the round is over.
 public class RetireDialogue : MonoBehaviour
 {
     [Header("Pieces")]
     [SerializeField] private PinballRun run;
     [SerializeField] private PinballGame game;
     [SerializeField] private DialogueBox box;
+    [SerializeField] private SlideFromTop slide;
 
     [Header("Dialogue")]
     [SerializeField] private Sprite portrait;
@@ -14,20 +16,10 @@ public class RetireDialogue : MonoBehaviour
     [SerializeField] private string textKey = "tutorial.retire";
     [SerializeField] private string mobileTextKey = "tutorial.retire.mobile";
 
-    [Header("Timing (seconds)")]
-    [SerializeField] private float holdTime = 3f;
-    [SerializeField] private float fadeTime = 0.5f;
-
     private bool showing;
-    private float timer;
+    private bool leaving;
 
     private bool BallInPlay => game.Ball != null && game.Ball.Body.simulated;
-
-    private void OnValidate()
-    {
-        holdTime = Mathf.Max(0f, holdTime);
-        fadeTime = Mathf.Max(0.01f, fadeTime);
-    }
 
     private void Start()
     {
@@ -42,24 +34,10 @@ public class RetireDialogue : MonoBehaviour
 
     private void Update()
     {
-        if (!showing) return;
+        if (!showing || leaving) return;
 
-        // The round is over or about to be.
-        if (!BallInPlay)
-        {
-            Close();
-            return;
-        }
-
-        if (box.IsTyping) return;
-
-        // Clamped so a browser hiccup doesn't skip the text.
-        timer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-        if (timer < holdTime) return;
-
-        float fade = (timer - holdTime) / fadeTime;
-        box.SetAlpha(1f - fade);
-        if (fade >= 1f) Close();
+        // Retired or ball lost.
+        if (!BallInPlay) Leave();
     }
 
     private void Show()
@@ -67,15 +45,23 @@ public class RetireDialogue : MonoBehaviour
         if (!BallInPlay) return;
 
         showing = true;
-        timer = 0f;
+        leaving = false;
 
-        box.SetAtTop(true);
-        box.Show(portrait, nameKey, DeviceSpriteSwitcher.IsMobile ? mobileTextKey : textKey);
+        box.Show(portrait, nameKey, DeviceSpriteSwitcher.IsMobile ? mobileTextKey : textKey,
+            keyName: run.RetireKeyName);
+        slide.In();
+    }
+
+    private void Leave()
+    {
+        leaving = true;
+        slide.Out(Close);
     }
 
     private void Close()
     {
         showing = false;
+        leaving = false;
         box.Hide();
     }
 }

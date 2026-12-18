@@ -146,7 +146,8 @@ public class DialogueBox : MonoBehaviour
         return kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame;
     }
 
-    public void Show(Sprite portrait, string nameKey, string textKey, bool iconOnRight = false, bool flipIcon = false)
+    // keyName fills the {key} of the text, if it has one.
+    public void Show(Sprite portrait, string nameKey, string textKey, bool iconOnRight = false, bool flipIcon = false, string keyName = null)
     {
         bool wasHidden = panel != null && !panel.activeSelf;
         if (wasHidden) panel.SetActive(true);
@@ -157,6 +158,7 @@ public class DialogueBox : MonoBehaviour
 
         string title = string.IsNullOrEmpty(nameKey) ? "" : Localization.Get(nameKey);
         string body = string.IsNullOrEmpty(textKey) ? "" : Localization.Get(textKey);
+        if (!string.IsNullOrEmpty(keyName)) body = body.Replace("{key}", keyName);
 
         SetText(nameText1, title);
         SetText(nameText2, title);

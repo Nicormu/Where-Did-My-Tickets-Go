@@ -49,7 +49,7 @@ public class PlungerHint : MonoBehaviour
         pullTime = Mathf.Max(0.05f, pullTime);
         holdTime = Mathf.Max(0f, holdTime);
         flyTime = Mathf.Max(0.05f, flyTime);
-        pauseTime = Mathf.Max(0f, pauseTime);
+        pauseTime = Mathf.Max(0.05f, pauseTime);
         fadeTime = Mathf.Max(0.01f, fadeTime);
         pullDistance = Mathf.Max(0f, pullDistance);
     }
@@ -146,6 +146,9 @@ public class PlungerHint : MonoBehaviour
         Animate(0f);
 
         if (dim == null) return;
+
+        if (!dim.gameObject.activeSelf) dim.gameObject.SetActive(true);
+        if (!dim.enabled) dim.enabled = true;
 
         List<SpriteRenderer> list = new List<SpriteRenderer>();
         if (highlight != null) list.AddRange(highlight);

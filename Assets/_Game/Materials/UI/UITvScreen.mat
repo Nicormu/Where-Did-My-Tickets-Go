@@ -43,19 +43,19 @@ Material:
     m_Floats:
     - _BandHeight: 250
     - _BandSpeed: 120
-    - _BandStrength: 0.06
+    - _BandStrength: 0.12
     - _ColorMask: 15
     - _Corner: 12
-    - _EdgeStrength: 0.6
-    - _EdgeWidth: 120
+    - _EdgeStrength: 0.7
+    - _EdgeWidth: 160
     - _EnableExternalAlpha: 0
     - _Fade: 1
-    - _Flicker: 0.03
+    - _Flicker: 0.045
     - _GlowWidth: 40
     - _Inset: 0
-    - _LineScroll: 20
-    - _LineSpacing: 4
-    - _LineStrength: 0.15
+    - _LineScroll: 30
+    - _LineSpacing: 6
+    - _LineStrength: 0.28
     - _Pulse: 1
     - _Soft: 2
     - _Stencil: 0

@@ -9,7 +9,7 @@ public static class SettingsData
 
     private const string VolumeKey = "volume_";
     private const string LanguageKey = "language";
-    private const float DefaultVolume = 0.8f;
+    private const float DefaultVolume = 0.5f;
 
     private static readonly Dictionary<Channel, float> pending = new Dictionary<Channel, float>();
 

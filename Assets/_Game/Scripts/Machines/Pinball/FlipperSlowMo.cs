@@ -162,10 +162,26 @@ public class FlipperSlowMo : MonoBehaviour
 
         if (dim == null) return;
 
+        EnableDim();
+
         List<SpriteRenderer> list = new List<SpriteRenderer>();
-        if (flipper != null) list.AddRange(flipper.GetComponentsInChildren<SpriteRenderer>());
         fade.AddTo(list);
         dim.Show(this, list);
+    }
+
+    private void EnableDim()
+    {
+        if (!dim.gameObject.activeInHierarchy)
+        {
+            Transform t = dim.transform;
+            while (t != null)
+            {
+                if (!t.gameObject.activeSelf) t.gameObject.SetActive(true);
+                t = t.parent;
+            }
+        }
+
+        if (!dim.enabled) dim.enabled = true;
     }
 
     private void End(bool learned)
